@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/entities/boards.svg",
+    "/images/entities/pads-per-board.svg",
+    "/images/entities/max-clip-length.svg",
+    "/images/entities/max-upload-per-file.svg",
+    "/images/entities/cloud-backup-of-boards.svg",
+    "/images/entities/price.svg"
+  ],
+  "missing": []
+}
