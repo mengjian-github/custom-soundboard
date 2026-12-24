@@ -1,0 +1,141 @@
+{
+  "title": "Custom Soundboard — Make Your Own Soundboard Online",
+  "description": "Build a custom soundboard in your browser: upload audio clips, trim them, set hotkeys and play pads live. No account, saved on your own device, free to start.",
+  "h1": "Custom Soundboard",
+  "heroText": "Build a custom soundboard from your own audio in minutes: upload audio clips or record new ones, drop them on pads, and fire each with a keyboard shortcut. No account needed — your clips stay on your device, and the free board gives you 64 pads.",
+  "ctas": [
+    {
+      "label": "Add your first sound",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your board, ready now",
+      "body": "The pad grid on this page is a working soundboard, not a demo. Drop or upload audio clips onto pads, record straight from your microphone, and press a pad to hear it. The first empty pad opens the add flow, so you are never hunting for a menu."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Five steps from a folder of clips to a board you can run live.",
+      "steps": [
+        {
+          "title": "Add your sounds",
+          "body": "Upload audio clips from your device in one drop, or record a new pad with your microphone. Recording asks for permission only on the recording screen, and if you decline, uploading still works. Empty and unreadable files are rejected with a clear message, so nothing silent breaks your board."
+        },
+        {
+          "title": "Shape each pad",
+          "body": "Trim clips to the exact moment you need, rename them so you can find them mid-show, color code the grid, set a gain control per pad so loud stingers sit level with quiet ambience, and switch loop on for sounds that should keep running."
+        },
+        {
+          "title": "Assign keyboard shortcuts",
+          "body": "Give every pad a key. The builder checks each assignment for conflicts, so two pads can never claim the same shortcut, and shortcuts are ignored while you type in a text field — your board never fires because you were naming a clip."
+        },
+        {
+          "title": "Play several pads at once",
+          "body": "Multi-pad playback is the default: layer a sting over running ambience without stopping either. An always-visible Stop All button and the Escape key end every sound at once, which matters when a scene turns fast."
+        },
+        {
+          "title": "Keep your board",
+          "body": "Your board and its audio are saved in local storage in your browser, so a reload brings everything back exactly as you left it. Export the board as a portable file with the audio embedded, and import it on any computer to rebuild the same board, shortcuts and colors included."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Free limits",
+      "body": "The free board is the full builder: add, record, trim, hotkey, play and export, with no sign-up and no watermark. Its limits are one board with 64 pads, clips up to 120 seconds, uploads up to 50MB, and exports up to 50MB. Paid plans raise those caps and add account backup, but they never gate the builder itself.",
+      "items": [
+        {
+          "title": "Storage is on your device",
+          "body": "Clips and boards live in your browser's own storage, which browsers quota per site: each site gets a generous share of your disk, and saved data is rarely cleared for a site you keep using ([MDN, browser storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)). If a save fails, the tool tells you plainly instead of failing silently."
+        },
+        {
+          "title": "Compared with other free boards",
+          "body": "The free plan of [DnD Soundboard](https://dndsoundboard.com/pricing) allows ten uploads of your own audio and three custom scenes of your own (as of 24 Dec 2026). The free board here carries 64 pads with loop and exports the board with audio embedded, so you are not locked in."
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "Who it is for",
+      "body": "",
+      "items": [
+        {
+          "title": "Streamers",
+          "body": "Fire stingers, alerts and reaction sounds by key press while you are live, without leaving your scene."
+        },
+        {
+          "title": "Podcasters",
+          "body": "Load intros, ad cues and transitions into pads and play them in the right order during recording."
+        },
+        {
+          "title": "Teachers",
+          "body": "Prepare quiz sounds and transitions for a lesson and run them from the keyboard — nothing to install on school machines."
+        },
+        {
+          "title": "Tabletop hosts",
+          "body": "Build a sound set per scene, trigger ambience and one-shot effects, and stop everything instantly when the story turns."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your audio stays yours",
+      "body": "Clips are processed and saved on your device and never uploaded to a server, and the site tracks no audio or text. Recording uses your microphone only after you allow it on the recording screen, and all recording stops when you close it. The [privacy policy](/privacy/) explains what the site itself stores; anything else goes through the form on the [contact page](/contact/) — include what you were doing and what happened."
+    },
+    {
+      "id": "start",
+      "title": "Start your board",
+      "body": "Your first pad is one drop away — press it below and add a sound."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this soundboard really free?",
+      "answer": "Yes. Every builder feature on this page — upload, record, trim, hotkeys, multi-pad playback and export — runs free without an account, within the caps listed above. What paid plans add, such as more boards and cloud backup, is on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Where are my clips stored?",
+      "answer": "In your browser's own storage on this device, not on a server. That is why the same board does not appear on another computer until you export and import it. Clearing your browser's site data removes saved boards, so export a backup first."
+    },
+    {
+      "question": "Can I use it on a phone or tablet?",
+      "answer": "Yes. Pads have touch-sized targets and the board saves on the device, so a phone handles playback and light editing. For recording and fine trims, a desktop with a physical keyboard is more comfortable."
+    },
+    {
+      "question": "Does recording need permission?",
+      "answer": "Only your browser's microphone permission, asked once with a clear button on the recording screen. The recording is trimmed and saved on your device like any uploaded clip; nothing is sent anywhere. If you decline, uploading still works."
+    },
+    {
+      "question": "Can I move my board to another computer?",
+      "answer": "Export it. The export file carries the board and every clip embedded, so importing it elsewhere rebuilds the same board — shortcuts, colors and pad layout intact, with no manual re-uploading of clips."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Custom Soundboard",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://customsoundboard.net/",
+        "description": "Build your own soundboard in the browser: upload or record clips, trim and color pads, assign conflict-checked keyboard shortcuts, play multiple pads at once and export the board with audio embedded.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free anonymous board: 64 pads, clips up to 120 seconds, 50MB uploads and exports."
+        }
+      }
+    ]
+  }
+}

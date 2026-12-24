@@ -1,0 +1,98 @@
+{
+  "title": "Custom Soundboard Privacy Policy — Local Audio and Data",
+  "description": "Read how Custom Soundboard handles local audio, microphone permission, browser storage, contact messages, and payment information.",
+  "h1": "Privacy Policy",
+  "heroText": "Custom Soundboard is built so your clips and playable boards stay on your device. This policy explains what remains in your browser, what you choose to send to us, and the choices available when you clear or remove data.",
+  "ctas": [
+    {
+      "label": "Make a custom soundboard",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-audio",
+      "title": "Audio and boards on your device",
+      "body": "Uploaded clips and recordings are saved with their board settings in your browser's private local storage on this device. They are not uploaded to a media library or sent to an audio-processing server.",
+      "items": [
+        {
+          "title": "What is kept locally",
+          "body": "A board can hold clip audio, names, colors, gain settings, loop settings, and keyboard assignments so the grid is ready when you return on the same browser profile."
+        },
+        {
+          "title": "Storage limits and deletion",
+          "body": "Space is governed by your browser's device storage quota. Clearing site data, removing the browser profile, or using a cleanup tool can permanently delete boards that were not exported."
+        },
+        {
+          "title": "Portable board files",
+          "body": "When you save a backup file, the exported board and its embedded audio are written to the location you choose. Anyone you give that file to can open its audio."
+        }
+      ]
+    },
+    {
+      "id": "microphone",
+      "title": "Microphone access",
+      "body": "A microphone is used only after your explicit action to record from microphone. Your browser asks for same-origin permission, and you can deny it.",
+      "items": [
+        {
+          "title": "While recording",
+          "body": "Microphone audio goes into the pad you are recording. Recording tracks are stopped when recording ends or you leave the recording page."
+        },
+        {
+          "title": "If permission is denied",
+          "body": "Denying microphone access does not block clip uploads. You can add an audio file from your device instead, or change the site's permission later in browser settings."
+        }
+      ]
+    },
+    {
+      "id": "messages-and-payments",
+      "title": "Messages, accounts, and payments",
+      "body": "We receive information when you actively send a message or use a paid checkout. We do not use your clips or pad text to track you or build advertising profiles.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "The message form stores your message, reply address, and any details you include so the site owner can investigate and respond. We keep them only as long as needed for support, dispute handling, or legal duties."
+        },
+        {
+          "title": "Paid purchases",
+          "body": "Stripe processes payment details for paid upgrades. We receive transaction and plan status needed to activate and support the purchase, rather than your full card number."
+        },
+        {
+          "title": "Cookies and similar files",
+          "body": "Only limited cookies are used for site operation and billing-related functions, not for selling your audio or text. See the [Custom Soundboard cookie policy](/cookies/) for browser controls."
+        }
+      ]
+    },
+    {
+      "id": "choices-and-changes",
+      "title": "Your choices and policy updates",
+      "body": "You can delete local boards from the tool or clear this site's data in browser settings. To ask about personal data in a support message or purchase record, write through [Custom Soundboard Contact](/contact/) with enough detail to identify the request.",
+      "items": [
+        {
+          "title": "Browser and legal rights",
+          "body": "Depending on where you live, you may have rights to access, correct, or delete personal data we hold about you. Rights that cannot be waived remain unaffected."
+        },
+        {
+          "title": "Policy changes",
+          "body": "If this policy changes materially, the updated text will be published on this page. Continued use after publication does not erase rights required by applicable law."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Custom Soundboard Privacy Policy",
+    "description": "How Custom Soundboard handles local audio, microphone permission, browser storage, messages, and payments.",
+    "url": "https://customsoundboard.net/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    }
+  }
+}

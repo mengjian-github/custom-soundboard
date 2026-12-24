@@ -1,0 +1,79 @@
+{
+  "title": "Custom Soundboard Cookie Policy — Cookies and Local Data",
+  "description": "Learn which cookies Custom Soundboard uses, how they differ from locally saved soundboards, and how to manage them in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "Custom Soundboard keeps your audio boards in browser storage rather than in cookies. This page explains the small text files and browser storage the site uses, and what happens when you clear them.",
+  "ctas": [
+    {
+      "label": "Open Custom Soundboard",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-vs-storage",
+      "title": "Cookies and board storage",
+      "body": "Cookies are small strings a website asks your browser to keep and send back with relevant requests. Your browser's local database is separate storage used here to keep whole clips and board settings on the device.",
+      "items": [
+        {
+          "title": "Why cookies are used",
+          "body": "Cookies can keep a signed-in session working, protect a request from forgery, or carry state needed to complete a secure checkout flow."
+        },
+        {
+          "title": "Why clips are not in cookies",
+          "body": "Audio clips are far larger than cookies can hold. Keeping clips in the browser's local database lets a board persist on this device without putting audio into request headers."
+        }
+      ]
+    },
+    {
+      "id": "types-we-use",
+      "title": "What the site stores",
+      "body": "We do not use cookies to send your audio or pad names to advertisers. Storage falls into a few functional categories.",
+      "items": [
+        {
+          "title": "Strictly necessary cookies",
+          "body": "Used for session continuity, security checks, and sign-in or checkout continuity where those features are used. The site may not work correctly without them."
+        },
+        {
+          "title": "Local board database",
+          "body": "Holds pad audio and settings on your device in browser storage. It is not a cookie, and storing it there does not upload your audio to us."
+        },
+        {
+          "title": "No advertising trackers",
+          "body": "We do not place cross-site advertising cookies to profile your listening or build a behavioral advertising audience from your soundboards."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies and clearing data",
+      "body": "Browser settings let you block or delete cookies for this site. Blocking all cookies can interfere with account sessions and paid checkout. For related data practices, read the [Custom Soundboard Privacy Policy](/privacy/) or reach [Custom Soundboard Contact](/contact/).",
+      "items": [
+        {
+          "title": "Clearing one site",
+          "body": "Use your browser's site-data controls for customsoundboard.net if you want to remove cookies and local board storage together. Check for an exported backup first."
+        },
+        {
+          "title": "Keeping local boards",
+          "body": "If you only want to remove cookies, choose a cookie-specific option rather than clearing all site data. Otherwise locally saved boards on this device may also be erased."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Custom Soundboard Cookie Policy",
+    "description": "Cookies, local browser storage, and browser controls at Custom Soundboard.",
+    "url": "https://customsoundboard.net/cookies/",
+    "author": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    }
+  }
+}

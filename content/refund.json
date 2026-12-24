@@ -1,0 +1,83 @@
+{
+  "title": "Custom Soundboard Refund Policy — Billing and Returns",
+  "description": "Learn how to request a Custom Soundboard refund, what to include, how reviews work, and how renewal cancellation differs.",
+  "h1": "Refund Policy",
+  "heroText": "If you believe a Custom Soundboard charge was wrong or a paid plan did not work as sold, write through our message form. Each request is reviewed against the payment record and the facts you provide; submitting a request is not an automatic approval.",
+  "ctas": [
+    {
+      "label": "Contact us about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "when-to-request",
+      "title": "When to ask for review",
+      "body": "Send a request promptly when something about the charge or the paid service looks wrong. Include the email used at purchase, the plan name, the charge date and amount, and a short explanation.",
+      "items": [
+        {
+          "title": "Duplicate or mistaken charges",
+          "body": "Share the transaction reference or receipt number from your payment email, with card numbers left out."
+        },
+        {
+          "title": "Paid access or fault problems",
+          "body": "Describe what paid capacity or feature failed, the browser you used, and the exact error text. Copy the message as text rather than sending a screen capture with private details."
+        },
+        {
+          "title": "Change-of-mind requests",
+          "body": "These are reviewed individually rather than promised automatically. Local boards you built or exported do not themselves prove or disprove a billing fault."
+        }
+      ]
+    },
+    {
+      "id": "review-process",
+      "title": "How a request is handled",
+      "body": "We verify the transaction with our payment provider and check the account or board issue described. You will receive a decision and any approved refund amount through the reply address you supplied.",
+      "steps": [
+        {
+          "title": "Send the request",
+          "body": "Use [Custom Soundboard Contact](/contact/) and state clearly that you are asking for a refund. Tell us whether you also want future renewals stopped."
+        },
+        {
+          "title": "Verification",
+          "body": "We match your request to the Stripe payment record and review relevant plan status. We may reply asking one or two specific questions before deciding."
+        },
+        {
+          "title": "Approved returns",
+          "body": "An approved refund is sent back through the original payment method. The bank or card issuer controls when the returned amount appears on your statement."
+        }
+      ]
+    },
+    {
+      "id": "renewal-and-rights",
+      "title": "Renewals, cancellations, and payment rights",
+      "body": "Asking for money back and cancelling a future billing period are different actions. Unless we confirm otherwise in writing, a refund request alone should not be treated as proof that future renewal has been cancelled.",
+      "items": [
+        {
+          "title": "Stopping future charges",
+          "body": "Say explicitly that you want renewal cancelled and include the purchase email so we can confirm the correct subscription. Plan prices and billing periods are listed on [Custom Soundboard Pricing](/pricing/)."
+        },
+        {
+          "title": "Your payment provider rights",
+          "body": "Trying to resolve a charge with us first can be quicker for both sides, but it does not waive any dispute or chargeback rights your bank or card network gives you."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Custom Soundboard Refund Policy",
+    "description": "How Custom Soundboard reviews and processes refund requests.",
+    "url": "https://customsoundboard.net/refund/",
+    "author": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    }
+  }
+}

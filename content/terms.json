@@ -1,0 +1,116 @@
+{
+  "title": "Custom Soundboard Terms of Service — Using the Site",
+  "description": "Read the terms for using Custom Soundboard, adding your own audio, using local storage, and buying optional paid plans.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Custom Soundboard. By using the site you agree to them; if you do not agree, do not use the service. Mandatory consumer protections where you live continue to apply.",
+  "ctas": [
+    {
+      "label": "Open the soundboard",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Custom Soundboard provides a browser soundboard for building and playing personal pad grids with uploaded or recorded audio. Free local features and optional paid plans are offered as described when you use or buy them.",
+      "items": [
+        {
+          "title": "Personal board tools",
+          "body": "You can add clips, trim and rename them, assign colors, gain and hotkeys, play pads together, and save or restore portable board files."
+        },
+        {
+          "title": "No hosted clip library",
+          "body": "We do not supply sound effects or sample packs for your pads. The grid and audio you add remain your responsibility."
+        }
+      ]
+    },
+    {
+      "id": "your-content",
+      "title": "Your audio and permissions",
+      "body": "You keep whatever rights you already hold in audio you add. Adding a clip does not transfer ownership of it to us.",
+      "items": [
+        {
+          "title": "Permission to use clips",
+          "body": "Only add music, voices, or recordings that you own or are authorized to use. Respect privacy, publicity, and intellectual property rights when recording other people."
+        },
+        {
+          "title": "No infringement by hotkeys",
+          "body": "You are responsible for how and where you play pads, including performances, broadcasts, recordings, and public playback."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the site to break the law, infringe rights, harass people, distribute malware, probe security controls without permission, or interfere with other visitors.",
+      "items": [
+        {
+          "title": "Files and board archives",
+          "body": "Do not try to bypass file-type or size checks or craft archive contents intended to execute code. We may reject files that are empty, corrupt, or unsafe to restore."
+        },
+        {
+          "title": "Availability",
+          "body": "We may change or discontinue parts of the service. We do not guarantee uninterrupted access, and maintenance or browser changes can affect playback."
+        }
+      ]
+    },
+    {
+      "id": "storage-and-plans",
+      "title": "Storage and paid plans",
+      "body": "Because boards live in your browser, keeping backups is your responsibility. Paid plans add the capacities stated on [Custom Soundboard Pricing](/pricing/) at the time of purchase.",
+      "items": [
+        {
+          "title": "Local data loss",
+          "body": "Clearing browser data, device failure, or exhausting available storage can cause loss of unexported boards. Use portable exports for backups you want to keep."
+        },
+        {
+          "title": "Billing terms",
+          "body": "Paid tiers charge the amount and period shown at checkout. For refund requests and how they are reviewed, see [Custom Soundboard Refund Policy](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "disclaimers",
+      "title": "Disclaimers and liability",
+      "body": "The service is provided on an as-available basis without promises that every browser, audio device, or file combination will work identically. Nothing here excludes liability or consumer guarantees that law does not allow us to exclude.",
+      "items": [
+        {
+          "title": "Indirect loss",
+          "body": "To the extent permitted by law, we are not liable for indirect or consequential losses or for audio and boards deleted from your device outside our control."
+        },
+        {
+          "title": "Independent service",
+          "body": "Custom Soundboard is an independent site run by its owner and is not affiliated with or endorsed by browser makers, Google, or Stripe."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes to these terms",
+      "body": "Updated terms will be posted on this page. Questions about these terms can be sent through [Custom Soundboard Contact](/contact/), which also explains what to include for billing or privacy messages.",
+      "items": [
+        {
+          "title": "Severability",
+          "body": "If a provision is unenforceable, the remaining provisions continue to apply as far as permitted by law."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Custom Soundboard Terms of Service",
+    "description": "Terms for using Custom Soundboard, adding audio, local storage, and paid plans.",
+    "url": "https://customsoundboard.net/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Custom Soundboard"
+    }
+  }
+}

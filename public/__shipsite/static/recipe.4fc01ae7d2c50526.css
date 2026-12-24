@@ -1,0 +1,4 @@
+
+:root{--background:#16181c;--surface:#f4f1ea;--text:#191b20;--accent:#f0522f;--on-accent:#fff;--secondary:#24506e;--radius:14px;--radius-control:8px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--surface)}
+h1,h2,.sb-display{font-family:'Archivo Black',system-ui,sans-serif}
