@@ -50,7 +50,8 @@ export function SiteHeader({ config, currentPath }: { config?: ChromeConfig; cur
   const pathname = usePathname();
   const path = currentPath ?? pathname;
   const brandName = resolved.brand?.name ?? resolved.brandName ?? "Custom Soundboard";
-  const links = (resolved.nav ?? []).map((link) => (
+  const nav = config && config.nav ? config.nav : fallbackConfig.nav ?? [];
+  const links = nav.map((link) => (
     <a
       key={link.href}
       className="ss-header-link"
@@ -66,8 +67,10 @@ export function SiteHeader({ config, currentPath }: { config?: ChromeConfig; cur
       className="sb-header"
       brand={
         <a className="sb-brand" href="/" aria-label={brandName + " — home"}>
-          {resolved.brandLogo ? (
-            <img className="brand-logo" src={resolved.brandLogo} alt="" width={26} height={26} />
+          {config?.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />
+          ) : fallbackConfig.brandLogo ? (
+            <img className="brand-logo" src={fallbackConfig.brandLogo} alt="" width={26} height={26} />
           ) : (
             <BrandMark />
           )}
@@ -83,13 +86,14 @@ export function SiteHeader({ config, currentPath }: { config?: ChromeConfig; cur
 export function SiteFooter({ config }: { config?: ChromeConfig }) {
   const resolved = config ?? fallbackConfig;
   const year = new Date().getFullYear();
+  const footerGroups = config && config.footerGroups ? config.footerGroups : fallbackConfig.footerGroups ?? [];
   return (
     <Footer className="sb-footer" smallprint={
       <>
         <p>© {year} {resolved.brandName}. {resolved.footerNote}</p>
       </>
     }>
-      {(resolved.footerGroups ?? []).map((group) => (
+      {footerGroups.map((group) => (
         <div className="sb-footer-group" key={group.title}>
           <p className="sb-footer-title">{group.title}</p>
           <ul>

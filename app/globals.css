@@ -49,16 +49,18 @@
   --background: #16181c;
   --surface: #f4f1ea;
   --surface-alt: #e7e2d7;
-  --text: #f4f1ea;
+  --text-on-dark: #f4f1ea;
+  --text: var(--text-on-dark);
+  --text-muted: color-mix(in srgb, var(--text) 62%, var(--background));
   --text-ink: #191b20;
   --muted-ink: #6b6a64;
+  --muted-ink-deep: #57564f;
   --line-light: #d6d0c4;
   --accent-bright: #f0522f;
-  --text-muted: #a8a49b;
   --line: #3a3f47;
-  --accent: #d8401f;
+  --accent: #d03d1e;
   --accent-deep: #b8341a;
-  --accent-ink: #16181c;
+  --accent-ink: #ffffff;
   --on-accent: #ffffff;
   --accent-soft: #3a2622;
   --accent-line: #b05a41;
@@ -196,8 +198,12 @@ body { background: var(--background); color: var(--text); line-height: 1.55; }
 .sb-points { list-style: disc; padding-left: 22px; display: grid; gap: 10px; }
 .sb-point-title { font-weight: 700; }
 .sb-cards { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.sb-card { background: var(--surface); border-radius: var(--radius-panel); padding: 18px; }
+.sb-card { background: var(--surface); border-radius: var(--radius-panel); padding: 18px; color: var(--text-ink); }
 .sb-card .sb-point-title { margin: 0 0 6px; }
+.sb-card .sb-body { color: var(--muted-ink); }
+/* Reading bands sit on the dark page field, so they keep the light inks
+   inherited from body (design 4.1: #16181c carries only #f4f1ea/#a8a49b);
+   the dark inks belong to the light surfaces (cards, tiers, table, form). */
 .sb-start { text-align: left; }
 .sb-start-row { margin-top: 18px; }
 
@@ -212,11 +218,11 @@ body { background: var(--background); color: var(--text); line-height: 1.55; }
 .sb-faq-item p { margin: 0 0 14px; }
 
 /* Footer */
-.sb-footer { background: var(--surface-alt); border-top: 1px solid var(--line); }
+.sb-footer { background: var(--surface-alt); border-top: 1px solid var(--line); color: var(--text-ink); }
 .sb-footer-group .sb-footer-title { font-weight: 700; margin: 0 0 10px; font-size: 14px; }
 .sb-footer-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.sb-footer-group a { color: var(--text-muted); text-decoration: none; }
-.sb-footer-group a:hover { color: var(--text); text-decoration: underline; }
+.sb-footer-group a { color: var(--muted-ink-deep); text-decoration: none; }
+.sb-footer-group a:hover { color: var(--text-ink); text-decoration: underline; }
 
 /* ===== Inner pages (pricing, contact, legal) ===== */
 body { background: var(--background); color: var(--text); }
@@ -229,7 +235,7 @@ body { background: var(--background); color: var(--text); }
 .sb-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 28px 0 0; align-items: stretch; }
 .sb-tier { background: var(--surface); color: var(--text-ink); border-radius: var(--radius-panel); padding: 22px; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line-light); }
 .sb-tier-featured { border: 2px solid var(--accent-bright); }
-.sb-tier-flag { display: inline-block; align-self: flex-start; background: var(--accent-bright); color: #fff; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
+.sb-tier-flag { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
 .sb-tier-name { font-family: var(--font-display); font-size: 19px; margin: 0; }
 .sb-tier-price { font-family: var(--font-display); font-size: 34px; line-height: 1.1; margin: 0; }
 .sb-tier-alt { color: var(--muted-ink); font-size: 14px; margin: 0; }

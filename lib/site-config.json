@@ -6,432 +6,306 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Custom Soundboard — Make Your Own Soundboard Online",
-    "description": "Build a custom soundboard in your browser: upload audio clips, trim them, set hotkeys and play pads live. No account, saved on your own device, free to start.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:ccbaee2cc58b8719b11cfbef05e687ba7a2d8dc97b095e476f1ed35ac15fd756",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Custom Soundboard Pricing — Free and Paid Plans",
-    "description": "A free board with 64 pads, Creator from $2.99/mo and Studio from $9.99/mo for more boards, bigger exports and account backup. Cancel any time.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "eeacbdbeadeb5b611f51fe515de090e49770f23b8096db97efc461924f2b7fcd",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:712532207ef39315f8658f589f2e5829d38e572f986a9164eb5e36d52fffd31d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Custom Soundboard Contact — Help With Boards and Billing",
-    "description": "Contact Custom Soundboard about a board, microphone recording, local backup, or a paid plan. Send the details that help us investigate your message.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ef236b3ff2ef6577fd7ed1034cb7c057a11eb370088c8ceb5482fadceabd2f17",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6ec3ec71acd28808ab7c6c54d9d23ce46c77d2581df1a5dd4e3024c7b551f0bf",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Custom Soundboard Privacy Policy — Local Audio and Data",
-    "description": "Read how Custom Soundboard handles local audio, microphone permission, browser storage, contact messages, and payment information.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f813d43019847d01b53c6fd6726b0a1f9243f93302e86dbf202250a43a907ae1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4edb8a238cdeb4b8ba4ed61f40b2c8de26bd1e5297000eae4058621bf85e9683",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Custom Soundboard Terms of Service — Using the Site",
-    "description": "Read the terms for using Custom Soundboard, adding your own audio, using local storage, and buying optional paid plans.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3db1fcee5744cb67106a83d857b7c9684500927e1a801f32605ecf62a6dc354a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a178a6a91bbcfe1b41dd3d6cf91b241882add3b070ef85a3cdf1ee8dfdbb1ede",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Custom Soundboard Cookie Policy — Cookies and Local Data",
-    "description": "Learn which cookies Custom Soundboard uses, how they differ from locally saved soundboards, and how to manage them in your browser.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Custom Soundboard Cookie Policy — Cookies and Local Data",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4c7048bfbf4e4a326d10e25b989dcf508db2afa4a8637f4e5b835dc19f4a5e2a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9754f14eaf8f4e2cb6b360a29d834b793b6a85dddd5b127262a6d520699ceb02",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Custom Soundboard Refund Policy — Billing and Returns",
-    "description": "Learn how to request a Custom Soundboard refund, what to include, how reviews work, and how renewal cancellation differs.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Custom Soundboard Refund Policy — Billing and Returns",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "799643849571eeaa934d98a6dd9c0a265b1e3f48dbae4c86d59cee79682c9903",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:eaf24c587048f7061b88d4f19a914b05551fffa546a130eed2f3e876092fcb13",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Custom Soundboard — Make Your Own Soundboard Online",
+      "description": "Build a custom soundboard in your browser: upload audio clips, trim them, set hotkeys and play pads live. No account, saved on your own device, free to start.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ccbaee2cc58b8719b11cfbef05e687ba7a2d8dc97b095e476f1ed35ac15fd756",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Custom Soundboard Pricing — Free and Paid Plans",
+      "description": "A free board with 64 pads, Creator from $2.99/mo and Studio from $9.99/mo for more boards, bigger exports and account backup. Cancel any time.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "eeacbdbeadeb5b611f51fe515de090e49770f23b8096db97efc461924f2b7fcd",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:712532207ef39315f8658f589f2e5829d38e572f986a9164eb5e36d52fffd31d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Custom Soundboard Contact — Help With Boards and Billing",
+      "description": "Contact Custom Soundboard about a board, microphone recording, local backup, or a paid plan. Send the details that help us investigate your message.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ef236b3ff2ef6577fd7ed1034cb7c057a11eb370088c8ceb5482fadceabd2f17",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6ec3ec71acd28808ab7c6c54d9d23ce46c77d2581df1a5dd4e3024c7b551f0bf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Custom Soundboard Privacy Policy — Local Audio and Data",
+      "description": "Read how Custom Soundboard handles local audio, microphone permission, browser storage, contact messages, and payment information.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f813d43019847d01b53c6fd6726b0a1f9243f93302e86dbf202250a43a907ae1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4edb8a238cdeb4b8ba4ed61f40b2c8de26bd1e5297000eae4058621bf85e9683",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Custom Soundboard Terms of Service — Using the Site",
+      "description": "Read the terms for using Custom Soundboard, adding your own audio, using local storage, and buying optional paid plans.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3db1fcee5744cb67106a83d857b7c9684500927e1a801f32605ecf62a6dc354a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a178a6a91bbcfe1b41dd3d6cf91b241882add3b070ef85a3cdf1ee8dfdbb1ede",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Custom Soundboard Cookie Policy — Cookies and Local Data",
+      "description": "Learn which cookies Custom Soundboard uses, how they differ from locally saved soundboards, and how to manage them in your browser.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Custom Soundboard Cookie Policy — Cookies and Local Data",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4c7048bfbf4e4a326d10e25b989dcf508db2afa4a8637f4e5b835dc19f4a5e2a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9754f14eaf8f4e2cb6b360a29d834b793b6a85dddd5b127262a6d520699ceb02",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Custom Soundboard Refund Policy — Billing and Returns",
+      "description": "Learn how to request a Custom Soundboard refund, what to include, how reviews work, and how renewal cancellation differs.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Custom Soundboard Refund Policy — Billing and Returns",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "799643849571eeaa934d98a6dd9c0a265b1e3f48dbae4c86d59cee79682c9903",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:eaf24c587048f7061b88d4f19a914b05551fffa546a130eed2f3e876092fcb13",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#16181c",
-  "surface": "#f4f1ea",
-  "text": "#191b20",
-  "accent": "#f0522f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#16181c",
     "surface": "#f4f1ea",
     "text": "#191b20",
     "accent": "#f0522f",
-    "secondary": "#24506e",
-    "gradient": {
-      "angle": 180,
-      "from": "#301f1e",
-      "to": "#572922"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#16181c",
+      "surface": "#f4f1ea",
+      "text": "#191b20",
+      "accent": "#f0522f",
+      "secondary": "#24506e",
+      "gradient": {
+        "angle": 180,
+        "from": "#301f1e",
+        "to": "#572922"
+      },
+      "font": "\"Inter\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
+      "headingFont": "\"Archivo Black\",\"Archivo\",system-ui,sans-serif"
     },
-    "font": "\"Inter\",system-ui,-apple-system,\"Segoe UI\",sans-serif",
-    "headingFont": "\"Archivo Black\",\"Archivo\",system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact single-line H1 on the signal field, tool directl",
-    "tool": "one bounded white pad-wall workbench spanning the content wi",
-    "cards": "unframed title-over-one-sentence rows",
-    "faq": "single column question-above-answer disclosures",
-    "table": "header rule only, tinted even rows, phone row cards",
-    "actions": "one closing signal band carrying a single underlined tool ve",
-    "input": "",
-    "primary": "",
-    "secondary": "",
-    "upload": "",
-    "slider": "",
-    "select": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "one compact single-line H1 on the signal field, tool directl",
+      "tool": "one bounded white pad-wall workbench spanning the content wi",
+      "cards": "unframed title-over-one-sentence rows",
+      "faq": "single column question-above-answer disclosures",
+      "table": "header rule only, tinted even rows, phone row cards",
+      "actions": "one closing signal band carrying a single underlined tool ve",
+      "input": "",
+      "primary": "",
+      "secondary": "",
+      "upload": "",
+      "slider": "",
+      "select": ""
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.5,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your clips. Your keys. Sixty-four pads, no sign-up.",
-    "lede": "Build a soundboard from your own audio in the browser: hotkey-ready pads, always-visible Stop All, and an export your clips can travel with."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.25
       },
-      {
-        "type": "stack",
-        "variant": "深墨色场自页眉连续铺下包住题名、板墙与状态行",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑工具题名贴内容左缘，无导语无徽章无图片",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "capability": "contact-message"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "贴工作台底边的一行 role=status 活文本",
-            "source": "tool"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "工具正下方的短答",
-        "source": "tool",
-        "emphasis": "normal"
-      },
-      {
-        "type": "steps",
-        "variant": "五步，普通数字与正文同字号",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "cards",
-            "variant": "无框题文行：标题在上一句在下",
-            "source": "limits",
-            "span": 6
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "四条无框题文行",
-        "source": "who"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "隐私正文，行长受控",
-            "source": "privacy",
-            "span": 7
-          },
-          {
-            "type": "cards",
-            "variant": "两条无框定义行",
-            "source": "privacy",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "深色带上一个带下划线的工具动词指向 #tool",
-        "source": "start"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.5,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深色题带一行页标题加冻结导语",
-          "source": "plans"
-        },
-        {
-          "type": "actions",
-          "variant": "计费切换（月/年，年付带省多少）",
-          "source": "plans"
-        },
-        {
-          "type": "cards",
-          "variant": "四张方案卡并排：Free / Creator / Studio / Studio Lifetime，推荐档 accent",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "表头下一条 2px 线，偶数行浅井底，手机重排为带标签行卡",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "单列问上答下折叠",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "深色带上一个带下划线的工具动词指向 /#tool",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your clips. Your keys. Sixty-four pads, no sign-up.",
+      "lede": "Build a soundboard from your own audio in the browser: hotkey-ready pads, always-visible Stop All, and an export your clips can travel with."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -439,58 +313,73 @@
           "type": "nav"
         },
         {
-          "type": "hero",
-          "variant": "深色题带一行页标题加冻结导语",
-          "source": "what-to-write"
-        },
-        {
-          "type": "form",
-          "variant": "姓名、邮箱、正文与发送按钮，表单底边一行状态",
-          "source": "what-to-write",
-          "capability": "contact-message",
+          "type": "stack",
+          "variant": "深墨色场自页眉连续铺下包住题名、板墙与状态行",
           "children": [
             {
-              "type": "input",
-              "label": "Name",
-              "name": "name",
-              "required": true
+              "type": "hero",
+              "variant": "一行紧凑工具题名贴内容左缘，无导语无徽章无图片",
+              "emphasis": "lead"
             },
             {
-              "type": "input",
-              "label": "Email",
-              "name": "email",
-              "required": true,
-              "inputType": "email"
+              "type": "tool",
+              "capability": "contact-message"
             },
             {
-              "type": "textarea",
-              "label": "Message",
-              "name": "message",
-              "required": true
+              "type": "statusStrip",
+              "variant": "贴工作台底边的一行 role=status 活文本",
+              "source": "tool"
             }
           ]
+        },
+        {
+          "type": "prose",
+          "variant": "工具正下方的短答",
+          "source": "tool",
+          "emphasis": "normal"
+        },
+        {
+          "type": "steps",
+          "variant": "五步，普通数字与正文同字号",
+          "source": "how-it-works"
         },
         {
           "type": "row",
           "children": [
             {
               "type": "cards",
-              "variant": "写什么：账单 / 播放录音故障 / 隐私请求",
-              "source": "what-to-write",
-              "span": 6
-            },
-            {
-              "type": "cards",
-              "variant": "附带哪些信息",
-              "source": "details-to-include",
+              "variant": "无框题文行：标题在上一句在下",
+              "source": "limits",
               "span": 6
             }
           ]
         },
         {
-          "type": "prose",
-          "variant": "支持边界与到隐私、条款、价格、退款的链接",
-          "source": "limits-of-support"
+          "type": "cards",
+          "variant": "四条无框题文行",
+          "source": "who"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "隐私正文，行长受控",
+              "source": "privacy",
+              "span": 7
+            },
+            {
+              "type": "cards",
+              "variant": "两条无框定义行",
+              "source": "privacy",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "深色带上一个带下划线的工具动词指向 #tool",
+          "source": "start"
         },
         {
           "type": "footer"
@@ -498,524 +387,656 @@
       ]
     }
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深色题带一行页标题加冻结导语"
-        },
-        {
-          "type": "prose",
-          "source": "local-audio"
-        },
-        {
-          "type": "prose",
-          "source": "microphone"
-        },
-        {
-          "type": "prose",
-          "source": "messages-and-payments"
-        },
-        {
-          "type": "prose",
-          "source": "choices-and-changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深色题带一行页标题加冻结导语",
+            "source": "plans"
+          },
+          {
+            "type": "actions",
+            "variant": "计费切换（月/年，年付带省多少）",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "四张方案卡并排：Free / Creator / Studio / Studio Lifetime，推荐档 accent",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "表头下一条 2px 线，偶数行浅井底，手机重排为带标签行卡",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "单列问上答下折叠",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "深色带上一个带下划线的工具动词指向 /#tool",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深色题带一行页标题加冻结导语",
+            "source": "what-to-write"
+          },
+          {
+            "type": "form",
+            "variant": "姓名、邮箱、正文与发送按钮，表单底边一行状态",
+            "source": "what-to-write",
+            "capability": "contact-message",
+            "children": [
+              {
+                "type": "input",
+                "label": "Name",
+                "name": "name",
+                "required": true
+              },
+              {
+                "type": "input",
+                "label": "Email",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
+              },
+              {
+                "type": "textarea",
+                "label": "Message",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "写什么：账单 / 播放录音故障 / 隐私请求",
+                "source": "what-to-write",
+                "span": 6
+              },
+              {
+                "type": "cards",
+                "variant": "附带哪些信息",
+                "source": "details-to-include",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "支持边界与到隐私、条款、价格、退款的链接",
+            "source": "limits-of-support"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深色题带一行页标题加冻结导语"
+          },
+          {
+            "type": "prose",
+            "source": "local-audio"
+          },
+          {
+            "type": "prose",
+            "source": "microphone"
+          },
+          {
+            "type": "prose",
+            "source": "messages-and-payments"
+          },
+          {
+            "type": "prose",
+            "source": "choices-and-changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深色题带一行页标题加冻结导语"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "your-content"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "storage-and-plans"
+          },
+          {
+            "type": "prose",
+            "source": "disclaimers"
+          },
+          {
+            "type": "prose",
+            "source": "changes-and-contact"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深色题带一行页标题加冻结导语"
+          },
+          {
+            "type": "prose",
+            "source": "cookies-vs-storage"
+          },
+          {
+            "type": "prose",
+            "source": "types-we-use"
+          },
+          {
+            "type": "prose",
+            "source": "managing-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深色题带一行页标题加冻结导语"
+          },
+          {
+            "type": "steps",
+            "source": "when-to-request"
+          },
+          {
+            "type": "steps",
+            "source": "review-process"
+          },
+          {
+            "type": "prose",
+            "source": "renewal-and-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深色题带一行页标题加冻结导语"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "your-content"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "storage-and-plans"
-        },
-        {
-          "type": "prose",
-          "source": "disclaimers"
-        },
-        {
-          "type": "prose",
-          "source": "changes-and-contact"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深色题带一行页标题加冻结导语"
-        },
-        {
-          "type": "prose",
-          "source": "cookies-vs-storage"
-        },
-        {
-          "type": "prose",
-          "source": "types-we-use"
-        },
-        {
-          "type": "prose",
-          "source": "managing-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深色题带一行页标题加冻结导语"
-        },
-        {
-          "type": "steps",
-          "source": "when-to-request"
-        },
-        {
-          "type": "steps",
-          "source": "review-process"
-        },
-        {
-          "type": "prose",
-          "source": "renewal-and-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a support message",
-    "summary": "把访客填写的姓名、邮箱与正文整理成一条可发送的支持消息并在表单上给出状态",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
+    {
+      "id": "contact-message",
+      "title": "Send a support message",
+      "summary": "把访客填写的姓名、邮箱与正文整理成一条可发送的支持消息并在表单上给出状态",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "消息内容只用于回复本次询问，不与音频或板子数据关联。",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true,
+          "multiline": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "消息内容只用于回复本次询问，不与音频或板子数据关联。",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Name",
-        "required": true
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Sent message status"
+        }
+      ],
+      "states": {
+        "idle": "表单待填",
+        "working": "正在发送",
+        "success": "Message sent.",
+        "error": "请检查邮箱格式与必填项",
+        "empty": "未填写时不发送"
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Email",
-        "required": true
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "邮箱格式正确",
+          "message": "Enter an email we can reply to."
+        },
+        {
+          "id": "message-len",
+          "rule": "正文 ≥ 20 字符",
+          "message": "Tell us a little more so we can help."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 1048576,
+        "notes": "单条消息上限 10000 字符"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Message",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Sent message status"
-      }
-    ],
-    "states": {
-      "idle": "表单待填",
-      "working": "正在发送",
-      "success": "Message sent.",
-      "error": "请检查邮箱格式与必填项",
-      "empty": "未填写时不发送"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "邮箱格式正确",
-        "message": "Enter an email we can reply to."
-      },
-      {
-        "id": "message-len",
-        "rule": "正文 ≥ 20 字符",
-        "message": "Tell us a little more so we can help."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 1048576,
-      "notes": "单条消息上限 10000 字符"
-    },
-    "telemetry": [
-      "contact-sent"
-    ]
-  }
-],
+      "telemetry": [
+        "contact-sent"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "pad-grid-builder",
-    "title": "Custom Soundboard pad grid builder",
-    "jtbd": "Add your own clips to a pad grid by upload or mic recording, trim, rename, color, set gain, loop and assign a conflict-checked hotkey per pad, play multiple pads with Stop All, and export the board with embedded audio to reimport.",
-    "inputs": [
-      {
-        "id": "mode",
-        "kind": "select",
-        "label": "Add sounds",
-        "required": true,
-        "options": [
-          {
-            "value": "upload",
-            "label": "Upload files"
+    {
+      "id": "pad-grid-builder",
+      "title": "Custom Soundboard pad grid builder",
+      "jtbd": "Add your own clips to a pad grid by upload or mic recording, trim, rename, color, set gain, loop and assign a conflict-checked hotkey per pad, play multiple pads with Stop All, and export the board with embedded audio to reimport.",
+      "inputs": [
+        {
+          "id": "mode",
+          "kind": "select",
+          "label": "Add sounds",
+          "required": true,
+          "options": [
+            {
+              "value": "upload",
+              "label": "Upload files"
+            },
+            {
+              "value": "record",
+              "label": "Record from microphone"
+            }
+          ]
+        },
+        {
+          "id": "pad-name",
+          "kind": "text",
+          "label": "Pad name",
+          "placeholder": "Alert long"
+        },
+        {
+          "id": "gain",
+          "kind": "number",
+          "label": "Gain"
+        },
+        {
+          "id": "loop",
+          "kind": "select",
+          "label": "Loop",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "on",
+              "label": "On"
+            }
+          ]
+        },
+        {
+          "id": "trim-start",
+          "kind": "number",
+          "label": "Trim start (s)"
+        },
+        {
+          "id": "trim-end",
+          "kind": "number",
+          "label": "Trim end (s)"
+        },
+        {
+          "id": "hotkey",
+          "kind": "text",
+          "label": "Hotkey",
+          "placeholder": "Press a key"
+        }
+      ],
+      "output": {
+        "label": "A playable board",
+        "description": "64 格板墙：每个已填格子显示名称、声纹条与热键角标，点格或按热键即播，多格可叠加，Stop All 与 Esc 全停；Export board 生成含嵌入音频的 JSON 文件，Import board 可在全新环境恢复同一块板。"
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "mode": "upload"
           },
-          {
-            "value": "record",
-            "label": "Record from microphone"
-          }
-        ]
-      },
-      {
-        "id": "pad-name",
-        "kind": "text",
-        "label": "Pad name",
-        "placeholder": "Alert long"
-      },
-      {
-        "id": "gain",
-        "kind": "number",
-        "label": "Gain"
-      },
-      {
-        "id": "loop",
-        "kind": "select",
-        "label": "Loop",
-        "options": [
-          {
-            "value": "off",
-            "label": "Off"
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "hotkey-conflict",
+          "given": {
+            "mode": "upload",
+            "hotkey": "Q"
           },
-          {
-            "value": "on",
-            "label": "On"
-          }
-        ]
-      },
-      {
-        "id": "trim-start",
-        "kind": "number",
-        "label": "Trim start (s)"
-      },
-      {
-        "id": "trim-end",
-        "kind": "number",
-        "label": "Trim end (s)"
-      },
-      {
-        "id": "hotkey",
-        "kind": "text",
-        "label": "Hotkey",
-        "placeholder": "Press a key"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "already used"
+            }
+          ]
+        },
+        {
+          "id": "loop-and-gain",
+          "given": {
+            "mode": "upload",
+            "loop": "on",
+            "gain": "0.5",
+            "pad-name": "Rain bed"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Rain bed"
+            },
+            {
+              "kind": "contains",
+              "value": "Loop on"
+            }
+          ]
+        },
+        {
+          "id": "stop-all",
+          "given": {
+            "mode": "upload"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Stop All"
+            }
+          ]
+        },
+        {
+          "id": "export-roundtrip",
+          "given": {
+            "mode": "upload"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Export board"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "所有解码、剪辑、热键与导出在访客浏览器内完成；音频不出设备，服务端收到的音频字节数为 0。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Add your own clips to a pad grid by upload or mic recording, trim, rename, color, set gain, loop and assign a conflict-checked hotkey per pad, play multiple pads with Stop All, and export the board with embedded audio to reimport."
     ],
-    "output": {
-      "label": "A playable board",
-      "description": "64 格板墙：每个已填格子显示名称、声纹条与热键角标，点格或按热键即播，多格可叠加，Stop All 与 Esc 全停；Export board 生成含嵌入音频的 JSON 文件，Import board 可在全新环境恢复同一块板。"
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "mode": "upload"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "hotkey-conflict",
-        "given": {
-          "mode": "upload",
-          "hotkey": "Q"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "already used"
-          }
-        ]
-      },
-      {
-        "id": "loop-and-gain",
-        "given": {
-          "mode": "upload",
-          "loop": "on",
-          "gain": "0.5",
-          "pad-name": "Rain bed"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Rain bed"
-          },
-          {
-            "kind": "contains",
-            "value": "Loop on"
-          }
-        ]
-      },
-      {
-        "id": "stop-all",
-        "given": {
-          "mode": "upload"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Stop All"
-          }
-        ]
-      },
-      {
-        "id": "export-roundtrip",
-        "given": {
-          "mode": "upload"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Export board"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "所有解码、剪辑、热键与导出在访客浏览器内完成；音频不出设备，服务端收到的音频字节数为 0。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Add your own clips to a pad grid by upload or mic recording, trim, rename, color, set gain, loop and assign a conflict-checked hotkey per pad, play multiple pads with Stop All, and export the board with embedded audio to reimport."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "887b4cacc05700bb53af83da54404a39259e5e4d6a6d89fcf426afada2e3d240",
   "assetPlan": [
-  {
-    "path": "/images/entities/boards.svg",
-    "subject": "Boards",
-    "purpose": "",
-    "alt": "Boards",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Boards",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pads-per-board.svg",
-    "subject": "Pads per board",
-    "purpose": "",
-    "alt": "Pads per board",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pads per board",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/max-clip-length.svg",
-    "subject": "Max clip length",
-    "purpose": "",
-    "alt": "Max clip length",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Max clip length",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/max-upload-per-file.svg",
-    "subject": "Max upload per file",
-    "purpose": "",
-    "alt": "Max upload per file",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Max upload per file",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-backup-of-boards.svg",
-    "subject": "Cloud backup of boards",
-    "purpose": "",
-    "alt": "Cloud backup of boards",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud backup of boards",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/boards.svg",
+      "subject": "Boards",
+      "purpose": "",
+      "alt": "Boards",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Boards",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pads-per-board.svg",
+      "subject": "Pads per board",
+      "purpose": "",
+      "alt": "Pads per board",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pads per board",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-clip-length.svg",
+      "subject": "Max clip length",
+      "purpose": "",
+      "alt": "Max clip length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Max clip length",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-upload-per-file.svg",
+      "subject": "Max upload per file",
+      "purpose": "",
+      "alt": "Max upload per file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Max upload per file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-backup-of-boards.svg",
+      "subject": "Cloud backup of boards",
+      "purpose": "",
+      "alt": "Cloud backup of boards",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud backup of boards",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#16181c;--surface:#f4f1ea;--surface-alt:#e7e2d7;--text:#191b20;--text-on-dark:#f4f1ea;--accent:#f0522f;--on-accent:#ffffff;--accent-deep:#d8401f;--accent-deeper:#b8341a;--secondary:#24506e;--line:#d6d0c4;--muted:#6b6a64;--muted-on-dark:#a8a49b;--radius:14px;--radius-control:8px;--font-display:\"Archivo Black\",\"Archivo\",system-ui,sans-serif;--font-body:\"Inter\",system-ui,-apple-system,\"Segoe UI\",sans-serif}\nhtml{background:var(--background);color:var(--text-on-dark);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background)}\nh1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.15;letter-spacing:0;color:inherit}\nh1{font-size:44px}h2{font-size:32px}h3{font-size:24px}\np,li{max-width:68ch}\na{color:inherit}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "pad-grid-builder"
+    "executableCapabilityIds": [
+      "contact-message",
+      "pad-grid-builder"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Custom Soundboard runs in your browser on customsoundboard.net. An independent site, not affiliated with any platform or brand it mentions. Plan limits and dates are stated as published; nothing here is legal, medical or financial advice.",
+  "analyticsTags": {
+    "clarity": "zy32prngd4",
+    "gtm": "GTM-557XX2WL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "customsoundboard.net"
+    }
   }
-],
-  "footerNote": "Custom Soundboard runs in your browser on customsoundboard.net. An independent site, not affiliated with any platform or brand it mentions. Plan limits and dates are stated as published; nothing here is legal, medical or financial advice."
 }

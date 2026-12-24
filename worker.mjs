@@ -33,8 +33,8 @@ import { createApiRouter } from "./backend/api.mjs";
 // Stripe relay's /api routes before this site's own. When the kit files are
 // absent (a static-only tree) these imports resolve to no-ops, so the Worker
 // still builds and the site's own routes still answer.
-import { mountShipsiteAuth, handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
-import { mountShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -220,12 +220,12 @@ export default {
 
     // 3. Sign-in (if this site's own Worker route needs it) before the
     //    SPA/static path so /api on the preview can stay authenticated.
-    const authResponse = await mountShipsiteAuth(request, env, ctx);
+    const authResponse = await handleShipsiteAuth(request, env, ctx);
     if (authResponse) return authResponse;
 
     // 4. Relay (if this site's own Worker route needs it) before the SPA/static
     //    path so /api on the preview can stay authenticated.
-    const relayResponse = await mountShipsiteRelay(request, env, ctx);
+    const relayResponse = await handleShipsiteRelay(request, env, ctx);
     if (relayResponse) return relayResponse;
 
     // 5. The site's own API: sign-in session state, payments, contact, events

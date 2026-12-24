@@ -22,7 +22,7 @@ export const recipe = {
 
 /** The recipe as CSS, for renderers that inline it (prebuild cards, not-found). */
 export const recipeStyles = `
-:root{--background:#16181c;--surface:#f4f1ea;--text:#191b20;--accent:#f0522f;--on-accent:#fff;--secondary:#24506e;--radius:14px;--radius-control:8px}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--surface)}
+:root{--background:#16181c;--surface:#f4f1ea;--surface-alt:#e7e2d7;--text-on-dark:#f4f1ea;--text:var(--text-on-dark);--text-muted:color-mix(in srgb,var(--text) 62%,var(--background));--text-ink:#191b20;--muted-ink:#6b6a64;--muted-ink-deep:#57564f;--accent:#d03d1e;--accent-bright:#f0522f;--accent-deep:#b8341a;--accent-ink:#ffffff;--on-accent:#ffffff;--secondary:#24506e;--line:#3a3f47;--radius:14px;--radius-control:8px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--background)}
 h1,h2,.sb-display{font-family:'Archivo Black',system-ui,sans-serif}
 `;

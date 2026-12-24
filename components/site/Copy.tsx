@@ -8,7 +8,8 @@ export function Copy({ text, className }: { text: string; className?: string }) 
   return <p className={className}>{renderCopy(text)}</p>;
 }
 
-export function renderCopy(text: string): React.ReactNode {
+export function renderCopy(text: string | undefined): React.ReactNode {
+  if (!text) return null;
   const parts: React.ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0;

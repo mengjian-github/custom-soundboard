@@ -136,7 +136,7 @@ export default function HomePage() {
 }
 
 
-function renderCopy(value: string) {
+function renderCopy(value: string | undefined) {
   const text = String(value ?? "");
   const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
   return chunks.map((chunk, index) => {
