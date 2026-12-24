@@ -21,10 +21,21 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7d8c04cc-7a9-custom-soundboa.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7d8c04cc-7a9"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "customsoundboard-net"
+database_id = "6deda203-212d-4acc-83c6-6587c36e9f19"
 
 [env.preview]
 name = "customsoundboard-net-preview"
 workers_dev = true
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "customsoundboard-net-preview"
+database_id = "22bdaed2-eb6e-4b14-80eb-46d9dc91f2cf"
 
 [env.preview.assets]
 directory = "dist"
@@ -41,6 +52,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7d8c04cc-7a9-custom-soundboa.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_7d8c04cc-7a9"
 
 [env.production]
 name = "customsoundboard-net"
@@ -61,3 +73,4 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7d8c04cc-7a9-custom-soundboa.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7d8c04cc-7a9"

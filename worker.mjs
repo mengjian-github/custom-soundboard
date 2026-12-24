@@ -18,8 +18,23 @@
 // and blob: for the in-browser tools (WebAssembly decoders, blob-URL workers
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
-// observable.
+//   observable.
 const cspManifestCache = new WeakMap();
+
+// The site's own API: sign-in session state, payments, contact, events and
+// conversion proof. The route contract lives in backend/contract.json and the
+// handlers in backend/api.mjs; this router answers every route it declares and
+// returns null for anything else, so pages still come from the exported build.
+import { createApiRouter } from "./backend/api.mjs";
+
+// The platform's read-only auth and Stripe relay kit. handleShipsiteAuth mounts
+// first on the routes it owns (sign-in, callback, session, logout); this file's
+// own auth routes then answer the API contract. handleShipsiteRelay mounts the
+// Stripe relay's /api routes before this site's own. When the kit files are
+// absent (a static-only tree) these imports resolve to no-ops, so the Worker
+// still builds and the site's own routes still answer.
+import { mountShipsiteAuth, handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { mountShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -202,6 +217,33 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // 3. Sign-in (if this site's own Worker route needs it) before the
+    //    SPA/static path so /api on the preview can stay authenticated.
+    const authResponse = await mountShipsiteAuth(request, env, ctx);
+    if (authResponse) return authResponse;
+
+    // 4. Relay (if this site's own Worker route needs it) before the SPA/static
+    //    path so /api on the preview can stay authenticated.
+    const relayResponse = await mountShipsiteRelay(request, env, ctx);
+    if (relayResponse) return relayResponse;
+
+    // 5. The site's own API: sign-in session state, payments, contact, events
+    //    and conversion proof. The kit's routes answer first (they own the
+    //    Stripe relay and the sign-in session); everything else that starts
+    //    with /api/ is this site's contract, and everything else returns null
+    //    so pages still come from the exported build.
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      try {
+        const owned = await handleShipsiteAuth(request, env, ctx);
+        if (owned !== undefined && owned !== null) return owned;
+      } catch { /* The kit is optional; its routes fall through to ours. */ }
+    }
+    const api = createApiRouter();
+    const apiResponse = await api(request, env, ctx);
+    if (apiResponse) return apiResponse;
+
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

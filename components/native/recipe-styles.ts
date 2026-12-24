@@ -1,6 +1,28 @@
-// The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>.
-// The page's geometry is the platform's layout kit (app/frame.css); the site's
-// look is this recipe and the styles its engineer writes. Rules that fetch,
-// execute or cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#16181c;--surface:#f4f1ea;--surface-alt:#e7e2d7;--text:#191b20;--text-on-dark:#f4f1ea;--accent:#f0522f;--on-accent:#ffffff;--accent-deep:#d8401f;--accent-deeper:#b8341a;--secondary:#24506e;--line:#d6d0c4;--muted:#6b6a64;--muted-on-dark:#a8a49b;--radius:14px;--radius-control:8px;--font-display:\"Archivo Black\",\"Archivo\",system-ui,sans-serif;--font-body:\"Inter\",system-ui,-apple-system,\"Segoe UI\",sans-serif}\nhtml{background:var(--background);color:var(--text-on-dark);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background)}\nh1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.15;letter-spacing:0;color:inherit}\nh1{font-size:44px}h2{font-size:32px}h3{font-size:24px}\np,li{max-width:68ch}\na{color:inherit}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}";
+// The design's visual recipe, as data: the tokens the site's CSS variables
+// carry in app/globals.css. Kept here so every page, the chrome and the tool
+// read their colours, type and motion from one named place.
+export const recipe = {
+  // The signal field: near-black hardware-panel ground for the tool's stage.
+  ink: "#16181c",
+  // Paper surfaces the reading sections sit on.
+  paper: "#f4f1ea",
+  paperRaised: "#fbfaf6",
+  // The one signal colour: recording orange, carried by the pads and the
+  // primary action. A cool slate-blue answers it for links and quiet fills.
+  accent: "#f0522f",
+  accentDeep: "#c93d1e",
+  secondary: "#24506e",
+  fonts: {
+    display: "'Archivo Black', system-ui, sans-serif",
+    text: "'Inter', system-ui, sans-serif",
+  },
+  radius: { control: "8px", panel: "14px", pad: "10px" },
+  motion: "160ms cubic-bezier(0.2, 0, 0.2, 1)",
+} as const;
+
+/** The recipe as CSS, for renderers that inline it (prebuild cards, not-found). */
+export const recipeStyles = `
+:root{--background:#16181c;--surface:#f4f1ea;--text:#191b20;--accent:#f0522f;--on-accent:#fff;--secondary:#24506e;--radius:14px;--radius-control:8px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--surface)}
+h1,h2,.sb-display{font-family:'Archivo Black',system-ui,sans-serif}
+`;

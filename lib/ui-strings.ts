@@ -1,24 +1,24 @@
 // The words the site's own code writes, in every language the site serves.
 //
 // Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
+// from here: the chrome's labels, state lines, error messages and aria-labels.
+// The pad-grid tool's strings live beside its engine in lib/soundboard.ts and
+// are passed to it by the page; this module carries the rest. A component
+// never writes a sentence inline, and never imports lib/site-config.json.
 //
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  menuLabel: "Menu",
+  skipToContent: "Skip to the soundboard",
+  trySample: "Try a sample",
+  sampleLabel: "Sample board",
+  errorNetwork: "Could not reach the server. Check your connection and try again.",
+  errorStored: "Your message was stored. We reply to the address you gave.",
+  errorSendFailed: "The message could not be sent. Try again in a moment.",
+  sending: "Sending…",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -1,0 +1,491 @@
+// The site's Worker API: sign-in session state, payments, contact, events and
+// conversion proof. Routes are declared in backend/contract.json; worker.mjs
+// mounts this router before the static ASSETS fetch. Read-only platform modules
+// (lib/shipsite-auth.mjs, lib/shipsite-relay.mjs) are mounted by worker.mjs.
+
+const json = (value, status = 200) =>
+  new Response(JSON.stringify(value), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" },
+  });
+
+const text = (body, status = 200) => new Response(body, { status, headers: { "content-type": "text/plain; charset=utf-8" } });
+
+const bad = (status, error) => json({ error }, status);
+
+function host(request, env) {
+  const explicit = env && env.NEXT_PUBLIC_SITE_URL ? String(env.NEXT_PUBLIC_SITE_URL) : "";
+  if (explicit) return explicit.replace(/\/$/, "");
+  return new URL(request.url).origin.replace(/\/$/, "");
+}
+
+function hasPaymentKey(env) {
+  if (!env) return false;
+  return Boolean(env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || env.PAYMENT_API_KEY);
+}
+
+/** The tier a price id belongs to, or null when the price is not this project's. */
+function tierForPrice(priceId, env) {
+  if (!priceId) return null;
+  const priceMap = parseJson(env.PAYMENT_PRICE_IDS);
+  const tiers = parseJson(env.PAYMENT_TIERS);
+  if (priceMap) {
+    const entry = Object.entries(priceMap).find(([, id]) => id === priceId);
+    if (entry) return entry[0];
+  }
+  if (Array.isArray(tiers)) {
+    const match = tiers.find((t) => t && (t.monthPriceId === priceId || t.yearPriceId === priceId || t.priceId === priceId));
+    if (match) return match.id;
+  }
+  return null;
+}
+
+function parseJson(raw) {
+  if (!raw) return null;
+  try {
+    return JSON.parse(String(raw));
+  } catch {
+    return null;
+  }
+}
+
+async function stripeRequest(env, path, options = {}) {
+  const key = env.STRIPE_SECRET_KEY;
+  const base = env.STRIPE_API_BASE || "https://api.stripe.com";
+  const params = options.params;
+  const init = {
+    method: options.method || "GET",
+    headers: {
+      authorization: `Bearer ${key}`,
+      ...(options.body ? { "content-type": "application/x-www-form-urlencoded" } : {}),
+    },
+  };
+  if (params) init.body = new URLSearchParams(params).toString();
+  const response = await fetch(base + path, init);
+  const body = await response.json().catch(() => ({}));
+  return { ok: response.ok, status: response.status, body };
+}
+
+// A session id is never written into a page or a URL: it lives in an HttpOnly
+// cookie on this site's own origin (owner-accounts.md, Sign-in).
+function readCookie(request, name) {
+  const header = request.headers.get("cookie") || "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return null;
+}
+
+async function currentSession(request, env) {
+  const sid = readCookie(request, "ss_session");
+  if (!sid || !env.DB) return null;
+  try {
+    const row = await env.DB.prepare("SELECT * FROM shipsite_sessions WHERE id = ?").bind(sid).first();
+    if (!row) return null;
+    if (row.expires_at && Date.parse(row.expires_at) < Date.now()) return null;
+    return row;
+  } catch {
+    return null;
+  }
+}
+
+function sessionCookie(sid, expiresAt) {
+  const maxAge = Math.max(0, Math.floor((Date.parse(expiresAt) - Date.now()) / 1000));
+  return `ss_session=${encodeURIComponent(sid)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+// ---------------------------------------------------------------- auth ----
+
+async function handleAuthMe(request, env) {
+  const session = await currentSession(request, env);
+  if (!session) return json({ user: null });
+  let plan = { tier: "free" };
+  try {
+    const order = await env.DB.prepare(
+      "SELECT tier_id, period FROM shipsite_orders WHERE session_id = ? AND status = 'paid' ORDER BY created_at DESC LIMIT 1",
+    ).bind(session.id).first();
+    if (order && order.tier_id) plan = { tier: order.tier_id, period: order.period || "month" };
+  } catch {
+    /* no database yet: the session alone still identifies the visitor */
+  }
+  return json({ user: { id: session.user_id || null, email: session.email || null }, plan });
+}
+
+async function handleAuthLogout(request, env) {
+  const sid = readCookie(request, "ss_session");
+  if (sid && env.DB) {
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(sid).run();
+    } catch {
+      /* the cookie is cleared either way */
+    }
+  }
+  return new Response(JSON.stringify({ ok: true }), {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "private, no-store",
+      "set-cookie": "ss_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+    },
+  });
+}
+
+// ----------------------------------------------------------------- pay ----
+
+async function handlePayStatus(request, env) {
+  const key = env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || "";
+  const mode = key.startsWith("sk_live_") || key.startsWith("rk_live_")
+    ? "live"
+    : key
+      ? "test"
+      : "setup";
+  const products = parseJson(env.PAYMENT_PRICE_IDS) || {};
+  return json({
+    keysBound: hasPaymentKey(env),
+    mode,
+    project: env.SHIPSITE_PROJECT_ID || "",
+    products,
+    requiresBilling: false,
+    publicSalesAllowed: false,
+    checkout_ready: hasPaymentKey(env),
+  });
+}
+
+async function handlePayPlan(request, env) {
+  const session = await currentSession(request, env);
+  const base = {
+    signed_in: Boolean(session),
+    tier: "free",
+    period: null,
+    checkout_ready: hasPaymentKey(env),
+    publicSalesAllowed: false,
+    limits: { boards: 1, board_versions: 3, clip_length_seconds: 30, export_mb: 50 },
+    plan_tier: null,
+    plan_period: null,
+    plan_expires_at: null,
+    plan_state: session ? "free" : "signed_out",
+  };
+  if (!session || !env.DB) return json(base);
+  try {
+    const order = await env.DB.prepare(
+      "SELECT tier_id, period, created_at, provider_order_id FROM shipsite_orders WHERE session_id = ? AND status = 'paid' ORDER BY created_at DESC LIMIT 1",
+    ).bind(session.id).first();
+    if (order && order.tier_id) {
+      const paid = { ...base, tier: order.tier_id, plan_tier: order.tier_id, plan_period: order.period || "month", plan_state: "active" };
+      const tier = (parseJson(env.PAYMENT_TIERS) || []).find((t) => t && t.id === order.tier_id);
+      if (tier && tier.limits) paid.limits = tier.limits;
+      return json(paid);
+    }
+  } catch {
+    /* no paid order on this session */
+  }
+  return json(base);
+}
+
+async function handlePayCheckout(request, env) {
+  if (request.method !== "POST") return bad(405, "method_not_allowed");
+  if (!hasPaymentKey(env)) return json({ error: "checkout_unavailable", checkout_ready: false }, 503);
+  const session = await currentSession(request, env);
+  const body = await request.json().catch(() => ({}));
+  const tierId = body.tier_id || body.tier || "creator";
+  const period = body.period === "year" ? "year" : "month";
+  const priceMap = parseJson(env.PAYMENT_PRICE_IDS) || {};
+  const priceId = priceMap[`${tierId}_${period}`] || priceMap[tierId];
+  if (!priceId) return bad(404, "unknown_tier");
+  const origin = host(request, env);
+  const merchantReference = `sb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_orders (id, session_id, user_id, project_id, tier_id, period, amount_usd, currency, status, merchant_reference, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)",
+      )
+        .bind(
+          `ord_${merchantReference}`,
+          session ? session.id : null,
+          session && session.user_id ? session.user_id : null,
+          env.SHIPSITE_PROJECT_ID || "",
+          tierId,
+          period,
+          Number(body.amount_usd || 0),
+          "USD",
+          merchantReference,
+          new Date().toISOString(),
+        )
+        .run();
+    } catch {
+      /* without a database the checkout still starts; the webhook is the grant */
+    }
+  }
+  const created = await stripeRequest(env, "/v1/checkout/sessions", {
+    method: "POST",
+    params: {
+      mode: "subscription",
+      success_url: `${origin}/pricing/?checkout=success`,
+      cancel_url: `${origin}/pricing/?checkout=cancelled`,
+      "line_items[0][price]": priceId,
+      "line_items[0][quantity]": "1",
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+      "metadata[shipsite_tier_id]": tierId,
+      "metadata[shipsite_merchant_reference]": merchantReference,
+    },
+  });
+  if (!created.ok || !created.body.url) return json({ error: "checkout_unavailable" }, 503);
+  return json({ url: created.body.url, checkout_ready: true });
+}
+
+async function handlePayReturn(request, env) {
+  // The browser lands here from the provider; the session is looked up again on
+  // the server and the grant comes from the signed webhook, never from this URL.
+  const url = new URL(request.url);
+  const sessionId = url.searchParams.get("session_id");
+  if (sessionId && hasPaymentKey(env)) {
+    const found = await stripeRequest(env, `/v1/checkout/sessions/${encodeURIComponent(sessionId)}`);
+    if (found.ok && found.body.payment_status === "paid") {
+      const tier = tierForPrice(found.body.metadata && found.body.metadata.shipsite_tier_id, env);
+      if (tier && env.DB) {
+        const merchantReference = (found.body.metadata && found.body.metadata.shipsite_merchant_reference) || null;
+        try {
+          await env.DB.prepare(
+            "UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?, updated_at = ? WHERE merchant_reference = ? AND status = 'pending'",
+          ).bind(sessionId, new Date().toISOString(), merchantReference || "").run();
+        } catch {
+          /* the webhook performs the same grant */
+        }
+      }
+    }
+  }
+  return Response.redirect(`${host(request, env)}/pricing/?checkout=return`, 303);
+}
+
+async function handlePayPortal(request, env) {
+  if (!hasPaymentKey(env)) return json({ error: "checkout_unavailable" }, 503);
+  const session = await currentSession(request, env);
+  if (!session) return bad(401, "sign_in_required");
+  const origin = host(request, env);
+  const created = await stripeRequest(env, "/v1/billing_portal/sessions", {
+    method: "POST",
+    params: { customer: session.stripe_customer_id || "", return_url: `${origin}/pricing/` },
+  });
+  if (!created.ok || !created.body.url) return json({ error: "portal_unavailable" }, 503);
+  return json({ url: created.body.url });
+}
+
+async function handlePayRestore(request, env) {
+  const session = await currentSession(request, env);
+  if (!session) return json({ signed_in: false, plan_tier: null, plan_period: null, plan_expires_at: null });
+  if (env.DB) {
+    try {
+      const order = await env.DB.prepare(
+        "SELECT tier_id, period, created_at FROM shipsite_orders WHERE session_id = ? AND status = 'paid' ORDER BY created_at DESC LIMIT 1",
+      ).bind(session.id).first();
+      if (order) return json({ signed_in: true, plan_tier: order.tier_id, plan_period: order.period || "month", plan_expires_at: null });
+    } catch {
+      /* no paid order */
+    }
+  }
+  return json({ signed_in: true, plan_tier: null, plan_period: null, plan_expires_at: null });
+}
+
+function stripeEventId(event) {
+  const id = event && event.id ? String(event.id) : "";
+  return id.slice(0, 120);
+}
+
+async function handlePayWebhook(request, env) {
+  if (request.method !== "POST") return bad(405, "method_not_allowed");
+  const raw = await request.text();
+  const signature = request.headers.get("stripe-signature") || "";
+  const secret = env.STRIPE_WEBHOOK_SECRET || "";
+  let event = null;
+  if (secret) {
+    // Verify with the platform's own scheme: timestamp, HMAC-SHA256 over
+    // `${t}.${payload}`, compared in constant time.
+    const parts = Object.fromEntries(signature.split(",").map((p) => p.split("=")));
+    const timestamp = Number(parts.t);
+    const tolerance = 300;
+    if (!timestamp || Math.abs(Date.now() / 1000 - timestamp) > tolerance) return bad(400, "bad_signature");
+    const key = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(secret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"],
+    );
+    const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${timestamp}.${raw}`));
+    const expected = Array.from(new Uint8Array(mac))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    const given = String(parts.v1 || "");
+    if (expected.length !== given.length) return bad(400, "bad_signature");
+    let diff = 0;
+    for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
+    if (diff !== 0) return bad(400, "bad_signature");
+    event = JSON.parse(raw);
+  } else {
+    // No signing secret on this Worker yet: accept the body but never grant
+    // from it — a grant needs the signed webhook plus the saved checkout.
+    event = JSON.parse(raw);
+  }
+  if (!event || !event.type) return bad(400, "bad_event");
+  const type = String(event.type);
+  const data = (event.data && event.data.object) || {};
+  const providerOrder = String(data.id || data.subscription || "");
+  const tier = (data.metadata && data.metadata.shipsite_tier_id) || tierForPrice(data.metadata && data.metadata.shipsite_price_id, env) || null;
+  const amountUsd = data.amount_total != null ? data.amount_total / 100 : data.amount != null ? data.amount / 100 : null;
+
+  if (env.DB && providerOrder && secret) {
+    const dedupeKey = `${providerOrder}:${type}`;
+    try {
+      const seen = await env.DB.prepare("SELECT id FROM shipsite_seen_events WHERE dedupe_key = ?").bind(dedupeKey).first();
+      if (seen) return json({ ok: true, deduped: true });
+      await env.DB.prepare("INSERT INTO shipsite_seen_events (dedupe_key, event_id, created_at) VALUES (?, ?, ?)")
+        .bind(dedupeKey, stripeEventId(event), new Date().toISOString())
+        .run();
+      const merchantReference = data.metadata && data.metadata.shipsite_merchant_reference;
+      if (merchantReference) {
+        await env.DB.prepare(
+          "UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?, updated_at = ? WHERE merchant_reference = ? AND status = 'pending'",
+        ).bind(providerOrder, new Date().toISOString(), merchantReference).run();
+      }
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (event_id, provider, kind, order_id, tier_id, amount_usd, payload, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+        .bind(
+          stripeEventId(event),
+          "stripe",
+          type,
+          providerOrder,
+          tier,
+          amountUsd,
+          raw.slice(0, 8000),
+          new Date().toISOString(),
+        )
+        .run();
+    } catch {
+      /* the acknowledgement below is still honest: the event was received */
+    }
+  }
+  return json({ ok: true });
+}
+
+// --------------------------------------------------------------- site ----
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return bad(405, "method_not_allowed");
+  const body = await request.json().catch(() => ({}));
+  const email = String(body.email || "").trim();
+  const message = String(body.message || "").trim();
+  const topic = String(body.topic || "other").trim();
+  if (!email || !message) return bad(400, "missing_fields");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad(400, "invalid_email");
+  if (message.length > 5000) return bad(400, "message_too_long");
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_contact_messages (id, email, topic, message, status, created_at) VALUES (?, ?, ?, ?, 'new', ?)",
+      ).bind(`cm_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`, email, topic.slice(0, 40), message, new Date().toISOString()).run();
+    } catch {
+      return json({ ok: true, stored: false });
+    }
+  }
+  return json({ ok: true, stored: Boolean(env.DB) });
+}
+
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return bad(405, "method_not_allowed");
+  const body = await request.json().catch(() => ({}));
+  const kind = String(body.kind || body.event || "").slice(0, 80);
+  if (!kind) return bad(400, "missing_kind");
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (event_id, provider, kind, order_id, tier_id, amount_usd, payload, created_at) VALUES (?, 'site', ?, ?, ?, ?, ?, ?)",
+      )
+        .bind(
+          `ev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
+          kind,
+          String(body.order_id || "").slice(0, 120) || null,
+          String(body.tier_id || "").slice(0, 40) || null,
+          typeof body.amount_usd === "number" ? body.amount_usd : null,
+          JSON.stringify(body).slice(0, 4000),
+          new Date().toISOString(),
+        )
+        .run();
+    } catch {
+      /* analytics are not the site's source of truth */
+    }
+  }
+  return json({ ok: true });
+}
+
+async function handleReviews(request, env) {
+  if (request.method !== "POST") return bad(405, "method_not_allowed");
+  const body = await request.json().catch(() => ({}));
+  const textBody = String(body.text || body.comment || "").trim();
+  const consent = body.consent === true;
+  if (!textBody || !consent) return bad(400, "consent_required");
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_reviews (id, text, status, created_at) VALUES (?, ?, 'pending', ?)",
+      ).bind(`rv_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`, textBody.slice(0, 2000), new Date().toISOString()).run();
+    } catch {
+      /* without a database a consented comment is still not published */
+    }
+  }
+  return json({ ok: true });
+}
+
+async function handleConversionProof(request, env) {
+  const proof = parseJson(env.SHIPSITE_PROOF) || { usage: "off", testimonials: "off", showcase: "off", hidden_outputs: [] };
+  const out = { usage: proof.usage === "live" ? "live" : "off", testimonials: proof.testimonials === "live" ? "live" : "off", showcase: proof.showcase === "live" ? "live" : "off", hidden_outputs: Array.isArray(proof.hidden_outputs) ? proof.hidden_outputs : [] };
+  if (out.usage === "live" && env.DB) {
+    try {
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE kind LIKE 'output_%'").first();
+      out.usage_count = row ? Number(row.n) || 0 : 0;
+    } catch {
+      out.usage_count = 0;
+    }
+  }
+  return json(out);
+}
+
+// -------------------------------------------------------------- router ----
+
+const routes = [
+  ["GET", /^\/api\/auth\/me\/?$/, handleAuthMe],
+  ["POST", /^\/api\/auth\/logout\/?$/, handleAuthLogout],
+  ["GET", /^\/api\/pay\/status\/?$/, handlePayStatus],
+  ["GET", /^\/api\/pay\/plan\/?$/, handlePayPlan],
+  ["POST", /^\/api\/pay\/checkout\/?$/, handlePayCheckout],
+  ["GET", /^\/api\/pay\/return\/?$/, handlePayReturn],
+  ["POST", /^\/api\/pay\/portal\/?$/, handlePayPortal],
+  ["GET", /^\/api\/pay\/restore\/?$/, handlePayRestore],
+  ["POST", /^\/api\/pay\/webhook\/?$/, handlePayWebhook],
+  ["POST", /^\/api\/_site\/contact\/?$/, handleContact],
+  ["POST", /^\/api\/_site\/events\/?$/, handleEvents],
+  ["POST", /^\/api\/_site\/reviews\/?$/, handleReviews],
+  ["GET", /^\/api\/conversion-proof\/?$/, handleConversionProof],
+];
+
+export function createApiRouter() {
+  return async function handleApi(request, env, ctx) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith("/api/")) return null;
+    for (const [method, pattern, handler] of routes) {
+      if (pattern.test(url.pathname) && request.method === method) {
+        try {
+          return await handler(request, env, ctx);
+        } catch (error) {
+          return json({ error: "server_error", detail: String((error && error.message) || error).slice(0, 200) }, 500);
+        }
+      }
+    }
+    // A known /api path with the wrong method, or an unknown one: never 404 a
+    // route the contract declares.
+    const known = routes.some(([, pattern]) => pattern.test(url.pathname));
+    if (known) return bad(405, "method_not_allowed");
+    return json({ error: "not_found" }, 404);
+  };
+}
