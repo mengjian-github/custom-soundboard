@@ -55,11 +55,13 @@
   --text-ink: #191b20;
   --muted-ink: #6b6a64;
   --muted-ink-deep: #57564f;
+  --muted-on-dark: #a8a49b; /* secondary on #16181c only (7.1:1, §4.1) */
   --line-light: #d6d0c4;
   --accent-bright: #f0522f;
   --line: #3a3f47;
   --accent: #d03d1e;
-  --accent-deep: #b8341a;
+  --accent-deep: #d8401f; /* §4.1 deep fill: 16px label ground (4.5:1 with white) */
+  --accent-deep-hover: #b8341a; /* §4.1 hover (5.9:1 with white) */
   --accent-ink: #ffffff;
   --on-accent: #ffffff;
   --accent-soft: #3a2622;
@@ -117,7 +119,7 @@ body { background: var(--background); color: var(--text); line-height: 1.55; }
 .sb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: var(--radius-control); border: 1px solid transparent; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; transition: background var(--sb-motion), border-color var(--sb-motion), color var(--sb-motion); }
 .sb-btn-primary { background: var(--accent); color: var(--on-accent); }
 .sb-btn-primary:hover { background: var(--accent-deep); }
-.sb-btn-primary:active { background: #a93315; }
+.sb-btn-primary:active { background: var(--accent-deep-hover); }
 .sb-btn-primary[aria-disabled="true"] { background: #8a4a39; color: #f3ddd5; cursor: not-allowed; }
 .sb-btn-primary:focus-visible, .sb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sb-btn-secondary { background: var(--secondary); color: var(--secondary-ink); }
@@ -193,7 +195,9 @@ body { background: var(--background); color: var(--text); line-height: 1.55; }
 .sb-band-dark .sb-body { color: #c9ccd2; }
 .sb-steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 18px; }
 .sb-step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
-.sb-step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* §4.1: white label ink only on the deep fill (#d03d1e measures 4.8:1);
+   the #f0522f field is a fill, never a label ground. */
+.sb-step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-deep); color: var(--on-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .sb-step-title { font-weight: 700; margin: 4px 0 2px; }
 .sb-points { list-style: disc; padding-left: 22px; display: grid; gap: 10px; }
 .sb-point-title { font-weight: 700; }
@@ -235,7 +239,8 @@ body { background: var(--background); color: var(--text); }
 .sb-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 28px 0 0; align-items: stretch; }
 .sb-tier { background: var(--surface); color: var(--text-ink); border-radius: var(--radius-panel); padding: 22px; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line-light); }
 .sb-tier-featured { border: 2px solid var(--accent-bright); }
-.sb-tier-flag { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--on-accent); font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
+/* §4.1: 12.5px label ink on the deep fill (4.8:1), not on #f0522f (3.5:1). */
+.sb-tier-flag { display: inline-block; align-self: flex-start; background: var(--accent-deep); color: var(--on-accent); font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
 .sb-tier-name { font-family: var(--font-display); font-size: 19px; margin: 0; }
 .sb-tier-price { font-family: var(--font-display); font-size: 34px; line-height: 1.1; margin: 0; }
 .sb-tier-alt { color: var(--muted-ink); font-size: 14px; margin: 0; }
