@@ -85,19 +85,28 @@ export function withMeasurementHosts(policy, extraHosts = []) {
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
   if (!cached) {
-    cached = env.ASSETS.fetch(new URL("/__shipsite/csp.json", requestUrl))
-      .then(async (response) => {
+    let timer;
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => resolve(null), 4000);
+    });
+    cached = Promise.race([
+      env.ASSETS.fetch(new URL("/__shipsite/csp.json", requestUrl), {
+        signal: AbortSignal.timeout(4000),
+      }).then(async (response) => {
         if (!response.ok) throw new Error(`status_${response.status}`);
         const manifest = await response.json();
         if (!manifest || typeof manifest !== "object" || typeof manifest.routes !== "object" || manifest.routes === null) {
           throw new Error("malformed_manifest");
         }
         return manifest;
-      })
+      }),
+      timeout,
+    ])
       .catch((error) => {
         console.warn(`csp-manifest-unavailable: withholding script-src (fail-open): ${error?.message ?? error}`);
         return null;
-      });
+      })
+      .finally(() => clearTimeout(timer));
     cspManifestCache.set(env.ASSETS, cached);
   }
   return cached;
@@ -218,31 +227,35 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
 
-    // 3. Sign-in (if this site's own Worker route needs it) before the
-    //    SPA/static path so /api on the preview can stay authenticated.
-    const authResponse = await handleShipsiteAuth(request, env, ctx);
-    if (authResponse) return authResponse;
-
-    // 4. Relay (if this site's own Worker route needs it) before the SPA/static
-    //    path so /api on the preview can stay authenticated.
-    const relayResponse = await handleShipsiteRelay(request, env, ctx);
-    if (relayResponse) return relayResponse;
-
-    // 5. The site's own API: sign-in session state, payments, contact, events
-    //    and conversion proof. The kit's routes answer first (they own the
-    //    Stripe relay and the sign-in session); everything else that starts
-    //    with /api/ is this site's contract, and everything else returns null
-    //    so pages still come from the exported build.
+    // Sign-in, Stripe relay and site API handlers run only on the paths they
+    // own. Ordinary page and asset requests go straight to ASSETS so an
+    // optional external-service handler can never stall a navigation.
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
-      try {
-        const owned = await handleShipsiteAuth(request, env, ctx);
-        if (owned !== undefined && owned !== null) return owned;
-      } catch { /* The kit is optional; its routes fall through to ours. */ }
+      const authPath = url.pathname.replace(/\/+$/, "") || "/";
+      if (
+        authPath === "/api/_shipsite/unified-status" ||
+        authPath === "/api/auth/logout" ||
+        authPath === "/api/auth/me" ||
+        authPath === "/api/auth/config" ||
+        authPath === "/api/auth/google/start" ||
+        authPath === "/api/auth/google/callback"
+      ) {
+        try {
+          const authResponse = await handleShipsiteAuth(request, env, ctx);
+          if (authResponse) return authResponse;
+        } catch { /* The kit is optional; its routes fall through to ours. */ }
+      }
+
+      if (url.pathname === "/api/pay/relay" || url.pathname.startsWith("/api/pay/relay/")) {
+        const relayResponse = await handleShipsiteRelay(request, env, ctx);
+        if (relayResponse) return relayResponse;
+      }
+
+      const api = createApiRouter();
+      const apiResponse = await api(request, env, ctx);
+      if (apiResponse) return apiResponse;
     }
-    const api = createApiRouter();
-    const apiResponse = await api(request, env, ctx);
-    if (apiResponse) return apiResponse;
 
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
