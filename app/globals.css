@@ -12,7 +12,7 @@
    rounded-control → var(--radius-control), …); a variable the site does not
    define paints nothing. Rename, extend or delete it as the design needs. */
 /* A closing band keeps the section's light ground, so its heading and lead take the dark-ground ink. */
-.ss-closing, .ss-closing h2, .ss-closing .ss-lead { color: var(--text-on-dark); }
+.ss-closing, .ss-closing h2, .ss-closing .ss-lead { color: var(--text); }
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
