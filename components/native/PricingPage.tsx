@@ -33,12 +33,7 @@ function PlanColumn({ item, cta, recommended }: { item: PlanItem; cta?: Cta; rec
       <p className="sb-plan-head">{head}</p>
       {rest ? <p className="sb-plan-detail sb-tier-alt">{rest}</p> : null}
       {cta ? (
-        cta.product === "studio-lifetime" ? (
-          <a href="/api/pay/checkout?plan=studio-lifetime" data-shipsite-checkout data-product="studio-lifetime"
-            className="btn sb-plan-cta sb-btn sb-btn-primary">{cta.label}</a>
-        ) : (
-          <Checkout product={cta.product} label={cta.label} className="btn sb-plan-cta sb-btn sb-btn-primary" />
-        )
+        <Checkout product={cta.product} label={cta.label} className="btn sb-plan-cta sb-btn sb-btn-primary" />
       ) : null}
     </article>
   );

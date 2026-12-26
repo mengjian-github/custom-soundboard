@@ -7,6 +7,7 @@ const choices = new Map([
   ["creator-annual", { tier_id: "creator", period: "year" }],
   ["studio", { tier_id: "studio", period: "month" }],
   ["studio-annual", { tier_id: "studio", period: "year" }],
+  ["studio-lifetime", { tier_id: "studio-lifetime", period: "once" }],
 ]);
 
 let loadOffers: Promise<{plan:string;active:boolean;ends_at:string}[]> | null=null;
@@ -45,6 +46,23 @@ export default function Checkout({ product, label, className }: { product?: stri
   const busy = useRef(false);
   const [status, setStatus] = useState("");
   if (!plan) return <span role="status">One-time checkout unavailable</span>;
+  const [ready, setReady] = useState<boolean | null>(null);
+  useEffect(() => {
+    let disposed = false;
+    fetch("/api/pay/status", { cache: "no-store", redirect: "error" })
+      .then(r => (r.ok ? r.json() : null))
+      .then(info => { if (!disposed) setReady(info?.publicSalesAllowed === true && info?.checkout_ready === true); })
+      .catch(() => { if (!disposed) setReady(false); });
+    return () => { disposed = true; };
+  }, []);
+  if (ready === false) {
+    return <>
+      <button type="button" className={className} data-shipsite-checkout="" data-product={product}
+        data-shipsite-cta="" data-shipsite-moment="pricing" data-shipsite-offer="entry-creator-intro"
+        disabled aria-disabled="true">{label}</button>
+      <span role="status">Coming soon — checkout is not open yet.</span>
+    </>;
+  }
   async function buy() {
     if (!plan || busy.current) return;
     busy.current = true;

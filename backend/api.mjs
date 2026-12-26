@@ -148,6 +148,16 @@ async function handleAuthLogout(request, env) {
 
 // ----------------------------------------------------------------- pay ----
 
+// Is checkout ready: the payment key is bound, prices are registered for this
+// project and the key belongs to the environment that owns them (a test key
+// on the live Worker cannot create a real charge, so sales stay paused there).
+function checkoutReady(env) {
+  const key = env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || "";
+  const live = key.startsWith("sk_live_") || key.startsWith("rk_live_");
+  const production = String(env.SHIPSITE_ENVIRONMENT || "").toLowerCase() === "production";
+  return Boolean(key) && (live === production);
+}
+
 async function handlePayStatus(request, env) {
   const key = env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || "";
   const mode = key.startsWith("sk_live_") || key.startsWith("rk_live_")
@@ -163,7 +173,66 @@ async function handlePayStatus(request, env) {
     products,
     requiresBilling: false,
     publicSalesAllowed: true,
-    checkout_ready: hasPaymentKey(env),
+    checkout_ready: hasPaymentKey(env) && Object.keys(products).length > 0 && mode !== "setup",
+  });
+}
+
+// A visitor who opens an API address by clicking it must never read a raw
+// JSON error: every checkout failure answers a navigation with a plain page
+// of this site, while the page's own fetch calls keep the JSON answer.
+function wantsHtml(request) {
+  const accept = String(request.headers.get("accept") || "").toLowerCase();
+  const fetchMode = String(request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const dest = String(request.headers.get("sec-fetch-dest") || "").toLowerCase();
+  return (accept.includes("text/html") && (fetchMode === "navigate" || dest === "document")) ||
+    dest === "iframe";
+}
+
+const checkoutReasons = {
+  checkout_unavailable: {
+    title: "Checkout is not ready yet",
+    body: "This site cannot start a checkout right now, so no order was created and nothing was charged. Try again in a few minutes, or come back once sales open.",
+  },
+  sign_in_required: {
+    title: "Sign in before you buy",
+    body: "Your board follows your account, so a plan is bought while you are signed in. Nothing was charged — sign in first, then choose your plan again.",
+  },
+  invalid_plan: {
+    title: "That plan is not offered here",
+    body: "The plan in the link is not one this site sells. Nothing was charged — pick a plan from the pricing page instead.",
+  },
+  unknown_tier: {
+    title: "That plan is not offered here",
+    body: "The plan in the link is not one this site sells. Nothing was charged — pick a plan from the pricing page instead.",
+  },
+  offer_unavailable: {
+    title: "Checkout is not ready yet",
+    body: "This plan cannot be checked out right now, so no order was created and nothing was charged. Nothing on the page changed.",
+  },
+  offer_expired: {
+    title: "That offer has ended",
+    body: "The introductory price is no longer available, so no order was created and nothing was charged. The regular price still applies from the pricing page.",
+  },
+};
+
+function checkoutPage(request, env, code) {
+  const back = `${host(request, env)}/pricing/`;
+  const reason = checkoutReasons[code] || checkoutReasons.checkout_unavailable;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(reason.title)} · Custom Soundboard</title>
+<link rel="icon" href="/favicon.svg"></head>
+<body style="margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f1ea;color:#191b20">
+<main style="max-width:44rem;margin:10vh auto;padding:0 1.25rem">
+<h1 style="font-size:1.75rem;line-height:1.2;margin:0 0 .75rem">${esc(reason.title)}</h1>
+<p style="margin:0 0 1.5rem">${esc(reason.body)}</p>
+<p><a href="${esc(back)}" style="display:inline-block;background:#d8401f;color:#fff;text-decoration:none;font-weight:600;padding:.7rem 1.25rem;border-radius:.5rem">Back to pricing</a></p>
+</main></body></html>`;
+  return new Response(html, {
+    status: 503,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
   });
 }
 
@@ -241,38 +310,41 @@ async function handlePayPlan(request, env) {
 async function handlePayCheckout(request, env) {
   if (!["GET", "POST"].includes(request.method)) return bad(405, "method_not_allowed");
   const url = new URL(request.url);
+  // A visitor who opens this address by clicking gets a page in plain words;
+  // the page's own fetch calls keep the JSON answer.
+  function fail(code, httpStatus) { return wantsHtml(request) ? checkoutPage(request, env, code) : bad(httpStatus, code); }
   let body = null;
   if (request.method === "GET") {
     // One-time (lifetime) checkout links arrive as GET with ?plan=<tier>.
-    if (url.searchParams.get("plan") !== "studio-lifetime") return bad(400, "invalid_plan");
+    if (url.searchParams.get("plan") !== "studio-lifetime") return fail("invalid_plan", 400);
     body = { tier_id: "studio-lifetime", period: "once" };
   } else {
     body = await request.json().catch(() => null);
-    if (url.searchParams.has("plan")) return bad(400, "invalid_plan");
+    if (url.searchParams.has("plan")) return fail("invalid_plan", 400);
   }
   if (!body || typeof body !== "object" || Array.isArray(body) ||
       Object.keys(body).some(k => !["tier_id", "tier", "period"].includes(k)) ||
-      ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
+      ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return fail("invalid_plan", 400);
   const tierId = "tier_id" in body ? body.tier_id : body.tier;
   const period = body.period;
   const oneTime = tierId === "studio-lifetime";
   if (!(oneTime ? period === "once" :
-      ["creator", "studio"].includes(tierId) && ["month", "year"].includes(period))) return bad(400, "invalid_plan");
+      ["creator", "studio"].includes(tierId) && ["month", "year"].includes(period))) return fail("invalid_plan", 400);
   const status = await (await handlePayStatus(request, env)).json();
   if (!status.publicSalesAllowed || !status.checkout_ready || !env.STRIPE_SECRET_KEY ||
-      !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
+      !env.DB || !env.SHIPSITE_PROJECT_ID) return fail("checkout_unavailable", 503);
   const priceMap = status.products;
   const priceId = priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
   const expectedKeys = [tierId + "_" + period];
   if (period === "month") expectedKeys.push(tierId);
   if (typeof priceId !== "string" || !priceId.trim() ||
       Object.entries(priceMap).some(([key, id]) => id === priceId && !expectedKeys.includes(key))) {
-    return bad(404, "unknown_tier");
+    return fail("unknown_tier", 404);
   }
   const session = await currentSession(request, env);
-  if (!session?.user_id) return bad(401,"sign_in_required");
+  if (!session?.user_id) return fail("sign_in_required", 401);
   const terms=await boardTerms(env,session,tierId,period,priceId).catch(()=>null);
-  if (!terms) return bad(503,"offer_unavailable");
+  if (!terms) return fail("offer_unavailable", 503);
   const origin = host(request, env);
   const merchantReference = `sb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
   if (env.DB) {
@@ -294,10 +366,10 @@ async function handlePayCheckout(request, env) {
         )
         .run();
     } catch {
-      return bad(503, "checkout_unavailable");
+      return fail("checkout_unavailable", 503);
     }
   }
-  if (terms.coupon && !boardOffers()[0].active) return bad(409,"offer_expired");
+  if (terms.coupon && !boardOffers()[0].active) return fail("offer_expired", 409);
   const created = await stripeRequest(env, "/v1/checkout/sessions", {
     method: "POST",
     params: {
@@ -314,9 +386,9 @@ async function handlePayCheckout(request, env) {
     },
   });
   if (!created.ok || !created.body.url || created.body.amount_total!==terms.cents || created.body.currency!=="usd" ||
-      created.body.livemode!==(env.SHIPSITE_ENVIRONMENT==="production")) return bad(503,"checkout_unavailable");
+      created.body.livemode!==(env.SHIPSITE_ENVIRONMENT==="production")) return fail("checkout_unavailable", 503);
   // The redirect must be the provider's own hosted page: an https URL it returned.
-  try { if (new URL(created.body.url).protocol !== "https:") return bad(503,"checkout_unavailable"); } catch { return bad(503,"checkout_unavailable"); }
+  try { if (new URL(created.body.url).protocol !== "https:") return fail("checkout_unavailable", 503); } catch { return fail("checkout_unavailable", 503); }
   return json({ url: created.body.url, checkout_ready: true });
 }
 
