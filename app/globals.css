@@ -221,6 +221,11 @@ body { background: var(--background); color: var(--text); line-height: 1.55; }
 .sb-export-done { color: #7dd3a8; }
 
 /* Reading sections on paper */
+/* .ss-band paints the light --surface-alt ground, so it carries the light-ground
+   ink itself (never the page's dark-ground text). */
+.ss-band { color: var(--text-ink); }
+.ss-band .ss-lead { color: var(--muted-ink); }
+
 .sb-band { padding: 56px 0; }
 .sb-band + .sb-band { border-top: 1px solid var(--line); }
 .sb-band-dark { background: var(--ink); color: #f4f1ea; }
