@@ -35,8 +35,26 @@ function useCreatorOffer(plan?:string) {
 export function BoardPrice({product,price}:{product?:string;price?:string}){
   const intro=useCreatorOffer(product);
   if(product!=="creator" && product!=="creator-annual")return <>{price}</>;
-  return intro ? <>{price}<small style={{display:"block",fontSize:"0.9rem"}}>First purchase through January 31, 2027 (UTC).</small></> :
-    <>{product==="creator" ? "$2.99/mo" : "$29/yr"}</>;
+  if(product==="creator"){
+    return intro ? (
+      <>
+        <span>
+          $1.99{" "}
+          <del style={{color:"var(--ss-ink-mu)"}}>$2.99</del>
+        </span>
+        <small style={{display:"block",fontSize:"0.9rem"}}>then $2.99/mo · first purchase through January 31, 2027 (UTC).</small>
+      </>
+    ) : <>$2.99/mo</>;
+  }
+  return (
+    <>
+      <span>
+        $2.41/mo{" "}
+        <small>save 19%</small>
+      </span>
+      <small style={{display:"block",fontSize:"0.9rem"}}>billed $29 yearly</small>
+    </>
+  );
 }
 
 export default function Checkout({ product, label, className }: { product?: string; label: string; className: string }) {

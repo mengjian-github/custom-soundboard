@@ -294,6 +294,7 @@ body { background: var(--background); color: var(--text); }
 .sb-table { width: 100%; border-collapse: collapse; background: var(--surface); color: var(--text-ink); border-radius: var(--radius-panel); }
 .sb-table th, .sb-table td { border: 1px solid var(--line-light); padding: 10px 14px; text-align: left; font-size: 14.5px; }
 .sb-table thead th { background: var(--surface-alt); font-weight: 700; }
+.sb-table-rowlabel { min-width: 12ch; }
 /* Contact */
 .sb-contact-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 40px; margin-top: 28px; }
 @media (max-width: 800px) { .sb-contact-grid { grid-template-columns: 1fr; } }

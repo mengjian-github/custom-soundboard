@@ -51,6 +51,7 @@ export default function PricingPage() {
       <SiteHeader config={siteConfig} />
       <main id="main" className="page">
         <HeroTool
+          id="plans"
           title={content.h1}
           intro={content.heroText}
           lead={
@@ -99,6 +100,10 @@ export default function PricingPage() {
                       </th>
                       {row.cells.slice(1).map((cell, i) => (
                         <td key={i}>{cell}</td>
+                      ))}
+                      {/* One cell per header column: the row label is its own header cell. */}
+                      {Array.from({ length: comparison.table.columns.length + 1 - row.cells.length }).map((_, fillIndex) => (
+                        <td key={`fill-${fillIndex}`} />
                       ))}
                     </tr>
                   ))}

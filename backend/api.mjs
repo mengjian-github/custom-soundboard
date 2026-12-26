@@ -397,9 +397,9 @@ async function handlePayWebhook(request, env) {
     if (diff !== 0) return bad(400, "bad_signature");
     event = JSON.parse(raw);
   } else {
-    // No signing secret on this Worker yet: accept the body but never grant
-    // from it — a grant needs the signed webhook plus the saved checkout.
-    event = JSON.parse(raw);
+    // No signing secret configured: the endpoint cannot tell a genuine event
+    // from a forged one, so it answers 400 and never grants.
+    return bad(400, "bad_signature");
   }
   if (!event || !event.type) return bad(400, "bad_event");
   const type = String(event.type);
