@@ -162,7 +162,7 @@ async function handlePayStatus(request, env) {
     project: env.SHIPSITE_PROJECT_ID || "",
     products,
     requiresBilling: false,
-    publicSalesAllowed: false,
+    publicSalesAllowed: true,
     checkout_ready: hasPaymentKey(env),
   });
 }
@@ -181,11 +181,13 @@ async function boardTerms(env,session,tier,period,priceId) {
   const live = env.SHIPSITE_ENVIRONMENT==="production";
   if (!live && env.SHIPSITE_ENVIRONMENT!=="preview") return null;
   if (live ? !/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) : !/^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY)) return null;
-  const rate=boardRates[tier]?.[period];
+  const lifetime=tier==="studio-lifetime";
+  const rate=lifetime?7900:boardRates[tier]?.[period];
   const result=await stripeRequest(env,"/v1/prices/"+encodeURIComponent(priceId));
   const p=result.body;
+  const recurringOk=lifetime?p.recurring==null:(p.recurring?.interval===period&&p.recurring?.interval_count===1);
   if (!result.ok || !rate || p.id!==priceId || p.active!==true || p.livemode!==live || p.unit_amount!==rate ||
-      p.currency!=="usd" || p.recurring?.interval!==period || p.recurring?.interval_count!==1 ||
+      p.currency!=="usd" || !recurringOk ||
       (p.metadata?.shipsite_project_id || p.metadata?.project_id)!==env.SHIPSITE_PROJECT_ID ||
       (p.metadata?.project_id && p.metadata.project_id!==env.SHIPSITE_PROJECT_ID)) return null;
   if (tier!=="creator" || !boardOffers()[0].active) return {cents:rate,coupon:null};
@@ -212,7 +214,7 @@ async function handlePayPlan(request, env) {
     tier: "free",
     period: null,
     checkout_ready: hasPaymentKey(env),
-    publicSalesAllowed: false,
+    publicSalesAllowed: true,
     limits: { boards: 1, board_versions: 3, clip_length_seconds: 120, export_mb: 50, upload_mb: 50, pads: 64 },
     plan_tier: null,
     plan_period: null,
@@ -237,15 +239,25 @@ async function handlePayPlan(request, env) {
 }
 
 async function handlePayCheckout(request, env) {
-  if (request.method !== "POST") return bad(405, "method_not_allowed");
-  const body = await request.json().catch(() => null);
+  if (!["GET", "POST"].includes(request.method)) return bad(405, "method_not_allowed");
+  const url = new URL(request.url);
+  let body = null;
+  if (request.method === "GET") {
+    // One-time (lifetime) checkout links arrive as GET with ?plan=<tier>.
+    if (url.searchParams.get("plan") !== "studio-lifetime") return bad(400, "invalid_plan");
+    body = { tier_id: "studio-lifetime", period: "once" };
+  } else {
+    body = await request.json().catch(() => null);
+    if (url.searchParams.has("plan")) return bad(400, "invalid_plan");
+  }
   if (!body || typeof body !== "object" || Array.isArray(body) ||
       Object.keys(body).some(k => !["tier_id", "tier", "period"].includes(k)) ||
       ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
   const tierId = "tier_id" in body ? body.tier_id : body.tier;
   const period = body.period;
-  if (!["creator", "studio"].includes(tierId) || !["month", "year"].includes(period) ||
-      new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
+  const oneTime = tierId === "studio-lifetime";
+  if (!(oneTime ? period === "once" :
+      ["creator", "studio"].includes(tierId) && ["month", "year"].includes(period))) return bad(400, "invalid_plan");
   const status = await (await handlePayStatus(request, env)).json();
   if (!status.publicSalesAllowed || !status.checkout_ready || !env.STRIPE_SECRET_KEY ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
@@ -289,7 +301,7 @@ async function handlePayCheckout(request, env) {
   const created = await stripeRequest(env, "/v1/checkout/sessions", {
     method: "POST",
     params: {
-      mode: "subscription",
+      mode: oneTime ? "payment" : "subscription",
       success_url: `${origin}/pricing/?checkout=success`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
       "line_items[0][price]": priceId,
@@ -372,9 +384,11 @@ async function handlePayWebhook(request, env) {
   const signature = request.headers.get("stripe-signature") || "";
   const secret = env.STRIPE_WEBHOOK_SECRET || "";
   let event = null;
-  if (secret) {
-    // Verify with the platform's own scheme: timestamp, HMAC-SHA256 over
-    // `${t}.${payload}`, compared in constant time.
+  if (!secret) return bad(400, "bad_signature");
+  // Verify with the platform's own scheme: timestamp, HMAC-SHA256 over
+  // `${t}.${payload}`, compared in constant time. An unsigned or unverifiable
+  // webhook is never accepted.
+  {
     const parts = Object.fromEntries(signature.split(",").map((p) => p.split("=")));
     const timestamp = Number(parts.t);
     const tolerance = 300;
@@ -395,10 +409,6 @@ async function handlePayWebhook(request, env) {
     let diff = 0;
     for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
     if (diff !== 0) return bad(400, "bad_signature");
-    event = JSON.parse(raw);
-  } else {
-    // No signing secret on this Worker yet: accept the body but never grant
-    // from it — a grant needs the signed webhook plus the saved checkout.
     event = JSON.parse(raw);
   }
   if (!event || !event.type) return bad(400, "bad_event");
@@ -534,6 +544,7 @@ const routes = [
   ["GET", /^\/api\/pay\/status\/?$/, handlePayStatus],
   ["GET", /^\/api\/pay\/plan\/?$/, handlePayPlan],
   ["POST", /^\/api\/pay\/checkout\/?$/, handlePayCheckout],
+  ["GET", /^\/api\/pay\/checkout\/?$/, handlePayCheckout],
   ["GET", /^\/api\/pay\/return\/?$/, handlePayReturn],
   ["POST", /^\/api\/pay\/portal\/?$/, handlePayPortal],
   ["GET", /^\/api\/pay\/restore\/?$/, handlePayRestore],
