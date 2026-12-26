@@ -1,0 +1,127 @@
+{
+  "title": "How to Make a Soundboard Online, Step by Step",
+  "description": "Build a soundboard from scratch: prepare clips, load pads, assign hotkeys, rehearse, back up and fix playback problems. Includes a worked example board.",
+  "h1": "How to Make a Soundboard Online, Step by Step",
+  "heroText": "A soundboard is just a grid of pads that play your own audio when you click or press a key. You can build one in your browser in a few minutes: load clips, set hotkeys, rehearse, and export the whole board as one file. Everything below runs in the live pad grid on the home page, so keep it open in another tab and build while you read.",
+  "ctas": [
+    {
+      "label": "Open the soundboard builder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "first-board",
+      "title": "1. Your first board in three minutes",
+      "body": "You do not need an account, an install or any preparation to get a working board. The home page opens straight onto an empty pad grid, and the first pad starts the real add flow. Three moves and you are live: click a pad, add an audio file from your computer, press the pad to hear it. That is already a soundboard. From there, name the pad and give it a color so you can find it at a glance, and press the number key shown on the pad to trigger it from the keyboard. The board saves itself on this device as you work, so a page reload does not wipe it. If you want to skip the setup entirely, the worked example below is a complete board you can rebuild pad by pad in the tool — or just use it as a template for your own clips. Open the [soundboard builder](/) now and come back to section two when your first pad makes a sound.",
+      "items": [
+        {
+          "title": "Worked example: a four-pad podcast board",
+          "body": "This is a real board layout, given as the values you would enter in the tool. Rebuild it with your own clips, or copy the structure and swap in your own names and keys."
+        },
+        {
+          "title": "Pad 1 — Intro stinger · Key: 1 · Gain: 0 dB · Loop: off",
+          "body": "A short musical sting that opens the show. One-shot playback, no looping, at its natural volume. This is the pad to build first: it proves the whole chain from file to hotkey."
+        },
+        {
+          "title": "Pad 2 — Applause · Key: 2 · Gain: −6 dB · Loop: on",
+          "body": "Applause and crowd beds usually come in loud, so this pad runs quieter than the rest, and the loop keeps the crowd going for as long as you hold the moment. Turn the loop off before the pad ends the segment."
+        },
+        {
+          "title": "Pad 3 — Drum roll · Key: 3 · Gain: −3 dB · Loop: on",
+          "body": "A rolling build-up played under a reveal. Layered on top of whatever else is playing — this board does not stop pad 2 when pad 3 fires."
+        },
+        {
+          "title": "Pad 4 — Outro voice · Key: 4 · Gain: +2 dB · Loop: off",
+          "body": "A quiet recorded sign-off, nudged up slightly so it sits at the same level as the music pad. Keep one quiet clip like this in your board; it is the fastest way to notice when a gain setting is wrong."
+        }
+      ]
+    },
+    {
+      "id": "prepare-audio",
+      "title": "2. Preparing trigger-ready audio",
+      "body": "The tool accepts common audio file types, with a maximum upload of 50MB per file and clips up to 120 seconds long. It rejects files that are empty or corrupt rather than loading them into a pad that will fail silently later — if a file bounces, the problem is in the file, not in your board. What makes a clip trigger-ready is not the format, though. It is what the clip contains. A good soundboard clip has the sound at the very start of the file, no long silence before it, and a clean ending rather than a fade that drags on. When you press a pad live, whatever sits in the first half-second is what your audience hears, so trim dead air off the front before you upload. Check the loudness too: clips recorded at wildly different levels make a board feel broken even when every pad works. You do not need to fix volume in an editor — the next sections show per-pad gain — but get each clip reasonably close before it goes in. If your source is long audio, cut it into the individual effects you will actually trigger; one ten-minute file split into ten five-second pads is far more useful live than one giant pad."
+    },
+    {
+      "id": "load-pads",
+      "title": "3. Getting audio into pads: upload or record",
+      "body": "There are two ways to fill a pad. Uploading takes a file from your computer's disk: click the pad, pick the file, and it loads straight in. Recording uses your microphone instead — the browser asks for microphone permission only when you reach the recording screen, and nowhere else. Recording is the quicker route for voice clips: an intro line, a catchphrase, a character voice for your tabletop session. Whichever route you take, the clip lands in the pad you clicked, and the pad's slot is now yours to shape. Give every pad a short name you will recognize in a glance — \"Applause\", not \"final_applause_v2_mix\" — and set its color so similar sounds sit next to each other visually. On a busy show you will not read the pad labels; the colors are what your eyes actually track. With 64 pads available per board there is room for a full show's worth of effects, but start smaller: a board you know by heart beats a board you scroll through."
+    },
+    {
+      "id": "shape-playback",
+      "title": "4. Trim, gain and loop: making each pad behave",
+      "body": "Each pad has three playback controls that turn a loaded clip into something you can perform with. Trimming cuts the start and end off the clip inside the tool, so you can drop that dead air you found in section two without going back to an editor. Per-pad gain raises or lowers that one pad's volume relative to the rest of the board — this is where the −6 dB applause pad in the worked example comes from. Loop makes a pad repeat until you stop it, which is what you want for beds and rolls but never for a one-shot stinger. Multi-pad playback is the default: pressing a second pad layers it on top of the first rather than cutting it off, so a drum roll plays over your looped applause exactly as a live board should. The one control that cuts through everything is Stop All, which stays visible on the grid at all times. Shape each pad, play it, and move on — the next section wires it to the keyboard."
+    },
+    {
+      "id": "hotkeys",
+      "title": "5. Assigning hotkeys that never fight each other",
+      "body": "Every pad takes one key, shown right on the pad. Assign one key per pad and avoid reusing a key: the tool detects conflicts, so a second pad on a taken key is flagged rather than silently stealing it. Give the most-used pads the easiest keys and keep the layout roughly matched to how you think of the board — stingers low, beds middle, voice clips high, or whatever grouping matches your show. Two behaviors matter when you are live. First, shortcuts are ignored while you are typing in a text input: naming a pad or typing in any field will not fire a sound behind your back. Second, Stop All and its Escape shortcut stay visible and reachable no matter what is happening on the board, so there is always one obvious way to silence everything. That is all the hotkey depth you need to know to run the board — the rest is muscle memory, which the next section builds deliberately."
+    },
+    {
+      "id": "rehearse",
+      "title": "6. Rehearsing like it is the real show",
+      "body": "A pad that works in setup and fails on air is worse than no pad, so rehearse the board the way you will actually use it. Run this checklist before every first performance with a new board:",
+      "items": [
+        {
+          "title": "Every pad sounds",
+          "body": "Click each pad once, in order, and listen. A silent pad found now costs you nothing; found live it costs you the moment."
+        },
+        {
+          "title": "Layers overlap cleanly",
+          "body": "Fire two and three pads together — your looped bed with a stinger over it, for instance — and check the mix is listenable, not mud. Adjust per-pad gain until the combination works."
+        },
+        {
+          "title": "Stop All ends everything",
+          "body": "Start three sounds at once and press Stop All. All of them must cut at once, including the looped ones. This is the control you will reach for when a segment runs long."
+        },
+        {
+          "title": "A reload restores the board",
+          "body": "Reload the page and run the first check again. The board saves on this device, so every pad, name, color, hotkey and setting should come back exactly as you left it."
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "title": "7. Exporting and restoring on another device",
+      "body": "Local saving ties your board to this device and this browser, which is fine until you change laptops or want the same board in the studio and at home. The fix is the export. Exporting produces a versioned file that carries the board's audio inside it — one file, sounds included, no loose assets to lose alongside it. Keep a copy of that file anywhere you keep important files. Restoring is the same move in reverse: on the second device, open the tool and import the file. The import validates the file's type and size before it loads, and it rejects remote links and scripts, so an exported board is data that plays sound, not a document that can reach the network. Once the import completes, run the section-six checklist again on the new device and you are performing on it. Export after any significant change to a board you rely on — the file is your backup, and the version in it is what you restore from."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "8. Troubleshooting playback problems",
+      "body": "Almost every soundboard problem falls into one of three groups. Work the check for each before assuming anything is broken.",
+      "items": [
+        {
+          "title": "A pad is silent",
+          "body": "Click the pad directly with your speakers on and volume up. If direct clicking plays nothing, check the pad's gain — a pad dragged far down can sound silent. If clicking works but the key does not, the problem is the hotkey, not the audio; see the next item."
+        },
+        {
+          "title": "Sounds fire late",
+          "body": "Latency usually means the device is busy, not the board. Close heavy tabs and background apps, then press the pad again. System audio processing on Bluetooth headphones adds delay of its own; wired output fires noticeably tighter."
+        },
+        {
+          "title": "Hotkeys do not fire",
+          "body": "Three causes, each with a confirming check. If your focus is in a text field on the page, shortcuts are ignored — click an empty part of the board and press the key again; if it fires now, that was it. If another pad already holds the same key, the conflict is flagged on the pads — move one of the two keys and the shortcut works. And if the browser tab is paused or in the background, it may not process keys — bring the board's tab to the front and try once more."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use letter keys for hotkeys, or only numbers?",
+      "answer": "Any key the pad's shortcut field accepts works, letters included. Pick whatever layout your hands remember — the only rule is one key per pad, since duplicates are flagged as conflicts."
+    },
+    {
+      "question": "Does the board work on a phone or tablet?",
+      "answer": "Yes. The pad grid and playback are built to work down to small phone screens, and tapping pads plays them the same as clicking on desktop. Hardware hotkeys are a keyboard feature, so on touch-only devices you trigger pads by tapping."
+    },
+    {
+      "question": "Where does my audio live between sessions?",
+      "answer": "On the device you built the board with. The clips and settings are stored locally in your browser, so the board is there when you reload, and nothing about it sits on a server. For a copy that travels, export the board file and carry that."
+    },
+    {
+      "question": "Can a co-host run the same board on their machine?",
+      "answer": "Yes — export your board and send them the file. The import validates it and loads the audio with all pads and hotkeys intact, and from there their copy runs independently of yours."
+    }
+  ]
+}
