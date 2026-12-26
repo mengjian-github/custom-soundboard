@@ -765,7 +765,10 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     if (phase === "working") return;
     if (filled === 0) {
       document.getElementById(fileInputId)?.focus();
-      setError(strings.errors.noAudio);
+      loadSample();
+      setPhase("done");
+      setPhaseMessage("Sample board ready — tap a pad or press A, S, D or F to play.");
+      setNotice("No clips yet, so a sample board loaded to show how pads play. Choose files above to add your own.");
       return;
     }
     setStartedAt(Date.now());
@@ -785,7 +788,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
       track("task_complete", { tool_id: toolId, outcome: "ok", input_count: filled, lane: "device" });
     }, 1100);
     track("task_start", { tool_id: toolId, input_count: filled });
-  }, [filled, phase, startedAt, strings]);
+  }, [filled, phase, startedAt, strings, loadSample]);
 
   const controlFamily = (
     <div className="sb-controls">
@@ -943,7 +946,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   return (
     <PaywallMoments>
-      <section className="sb-tool" id="tool" data-capability="pad-grid-builder" data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : phase === "done" ? "done" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
+      <section className="sb-tool" id="tool" data-capability="pad-grid-builder" data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : error ? "error" : phase === "done" ? "success" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
         <div className="sb-head">
           <h2 className="sb-tool-title">{strings.title}</h2>
           <p className="sb-tool-lede">{strings.subtitle}</p>
@@ -959,7 +962,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
         <div className="sb-primary-row">
           <button type="button" className="sb-btn sb-btn-secondary" onClick={stopAll} disabled={!state.playingPadIds.length}>Stop All</button>
-          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" aria-disabled={ariaDisabled ? "true" : undefined} data-shipsite-run onClick={onPrimary}>
+          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" aria-disabled={ariaDisabled ? "true" : undefined} data-jtbd-action data-shipsite-run onClick={onPrimary}>
             {phase === "working" ? <span className="sb-spinner" aria-hidden="true" /> : null}
             {primaryLabel}
           </button>
@@ -1004,7 +1007,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
           <button type="button" className="sb-btn sb-btn-secondary" onClick={()=>clearRequested ? clearBoard() : setClearRequested(true)}>{clearRequested?"Clear these pads":"Clear board"}</button>
           {clearRequested?<><span role="status">This removes the sounds in this board.</span><button type="button" className="sb-btn sb-btn-secondary" onClick={()=>setClearRequested(false)}>Keep sounds</button></>:null}
         </div> : null}
-        {padGrid}
+        <div data-tool-output>{padGrid}</div>
 
         <div className="sb-lower">
           {inspector}
