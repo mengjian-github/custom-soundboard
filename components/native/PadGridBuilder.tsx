@@ -245,6 +245,14 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const [pendingExample, setPendingExample] = useState(false);
   const [clearRequested,setClearRequested]=useState(false);
 
+  // Real tool use — first clip added/loaded, pad played, or sample run — is reported once.
+  const toolUsedRef = useRef(false);
+  const markToolUsed = useCallback((count: number) => {
+    if (toolUsedRef.current) return;
+    toolUsedRef.current = true;
+    track("tool_start", { tool_id: toolId, input_count: count });
+  }, [toolId]);
+
   const putFile = useCallback((row: FileRow, file: File) => {
     fileRefs.current.set(row.padId, file);
     const previous = audioUrls.current.get(row.padId);
@@ -342,15 +350,18 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
       const duration = await measureDuration(file);
       if (cancelledGuard.current || epoch !== writeEpoch.current || fileRefs.current.get(padId)!==file) { revokePad(padId); return; }
-      if (!duration || !Number.isFinite(duration) || duration < 0 || duration > sizeLimit + 0.02) {
+      if (duration !== null && Number.isFinite(duration) && duration > sizeLimit + 0.02) {
         setRows((prev) => prev.filter((item) => item.padId !== padId));
         revokePad(padId);
-        setError(!duration || !Number.isFinite(duration) ? "Could not read this audio clip. Choose another file." : strings.errors.clipTooLong.replace("{n}", String(sizeLimit)));
+        setError(strings.errors.clipTooLong.replace("{n}", String(sizeLimit)));
         continue;
       }
+      // Duration unknown (browser cannot decode the clip): accept it and let the
+      // audio element play it — never reject a valid input for an unmeasurable value.
+      const measured = duration !== null && Number.isFinite(duration) && duration >= 0 ? duration : null;
       accepted.push(file);
       count++;
-      setRows((prev) => prev.map((item) => (item.padId === padId ? { ...item, duration, status: "ready" } : item)));
+      setRows((prev) => prev.map((item) => (item.padId === padId ? { ...item, duration: measured, status: "ready" } : item)));
       setState((current) => {
         const board = current.boards[0];
         if (!board || board.id!==active.id || board.pads.length>=64) return current;
@@ -758,8 +769,10 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     : filled > 0 ? strings.primaryReady
     : strings.primaryNotReady;
 
-  const ariaDisabled = filled === 0 || phase === "working";
-  const hint = filled === 0 ? strings.hint : phase === "working" ? strings.working : "";
+  const hint =
+    phase === "working" ? strings.working
+    : filled === 0 ? strings.primaryNotReady
+    : strings.primaryReady;
 
   const onPrimary = useCallback(() => {
     if (phase === "working") return;
@@ -962,7 +975,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
         <div className="sb-primary-row">
           <button type="button" className="sb-btn sb-btn-secondary" onClick={stopAll} disabled={!state.playingPadIds.length}>Stop All</button>
-          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" aria-disabled={ariaDisabled ? "true" : undefined} data-jtbd-action data-shipsite-run onClick={onPrimary}>
+          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" data-jtbd-action data-shipsite-run disabled={phase === "working"} onClick={onPrimary}>
             {phase === "working" ? <span className="sb-spinner" aria-hidden="true" /> : null}
             {primaryLabel}
           </button>

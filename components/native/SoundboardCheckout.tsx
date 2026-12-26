@@ -45,6 +45,31 @@ export default function Checkout({ product, label, className }: { product?: stri
   const intro = useCreatorOffer(product);
   const busy = useRef(false);
   const [status, setStatus] = useState("");
+  const resumed = useRef(false);
+  // After a sign-in return with ?buy=<product>, resume the buy once the session is live.
+  useEffect(() => {
+    if (!plan || resumed.current) return;
+    const wanted = new URLSearchParams(window.location.search).get("buy");
+    if (wanted !== (product ?? "")) return;
+    resumed.current = true;
+    let tries = 0;
+    const poll = window.setInterval(() => {
+      tries += 1;
+      if (tries > 20) { window.clearInterval(poll); return; }
+      void fetch("/api/pay/plan", { cache: "no-store", redirect: "error" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((info) => {
+          if (info?.signed_in === true) {
+            window.clearInterval(poll);
+            window.history.replaceState(null, "", window.location.pathname);
+            void buy();
+          }
+        })
+        .catch(() => {});
+    }, 1000);
+    return () => window.clearInterval(poll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product]);
   if (!plan) return <span role="status">One-time checkout unavailable</span>;
   async function buy() {
     if (!plan || busy.current) return;
