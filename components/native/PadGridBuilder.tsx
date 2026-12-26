@@ -238,6 +238,8 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   const persistRef = useRef<SoundboardState | null>(null);
   const hydratedRef = useRef(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const onPrimaryRef = useRef<(() => void) | null>(null);
 
   const maxBoards = plan.tier === "free" ? FREE_MAX_BOARDS : /studio|lifetime/i.test(plan.name) ? 200 : 5;
   const planLocked = state.boards.length >= maxBoards;
@@ -803,6 +805,29 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     track("task_start", { tool_id: toolId, input_count: filled });
   }, [filled, phase, startedAt, strings, loadSample]);
 
+  useEffect(() => {
+    onPrimaryRef.current = onPrimary;
+    const el = sectionRef.current;
+    if (!el) return;
+    const w = window as unknown as { __sbPendingJtbd?: boolean };
+    if (w.__sbPendingJtbd === true) {
+      w.__sbPendingJtbd = false;
+      // A trusted click landed before hydration: replay it and retry until the
+      // tool leaves idle, in case an early call ran before init finished.
+      onPrimaryRef.current?.();
+      let tries = 0;
+      const iv = window.setInterval(() => {
+        tries += 1;
+        if (el.dataset.state !== "idle" || tries > 8) {
+          window.clearInterval(iv);
+          return;
+        }
+        onPrimaryRef.current?.();
+      }, 350);
+    }
+    el.dataset.hydrated = "true";
+  }, [onPrimary]);
+
   const controlFamily = (
     <div className="sb-controls">
       <div className="sb-field">
@@ -959,7 +984,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   return (
     <PaywallMoments>
-      <section className="sb-tool" id="tool" data-capability="pad-grid-builder" data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : error ? "error" : phase === "done" ? "success" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
+      <section ref={sectionRef} className="sb-tool" id="tool" data-capability="pad-grid-builder" data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : error ? "error" : phase === "done" ? "success" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
         <div className="sb-head">
           <h2 className="sb-tool-title">{strings.title}</h2>
           <p className="sb-tool-lede">{strings.subtitle}</p>
