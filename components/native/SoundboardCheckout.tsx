@@ -7,6 +7,7 @@ const choices = new Map([
   ["creator-annual", { tier_id: "creator", period: "year" }],
   ["studio", { tier_id: "studio", period: "month" }],
   ["studio-annual", { tier_id: "studio", period: "year" }],
+  ["studio-lifetime", { tier_id: "studio-lifetime", period: "none" }],
 ]);
 
 let loadOffers: Promise<{plan:string;active:boolean;ends_at:string}[]> | null=null;
@@ -44,11 +45,6 @@ export default function Checkout({ product, label, className }: { product?: stri
   const intro = useCreatorOffer(product);
   const busy = useRef(false);
   const [status, setStatus] = useState("");
-  if (product === "studio-lifetime") {
-    return (
-      <a className={className} href="/api/pay/checkout?plan=studio-lifetime" data-shipsite-checkout="" data-product="studio-lifetime">{label}</a>
-    );
-  }
   if (!plan) return <span role="status">One-time checkout unavailable</span>;
   async function buy() {
     if (!plan || busy.current) return;

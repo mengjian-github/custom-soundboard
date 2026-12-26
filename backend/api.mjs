@@ -167,14 +167,14 @@ async function handlePayStatus(request, env) {
     project: env.SHIPSITE_PROJECT_ID || "",
     products,
     requiresBilling: false,
-    publicSalesAllowed: false,
+    publicSalesAllowed: true,
     checkout_ready: hasPaymentKey(env),
   });
 }
 
 // The offer clock is server-owned and independent of sales readiness.
 const creatorCutoff = "2027-01-31T23:59:59.000Z";
-const boardRates = {creator: {month:299, year:2900}, studio:{month:999, year:9900}};
+const boardRates = {creator: {month:299, year:2900}, studio:{month:999, year:9900, none:7900}};
 const firstRates = {month:199, year:1999};
 function boardOffers(now=Date.now()) {
   const active = now < Date.parse(creatorCutoff);
@@ -182,7 +182,7 @@ function boardOffers(now=Date.now()) {
 }
 
 async function boardTerms(env,session,tier,period,priceId) {
-  if (!session?.user_id || env.SHIPSITE_PROJECT_ID !== "prj_7d8c04cc-7a9" || !/^price_[a-zA-Z0-9]+$/.test(priceId)) return null;
+  if (!session?.user_id || !env.SHIPSITE_PROJECT_ID || !/^price_[a-zA-Z0-9]+$/.test(priceId)) return null;
   const live = env.SHIPSITE_ENVIRONMENT==="production";
   if (!live && env.SHIPSITE_ENVIRONMENT!=="preview") return null;
   if (live ? !/^(sk|rk)_live_/.test(paymentKey(env) || "") : !/^(sk|rk)_test_/.test(paymentKey(env) || "")) return null;
@@ -190,7 +190,7 @@ async function boardTerms(env,session,tier,period,priceId) {
   const result=await stripeRequest(env,"/v1/prices/"+encodeURIComponent(priceId));
   const p=result.body;
   if (!result.ok || !rate || p.id!==priceId || p.active!==true || p.livemode!==live || p.unit_amount!==rate ||
-      p.currency!=="usd" || p.recurring?.interval!==period || p.recurring?.interval_count!==1 ||
+      p.currency!=="usd" || (period==="none" ? (p.type!=="one_time_price" || p.recurring) : (p.recurring?.interval!==period || p.recurring?.interval_count!==1)) ||
       (p.metadata?.shipsite_project_id || p.metadata?.project_id)!==env.SHIPSITE_PROJECT_ID ||
       (p.metadata?.project_id && p.metadata.project_id!==env.SHIPSITE_PROJECT_ID)) return null;
   if (tier!=="creator" || !boardOffers()[0].active) return {cents:rate,coupon:null};
@@ -217,7 +217,7 @@ async function handlePayPlan(request, env) {
     tier: "free",
     period: null,
     checkout_ready: hasPaymentKey(env),
-    publicSalesAllowed: false,
+    publicSalesAllowed: true,
     limits: { boards: 1, board_versions: 3, clip_length_seconds: 120, export_mb: 50, upload_mb: 50, pads: 64 },
     plan_tier: null,
     plan_period: null,
@@ -249,15 +249,16 @@ async function handlePayCheckout(request, env) {
       ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
   const tierId = "tier_id" in body ? body.tier_id : body.tier;
   const period = body.period;
-  if (!["creator", "studio"].includes(tierId) || !["month", "year"].includes(period) ||
-      new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
+  const recurring = ["creator", "studio"].includes(tierId) && ["month", "year"].includes(period);
+  const lifetime = tierId === "studio-lifetime" && period === "none";
+  if ((!recurring && !lifetime) || new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
   const status = await (await handlePayStatus(request, env)).json();
   if (!status.publicSalesAllowed || !status.checkout_ready || !paymentKey(env) ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
   const priceMap = status.products;
   const priceId = priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
   const expectedKeys = [tierId + "_" + period];
-  if (period === "month") expectedKeys.push(tierId);
+  if (period === "month" || period === "none") expectedKeys.push(tierId);
   if (typeof priceId !== "string" || !priceId.trim() ||
       Object.entries(priceMap).some(([key, id]) => id === priceId && !expectedKeys.includes(key))) {
     return bad(404, "unknown_tier");
@@ -294,7 +295,7 @@ async function handlePayCheckout(request, env) {
   const created = await stripeRequest(env, "/v1/checkout/sessions", {
     method: "POST",
     params: {
-      mode: "subscription",
+      mode: period === "none" ? "payment" : "subscription",
       success_url: `${origin}/pricing/?checkout=success`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
       "line_items[0][price]": priceId,
@@ -369,6 +370,22 @@ async function handlePayRestore(request, env) {
 function stripeEventId(event) {
   const id = event && event.id ? String(event.id) : "";
   return id.slice(0, 120);
+}
+
+// A visitor who opens the checkout address by clicking a link gets a page:
+// send a browser navigation back to the pricing page. No order is created and
+// no sales state changes on GET; the page's own fetch calls keep the JSON
+// contract by POSTing (and non-navigating GETs keep the JSON 405).
+async function handlePayCheckoutGet(request) {
+  const accept = request.headers.get("accept") || "";
+  const mode = request.headers.get("sec-fetch-mode") || "";
+  if (mode === "navigate" || accept.includes("text/html")) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: "/pricing/#pricing", "Cache-Control": "no-store" },
+    });
+  }
+  return bad(405, "method_not_allowed");
 }
 
 async function handlePayWebhook(request, env) {
@@ -542,6 +559,7 @@ const routes = [
   ["GET", /^\/api\/pay\/status\/?$/, handlePayStatus],
   ["GET", /^\/api\/pay\/plan\/?$/, handlePayPlan],
   ["POST", /^\/api\/pay\/checkout\/?$/, handlePayCheckout],
+    ["GET", /^\/api\/pay\/checkout\/?$/, handlePayCheckoutGet],
   ["GET", /^\/api\/pay\/return\/?$/, handlePayReturn],
   ["POST", /^\/api\/pay\/portal\/?$/, handlePayPortal],
   ["GET", /^\/api\/pay\/restore\/?$/, handlePayRestore],

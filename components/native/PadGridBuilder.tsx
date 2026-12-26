@@ -224,6 +224,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const [rows, setRows] = useState<FileRow[]>([]);
   const [dragActive, setDragActive] = useState(false);
   const [editingHotkeyPadId, setEditingHotkeyPadId] = useState<string | null>(null);
+  const [addMode, setAddMode] = useState("upload");
   const [isSample, setIsSample] = useState(false);
   const [paywallDismissed, setPaywallDismissed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -789,16 +790,26 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const controlFamily = (
     <div className="sb-controls">
       <div className="sb-field">
-        <label className="sb-label" htmlFor={fileInputId}>Choose audio</label>
-        <div className={`sb-dropzone${dragActive ? " is-drag" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragActive(true); }} onDragLeave={() => setDragActive(false)} onDrop={(event) => { event.preventDefault(); setDragActive(false); handleFiles(event.dataTransfer.files); }} onPaste={handlePaste}>
-          <p className="sb-dropzone-text"><svg className="sb-dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{strings.dropzone}</p>
-          <div className="sb-dropzone-actions">
-            <button type="button" className="sb-btn sb-btn-primary" onClick={() => document.getElementById(fileInputId)?.click()}>{strings.chooseFiles}</button>
-            <span className="sb-dropzone-hint">{strings.dropzoneHint}</span>
+        <label className="sb-label" htmlFor={`${uid}-mode`}>Add sounds</label>
+        <select id={`${uid}-mode`} className="sb-select" data-tool-input="mode" value={addMode} onChange={(event) => setAddMode(event.target.value)}>
+          <option value="upload">Upload audio files</option>
+          <option value="record">Record from microphone</option>
+        </select>
+        {addMode === "record" ? (
+          <MicPad key={board?.id} full={pads.length>=64} seconds={FREE_MAX_CLIP_SECONDS} onClip={file=>{void addFiles([file]);}} />
+        ) : (
+        <>
+          <label className="sb-label" htmlFor={fileInputId}>Choose audio</label>
+          <div className={`sb-dropzone${dragActive ? " is-drag" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragActive(true); }} onDragLeave={() => setDragActive(false)} onDrop={(event) => { event.preventDefault(); setDragActive(false); handleFiles(event.dataTransfer.files); }} onPaste={handlePaste}>
+            <p className="sb-dropzone-text"><svg className="sb-dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{strings.dropzone}</p>
+            <div className="sb-dropzone-actions">
+              <button type="button" className="sb-btn sb-btn-primary" onClick={() => document.getElementById(fileInputId)?.click()}>{strings.chooseFiles}</button>
+              <span className="sb-dropzone-hint">{strings.dropzoneHint}</span>
+            </div>
+            <input id={fileInputId} className="sr-only" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.webm,.flac" onChange={(event) => { handleFiles(event.target.files); event.target.value = ""; }} />
           </div>
-          <input id={fileInputId} className="sr-only" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.webm,.flac" onChange={(event) => { handleFiles(event.target.files); event.target.value = ""; }} />
-        </div>
-        <MicPad key={board?.id} full={pads.length>=64} seconds={FREE_MAX_CLIP_SECONDS} onClip={file=>{void addFiles([file]);}} />
+        </>
+        )}
       </div>
 
       <div className="sb-field">
