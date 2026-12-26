@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · 保留 1 块板、64 个音垫、120 秒及 50 MB 的原有限制。 — owner's words: "保留 1 块板、64 个音垫、120 秒及 50 MB 原限制。" — examples, not rules: 1 块板; 64 个音垫; 120 秒; 50 MB — why: 运营者明确要求维持原计划公布的限制不变。 (from owner)
+- 2026-12-26 · 保持预览与正式环境隔离。 — owner's words: "复验手机和桌面，保持预览与正式隔离。" — why: 运营者要求复验时验证两种环境不互相影响。 (from owner)
 
 ## Never do
 _(none yet)_
