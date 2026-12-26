@@ -119,7 +119,7 @@ export default function HowToMakeSoundboardPage() {
               {mistakes.items.map((item) => (
                 <article className="ss-card" key={item.title ?? item.body}>
                   <h3 className="ss-card-title">{item.title}</h3>
-                  {item.body ? <p className="ss-card-text">{item.body}</p> : null}
+                  {item.body ? <p className="ss-card-text">{renderCopy(item.body)}</p> : null}
                 </article>
               ))}
             </Cards>
