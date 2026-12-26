@@ -24,6 +24,11 @@ function hasPaymentKey(env) {
   return Boolean(env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || env.PAYMENT_API_KEY);
 }
 
+function paymentKey(env) {
+  if (!env) return undefined;
+  return env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || env.PAYMENT_API_KEY;
+}
+
 /** The tier a price id belongs to, or null when the price is not this project's. */
 function tierForPrice(priceId, env) {
   if (!priceId) return null;
@@ -50,7 +55,7 @@ function parseJson(raw) {
 }
 
 async function stripeRequest(env, path, options = {}) {
-  const key = env.STRIPE_SECRET_KEY;
+  const key = paymentKey(env);
   const base = env.STRIPE_API_BASE || "https://api.stripe.com";
   const params = options.params;
   const init = {
@@ -149,7 +154,7 @@ async function handleAuthLogout(request, env) {
 // ----------------------------------------------------------------- pay ----
 
 async function handlePayStatus(request, env) {
-  const key = env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || "";
+  const key = paymentKey(env) || "";
   const mode = key.startsWith("sk_live_") || key.startsWith("rk_live_")
     ? "live"
     : key
@@ -180,7 +185,7 @@ async function boardTerms(env,session,tier,period,priceId) {
   if (!session?.user_id || env.SHIPSITE_PROJECT_ID !== "prj_7d8c04cc-7a9" || !/^price_[a-zA-Z0-9]+$/.test(priceId)) return null;
   const live = env.SHIPSITE_ENVIRONMENT==="production";
   if (!live && env.SHIPSITE_ENVIRONMENT!=="preview") return null;
-  if (live ? !/^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) : !/^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY)) return null;
+  if (live ? !/^(sk|rk)_live_/.test(paymentKey(env) || "") : !/^(sk|rk)_test_/.test(paymentKey(env) || "")) return null;
   const rate=boardRates[tier]?.[period];
   const result=await stripeRequest(env,"/v1/prices/"+encodeURIComponent(priceId));
   const p=result.body;
@@ -247,7 +252,7 @@ async function handlePayCheckout(request, env) {
   if (!["creator", "studio"].includes(tierId) || !["month", "year"].includes(period) ||
       new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
   const status = await (await handlePayStatus(request, env)).json();
-  if (!status.publicSalesAllowed || !status.checkout_ready || !env.STRIPE_SECRET_KEY ||
+  if (!status.publicSalesAllowed || !status.checkout_ready || !paymentKey(env) ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
   const priceMap = status.products;
   const priceId = priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);

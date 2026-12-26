@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-26 · 保留 1 块板、64 个音垫、120 秒及 50 MB 的原有限制。 — owner's words: "保留 1 块板、64 个音垫、120 秒及 50 MB 原限制。" — examples, not rules: 1 块板; 64 个音垫; 120 秒; 50 MB — why: 运营者明确要求维持原计划公布的限制不变。 (from owner)
+- 2026-12-26 · 保持预览与正式环境隔离。 — owner's words: "复验手机和桌面，保持预览与正式隔离。" — why: 运营者要求复验时验证两种环境不互相影响。 (from owner)
 
 ## Never do
 _(none yet)_
@@ -17,6 +18,8 @@ _(none yet)_
 - 2026-12-24 · Maker chose build: The build check's token-cascade gate passes on /: all four flagged ink/ground pairs measure >=4.5:1 as rendered, with design-direction.md section 4.1 ink roles — why: Layer = build, not draw: design-direction.md section 4.1 already specifies the exact resolution for every one of these pairs (text #191b20 is defined as "body text on light surfaces" with text-on-dark #f4f1ea for the dark field at ~15:1; mu (from run_cdc8dba5-07d)
 
 ## Open issues
+- 2026-12-26 · QA keeps finding: semantic:backend:visitor-link:/api/pay/checkout?plan=creator:the link "Get Creator — $1.99 first month" to /api/pay/checkout?plan=creator on /pricing/ answers HTTP 405 application/json {"error":"method_ — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_da5fce7d-d6c-infra-qa)
+- 2026-12-26 · QA keeps finding: commerce:site-payment-redirect: the buyer stayed on the pricing page instead of reaching Stripe's hosted checkout (HTTP no answer) — Trace the selected buy control, its sign-in return and the response t — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_da5fce7d-d6c-infra-qa)
 - 2026-12-26 · QA keeps finding: honest-selling:urgency-end-not-served: /api/pay/plan: the pricing contract sells creator with an offer until 2027-01-31T23:59:59.000Z, and the Worker's answer does not name it: GET /api/pay/plan answers — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_8aaefa35-2f8-infra-qa)
 
 ## Lessons
