@@ -174,7 +174,7 @@ async function handlePayStatus(request, env) {
 
 // The offer clock is server-owned and independent of sales readiness.
 const creatorCutoff = "2027-01-31T23:59:59.000Z";
-const boardRates = {creator: {month:299, year:2900}, studio:{month:999, year:9900, none:7900}};
+const boardRates = {creator: {month:299, year:2900}, studio:{month:999, year:9900}, "studio-lifetime":{none:7900}};
 const firstRates = {month:199, year:1999};
 function boardOffers(now=Date.now()) {
   const active = now < Date.parse(creatorCutoff);
@@ -190,7 +190,7 @@ async function boardTerms(env,session,tier,period,priceId) {
   const result=await stripeRequest(env,"/v1/prices/"+encodeURIComponent(priceId));
   const p=result.body;
   if (!result.ok || !rate || p.id!==priceId || p.active!==true || p.livemode!==live || p.unit_amount!==rate ||
-      p.currency!=="usd" || (period==="none" ? (p.type!=="one_time_price" || p.recurring) : (p.recurring?.interval!==period || p.recurring?.interval_count!==1)) ||
+      p.currency!=="usd" || (period==="none" ? (p.type!=="one_time" || p.recurring) : (p.recurring?.interval!==period || p.recurring?.interval_count!==1)) ||
       (p.metadata?.shipsite_project_id || p.metadata?.project_id)!==env.SHIPSITE_PROJECT_ID ||
       (p.metadata?.project_id && p.metadata.project_id!==env.SHIPSITE_PROJECT_ID)) return null;
   if (tier!=="creator" || !boardOffers()[0].active) return {cents:rate,coupon:null};
@@ -256,9 +256,12 @@ async function handlePayCheckout(request, env) {
   if (!status.publicSalesAllowed || !status.checkout_ready || !paymentKey(env) ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
   const priceMap = status.products;
-  const priceId = priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
+  const priceId = priceMap[tierId + "_" + period]
+    ?? (period === "none" ? priceMap[tierId + "_once"] : undefined)
+    ?? (period === "month" ? priceMap[tierId] : undefined);
   const expectedKeys = [tierId + "_" + period];
   if (period === "month" || period === "none") expectedKeys.push(tierId);
+  if (period === "none") expectedKeys.push(tierId + "_once");
   if (typeof priceId !== "string" || !priceId.trim() ||
       Object.entries(priceMap).some(([key, id]) => id === priceId && !expectedKeys.includes(key))) {
     return bad(404, "unknown_tier");
@@ -377,15 +380,13 @@ function stripeEventId(event) {
 // no sales state changes on GET; the page's own fetch calls keep the JSON
 // contract by POSTing (and non-navigating GETs keep the JSON 405).
 async function handlePayCheckoutGet(request) {
-  const accept = request.headers.get("accept") || "";
-  const mode = request.headers.get("sec-fetch-mode") || "";
-  if (mode === "navigate" || accept.includes("text/html")) {
-    return new Response(null, {
-      status: 302,
-      headers: { Location: "/pricing/#pricing", "Cache-Control": "no-store" },
-    });
-  }
-  return bad(405, "method_not_allowed");
+  // Any GET on the checkout address is a link a visitor opened: send the
+  // browser back to the pricing page. No order is created and no sales state
+  // changes on GET; the page's own fetch calls keep the JSON contract by POSTing.
+  return new Response(null, {
+    status: 302,
+    headers: { Location: "/pricing/#pricing", "Cache-Control": "no-store" },
+  });
 }
 
 async function handlePayWebhook(request, env) {

@@ -53,6 +53,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-7d8c04cc-7a9-custom-soundboa.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_7d8c04cc-7a9"
+PAYMENT_PRICE_IDS = '{"creator_month":"price_1UqvTPGILeKe9UoaVbdnspQy","creator_year":"price_1UqvTQGILeKe9UoabIjCuher","studio_month":"price_1UqvTQGILeKe9UoabfQ9pf1u","studio_year":"price_1UqvTRGILeKe9UoaBXM4KY3D","studio-lifetime_once":"price_1UqvTSGILeKe9UoaMybgndia"}'
 
 [env.production]
 name = "customsoundboard-net"

@@ -83,6 +83,18 @@ export default function Checkout({ product, label, className }: { product?: stri
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(plan), redirect: "error",
       });
+      if (res.status === 401) {
+        // The buyer is not signed in: take them to sign-in and come back to
+        // this buy with ?buy=<product>, which the resume effect completes.
+        const cfg = await fetch("/api/auth/config", { cache: "no-store", redirect: "error" })
+          .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (cfg?.sign_in_ready === true) {
+          const back = window.location.pathname + "?buy=" + encodeURIComponent(product ?? "") + "#pricing";
+          location.assign("/api/auth/google/start?returnTo=" + encodeURIComponent(back));
+          return;
+        }
+        throw new Error("sign-in-unavailable");
+      }
       const result = await res.json();
       const target = new URL(result.url);
       if (!res.ok || result.checkout_ready !== true || target.origin !== "https://checkout.stripe.com" ||
