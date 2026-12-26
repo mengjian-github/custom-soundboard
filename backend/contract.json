@@ -1,0 +1,41 @@
+{
+  "contract_version": "api/1.0",
+  "project": "customsoundboard",
+  "domain": "customsoundboard.net",
+  "routes": [
+    "GET /api/auth/me",
+    "POST /api/auth/logout",
+    "GET /api/pay/status",
+    "GET /api/pay/plan",
+    "POST /api/pay/checkout",
+    "GET /api/pay/return",
+    "POST /api/pay/portal",
+    "GET /api/pay/restore",
+    "POST /api/pay/webhook",
+    "POST /api/_site/contact",
+    "POST /api/_site/events",
+    "POST /api/_site/reviews",
+    "GET /api/conversion-proof"
+  ],
+  "sign_in": {
+    "mode": "session_cookie",
+    "cookie": "ss_session",
+    "google": "bridge_mounted"
+  },
+  "payments": {
+    "provider": "stripe",
+    "keysBound": false,
+    "mode": "setup",
+    "checkout_ready": false
+  },
+  "database": "d1",
+  "tables": [
+    "shipsite_sessions",
+    "shipsite_auth_identities",
+    "shipsite_orders",
+    "shipsite_events",
+    "shipsite_contact_messages",
+    "shipsite_reviews",
+    "shipsite_seen_events"
+  ]
+}

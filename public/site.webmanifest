@@ -1,0 +1,16 @@
+{
+  "name": "Custom Soundboard",
+  "short_name": "Custom Soundboard",
+  "description": "Build your own soundboard in the browser: add your clips, set hotkeys, play with one key. No sign-up, audio stays on your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#16181c",
+  "theme_color": "#16181c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
