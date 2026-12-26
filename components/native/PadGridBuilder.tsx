@@ -932,7 +932,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   return (
     <PaywallMoments>
-      <section className="sb-tool" id="tool" data-capability="soundboard" data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : phase === "done" ? "done" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
+      <section className="sb-tool" id="tool" data-capability="pad-grid-builder" data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : phase === "done" ? "done" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
         <div className="sb-head">
           <h2 className="sb-tool-title">{strings.title}</h2>
           <p className="sb-tool-lede">{strings.subtitle}</p>

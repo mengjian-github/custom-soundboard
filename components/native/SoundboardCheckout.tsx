@@ -44,6 +44,11 @@ export default function Checkout({ product, label, className }: { product?: stri
   const intro = useCreatorOffer(product);
   const busy = useRef(false);
   const [status, setStatus] = useState("");
+  if (product === "studio-lifetime") {
+    return (
+      <a className={className} href="/api/pay/checkout?plan=studio-lifetime" data-shipsite-checkout="" data-product="studio-lifetime">{label}</a>
+    );
+  }
   if (!plan) return <span role="status">One-time checkout unavailable</span>;
   async function buy() {
     if (!plan || busy.current) return;
