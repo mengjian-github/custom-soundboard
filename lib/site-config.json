@@ -3,6 +3,15 @@
   "description": "Build your own soundboard in the browser: add your clips, set hotkeys, play with one key. No sign-up, audio stays on your device.",
   "brandName": "Custom Soundboard",
   "domain": "customsoundboard.net",
+  "analyticsTags": {
+    "ga4": "G-HCHKV7E3CG",
+    "clarity": "zy32prngd4",
+    "gtm": "GTM-557XX2WL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "customsoundboard.net"
+    }
+  },
   "language": "en",
   "locales": [],
   "routes": [
@@ -1032,6 +1041,7 @@
   ],
   "footerNote": "Custom Soundboard runs in your browser on customsoundboard.net. An independent site, not affiliated with any platform or brand it mentions. Plan limits and dates are stated as published; nothing here is legal, medical or financial advice.",
   "analyticsTags": {
+    "ga4": "G-HCHKV7E3CG",
     "clarity": "zy32prngd4",
     "gtm": "GTM-557XX2WL",
     "plausible": {

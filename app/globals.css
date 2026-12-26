@@ -50,7 +50,7 @@
   --surface: #f4f1ea;
   --surface-alt: #e7e2d7;
   --text-on-dark: #f4f1ea;
-  --text: var(--text-on-dark);
+  --text: #191b20;
   --text-muted: color-mix(in srgb, var(--text) 62%, var(--background));
   --text-ink: #191b20;
   --muted-ink: #6b6a64;

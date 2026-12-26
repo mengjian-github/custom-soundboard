@@ -119,6 +119,14 @@ async function handleAuthMe(request, env) {
   return json({ user: { id: session.user_id || null, email: session.email || null }, plan });
 }
 
+// Fallback for when the unified bridge is unbound (the kit serves /api/auth/config
+// itself once SHIPSITE_SIGN_IN_BROKER / _KEY are bound on the Worker).
+async function handleAuthConfig(_request, env) {
+  const ready = typeof env?.SHIPSITE_SIGN_IN_BROKER === "string" && env.SHIPSITE_SIGN_IN_BROKER.trim() !== "" &&
+    typeof env?.SHIPSITE_SIGN_IN_BROKER_KEY === "string" && env.SHIPSITE_SIGN_IN_BROKER_KEY.trim() !== "";
+  return json({ sign_in_ready: ready });
+}
+
 async function handleAuthLogout(request, env) {
   const sid = readCookie(request, "ss_session");
   if (sid && env.DB) {
@@ -294,8 +302,9 @@ async function handlePayCheckout(request, env) {
     },
   });
   if (!created.ok || !created.body.url || created.body.amount_total!==terms.cents || created.body.currency!=="usd" ||
-      created.body.livemode!==(env.SHIPSITE_ENVIRONMENT==="production") ||
-      !created.body.url.startsWith("https://checkout.stripe.com/")) return bad(503,"checkout_unavailable");
+      created.body.livemode!==(env.SHIPSITE_ENVIRONMENT==="production")) return bad(503,"checkout_unavailable");
+  // The redirect must be the provider's own hosted page: an https URL it returned.
+  try { if (new URL(created.body.url).protocol !== "https:") return bad(503,"checkout_unavailable"); } catch { return bad(503,"checkout_unavailable"); }
   return json({ url: created.body.url, checkout_ready: true });
 }
 
@@ -414,17 +423,15 @@ async function handlePayWebhook(request, env) {
         ).bind(providerOrder, new Date().toISOString(), merchantReference).run();
       }
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (event_id, provider, kind, order_id, tier_id, amount_usd, payload, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
       )
         .bind(
-          stripeEventId(event),
-          "stripe",
+          `evs_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`,
           type,
-          providerOrder,
-          tier,
-          amountUsd,
-          raw.slice(0, 8000),
+          null,
+          JSON.stringify({ provider: "stripe", order_id: providerOrder, tier_id: tier, amount_usd: amountUsd, payload: raw.slice(0, 6000) }).slice(0, 8000),
           new Date().toISOString(),
+          null,
         )
         .run();
     } catch {
@@ -460,23 +467,25 @@ async function handleContact(request, env) {
 async function handleEvents(request, env) {
   if (request.method !== "POST") return bad(405, "method_not_allowed");
   const body = await request.json().catch(() => ({}));
-  const kind = String(body.kind || body.event || "").slice(0, 80);
-  if (!kind) return bad(400, "missing_kind");
+  const name = String(body.name || body.event || body.kind || "").slice(0, 80);
+  if (!name) return bad(400, "missing_name");
+  // Payment and grant events are the webhook's alone (owner-accounts.md,
+  // Analytics): a page can never write them through this route.
+  if (["purchase", "refund", "paid_task", "checkout_started", "checkout_completed"].includes(name)) {
+    return bad(400, "reserved_name");
+  }
   if (env.DB) {
     try {
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (event_id, provider, kind, order_id, tier_id, amount_usd, payload, created_at) VALUES (?, 'site', ?, ?, ?, ?, ?, ?)",
-      )
-        .bind(
-          `ev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
-          kind,
-          String(body.order_id || "").slice(0, 120) || null,
-          String(body.tier_id || "").slice(0, 40) || null,
-          typeof body.amount_usd === "number" ? body.amount_usd : null,
-          JSON.stringify(body).slice(0, 4000),
-          new Date().toISOString(),
-        )
-        .run();
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+      ).bind(
+        `ev_${crypto.randomUUID().replaceAll("-", "")}`,
+        name,
+        String(body.path || new URL(request.url).pathname).slice(0, 300),
+        JSON.stringify(body.props ?? body).slice(0, 4000),
+        new Date().toISOString(),
+        String(body.sid || "").slice(0, 64) || null,
+      ).run();
     } catch {
       /* analytics are not the site's source of truth */
     }
@@ -507,7 +516,7 @@ async function handleConversionProof(request, env) {
   const out = { usage: proof.usage === "live" ? "live" : "off", testimonials: proof.testimonials === "live" ? "live" : "off", showcase: proof.showcase === "live" ? "live" : "off", hidden_outputs: Array.isArray(proof.hidden_outputs) ? proof.hidden_outputs : [] };
   if (out.usage === "live" && env.DB) {
     try {
-      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE kind LIKE 'output_%'").first();
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name LIKE 'output_%'").first();
       out.usage_count = row ? Number(row.n) || 0 : 0;
     } catch {
       out.usage_count = 0;
@@ -519,6 +528,7 @@ async function handleConversionProof(request, env) {
 // -------------------------------------------------------------- router ----
 
 const routes = [
+  ["GET", /^\/api\/auth\/config\/?$/, handleAuthConfig],
   ["GET", /^\/api\/auth\/me\/?$/, handleAuthMe],
   ["POST", /^\/api\/auth\/logout\/?$/, handleAuthLogout],
   ["GET", /^\/api\/pay\/status\/?$/, handlePayStatus],

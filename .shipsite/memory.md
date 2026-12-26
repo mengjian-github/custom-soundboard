@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-24 · Maker chose build: The build check's token-cascade gate passes on /: all four flagged ink/ground pairs measure >=4.5:1 as rendered, with design-direction.md section 4.1 ink roles — why: Layer = build, not draw: design-direction.md section 4.1 already specifies the exact resolution for every one of these pairs (text #191b20 is defined as "body text on light surfaces" with text-on-dark #f4f1ea for the dark field at ~15:1; mu (from run_cdc8dba5-07d)
 
 ## Open issues
-_(none yet)_
+- 2026-12-26 · QA keeps finding: honest-selling:urgency-end-not-served: /api/pay/plan: the pricing contract sells creator with an offer until 2027-01-31T23:59:59.000Z, and the Worker's answer does not name it: GET /api/pay/plan answers — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_8aaefa35-2f8-infra-qa)
 
 ## Lessons
 - 2026-12-24 · Ink tokens are per-ground in this site: #191b20/#6b6a64 only on light #f4f1ea, #f4f1ea/#a8a49b only on dark #16181c, and white label text on signal orange must sit on the #d8401f deep fill (hover #b8341a) per design-dire — why: ver_cdc8dba5-07d failed the token-cascade gate on exactly these four pairs (text on background 1.03:1, muted on surface 2.20:1, accent-ink on background 1.00:1, white on accent 3.53:1) because inks set for one ground were left on another. (from run_cdc8dba5-07d)
