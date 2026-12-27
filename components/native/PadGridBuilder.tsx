@@ -223,6 +223,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const [selectedPadId, setSelectedPadId] = useState<string | null>(null);
   const [rows, setRows] = useState<FileRow[]>([]);
   const [dragActive, setDragActive] = useState(false);
+  const [mode, setMode] = useState<"upload" | "record">("upload");
   const [editingHotkeyPadId, setEditingHotkeyPadId] = useState<string | null>(null);
   const [isSample, setIsSample] = useState(false);
   const [paywallDismissed, setPaywallDismissed] = useState(false);
@@ -789,7 +790,16 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const controlFamily = (
     <div className="sb-controls">
       <div className="sb-field">
+        <label className="sb-label" htmlFor={`${uid}-mode`}>Add sounds</label>
+        <select id={`${uid}-mode`} className="sb-select" data-tool-input="mode" value={mode} onChange={(event) => setMode(event.target.value === "record" ? "record" : "upload")}>
+          <option value="upload">Upload audio files</option>
+          <option value="record">Record with microphone</option>
+        </select>
+      </div>
+
+      <div className="sb-field">
         <label className="sb-label" htmlFor={fileInputId}>Choose audio</label>
+        {mode === "upload" ? (
         <div className={`sb-dropzone${dragActive ? " is-drag" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragActive(true); }} onDragLeave={() => setDragActive(false)} onDrop={(event) => { event.preventDefault(); setDragActive(false); handleFiles(event.dataTransfer.files); }} onPaste={handlePaste}>
           <p className="sb-dropzone-text"><svg className="sb-dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{strings.dropzone}</p>
           <div className="sb-dropzone-actions">
@@ -798,7 +808,9 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
           </div>
           <input id={fileInputId} className="sr-only" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.webm,.flac" onChange={(event) => { handleFiles(event.target.files); event.target.value = ""; }} />
         </div>
+        ) : (
         <MicPad key={board?.id} full={pads.length>=64} seconds={FREE_MAX_CLIP_SECONDS} onClip={file=>{void addFiles([file]);}} />
+        )}
       </div>
 
       <div className="sb-field">
