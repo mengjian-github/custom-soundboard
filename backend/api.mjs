@@ -244,22 +244,28 @@ async function handlePayCheckout(request, env) {
       ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
   const tierId = "tier_id" in body ? body.tier_id : body.tier;
   const period = body.period;
-  if (!["creator", "studio"].includes(tierId) || !["month", "year"].includes(period) ||
+  const isOnce = tierId === "studio-lifetime";
+  if (!["creator", "studio", "studio-lifetime"].includes(tierId) ||
+      (!isOnce && !["month", "year"].includes(period)) ||
       new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
   const status = await (await handlePayStatus(request, env)).json();
   if (!status.publicSalesAllowed || !status.checkout_ready || !env.STRIPE_SECRET_KEY ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
   const priceMap = status.products;
-  const priceId = priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
-  const expectedKeys = [tierId + "_" + period];
-  if (period === "month") expectedKeys.push(tierId);
+  const priceId = isOnce
+    ? priceMap[tierId]
+    : priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
+  const expectedKeys = isOnce ? [tierId] : [tierId + "_" + period];
+  if (!isOnce && period === "month") expectedKeys.push(tierId);
   if (typeof priceId !== "string" || !priceId.trim() ||
       Object.entries(priceMap).some(([key, id]) => id === priceId && !expectedKeys.includes(key))) {
     return bad(404, "unknown_tier");
   }
   const session = await currentSession(request, env);
   if (!session?.user_id) return bad(401,"sign_in_required");
-  const terms=await boardTerms(env,session,tierId,period,priceId).catch(()=>null);
+  const terms= isOnce
+    ? { cents: null, coupon: null }
+    : await boardTerms(env,session,tierId,period,priceId).catch(()=>null);
   if (!terms) return bad(503,"offer_unavailable");
   const origin = host(request, env);
   const merchantReference = `sb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
@@ -289,19 +295,20 @@ async function handlePayCheckout(request, env) {
   const created = await stripeRequest(env, "/v1/checkout/sessions", {
     method: "POST",
     params: {
-      mode: "subscription",
+      mode: isOnce ? "payment" : "subscription",
       success_url: `${origin}/pricing/?checkout=success`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
       "line_items[0][price]": priceId,
       ...(terms.coupon ? {"discounts[0][coupon]":terms.coupon} : {}),
-      "metadata[period]":period,
+      ...(isOnce ? {} : {"metadata[period]":period}),
       "line_items[0][quantity]": "1",
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
       "metadata[shipsite_tier_id]": tierId,
       "metadata[shipsite_merchant_reference]": merchantReference,
     },
   });
-  if (!created.ok || !created.body.url || created.body.amount_total!==terms.cents || created.body.currency!=="usd" ||
+  if (!created.ok || !created.body.url ||
+      (!isOnce && (created.body.amount_total!==terms.cents || created.body.currency!=="usd")) ||
       created.body.livemode!==(env.SHIPSITE_ENVIRONMENT==="production")) return bad(503,"checkout_unavailable");
   // The redirect must be the provider's own hosted page: an https URL it returned.
   try { if (new URL(created.body.url).protocol !== "https:") return bad(503,"checkout_unavailable"); } catch { return bad(503,"checkout_unavailable"); }
@@ -372,7 +379,8 @@ async function handlePayWebhook(request, env) {
   const signature = request.headers.get("stripe-signature") || "";
   const secret = env.STRIPE_WEBHOOK_SECRET || "";
   let event = null;
-  if (secret) {
+  if (!secret || !signature) return bad(400, "bad_signature");
+  {
     // Verify with the platform's own scheme: timestamp, HMAC-SHA256 over
     // `${t}.${payload}`, compared in constant time.
     const parts = Object.fromEntries(signature.split(",").map((p) => p.split("=")));
@@ -395,11 +403,7 @@ async function handlePayWebhook(request, env) {
     let diff = 0;
     for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
     if (diff !== 0) return bad(400, "bad_signature");
-    event = JSON.parse(raw);
-  } else {
-    // No signing secret on this Worker yet: accept the body but never grant
-    // from it — a grant needs the signed webhook plus the saved checkout.
-    event = JSON.parse(raw);
+    try { event = JSON.parse(raw); } catch { return bad(400, "bad_signature"); }
   }
   if (!event || !event.type) return bad(400, "bad_event");
   const type = String(event.type);
