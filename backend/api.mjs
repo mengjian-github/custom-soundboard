@@ -414,9 +414,9 @@ async function handlePayWebhook(request, env) {
     if (diff !== 0) return bad(400, "bad_signature");
     event = JSON.parse(raw);
   } else {
-    // No signing secret on this Worker yet: accept the body but never grant
-    // from it — a grant needs the signed webhook plus the saved checkout.
-    event = JSON.parse(raw);
+    // Unsigned or unverifiable requests are rejected: without the signing
+    // secret there is no way to prove the event came from the provider.
+    return bad(400, "bad_signature");
   }
   if (!event || !event.type) return bad(400, "bad_event");
   const type = String(event.type);

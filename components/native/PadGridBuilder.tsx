@@ -830,7 +830,8 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
       setPhase("done");
       const total = filled + createdCount;
       setPhaseMessage(strings.results.padsReady.replace("{n}", String(total)));
-      setResultText(lines.join("\n"));
+      const stamp = new Date().toLocaleTimeString();
+      setResultText([`${strings.results.padsReady.replace("{n}", String(total))} · ${stamp}`, ...lines].join("\n"));
       setJobMs(Date.now() - startedAt);
       track("task_complete", { tool_id: toolId, outcome: "ok", input_count: total, lane: "device" });
     }, 1100);
@@ -1007,7 +1008,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   return (
     <PaywallMoments>
-      <section className="sb-tool" id="tool" data-capability={toolId} data-operation="play" data-tool={toolId} data-state={phase === "working" ? "working" : phase === "done" ? "done" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
+      <section className="sb-tool" id="tool" data-capability={toolId} data-operation="play" data-tool={toolId} data-state={error ? "error" : phase === "working" ? "working" : phase === "done" ? "success" : "idle"} data-error={error ? "true" : undefined} aria-busy={phase === "working" ? "true" : "false"}>
         <div className="sb-head">
           <h2 className="sb-tool-title">{strings.title}</h2>
           <p className="sb-tool-lede">{strings.subtitle}</p>
