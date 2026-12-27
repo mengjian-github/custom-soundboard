@@ -35,6 +35,7 @@ import { createApiRouter } from "./backend/api.mjs";
 // still builds and the site's own routes still answer.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -211,7 +212,7 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-export default {
+export default checkoutHandoff({
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
@@ -288,4 +289,4 @@ export default {
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
-};
+});

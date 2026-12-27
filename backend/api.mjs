@@ -179,7 +179,7 @@ function boardOffers(now=Date.now()) {
 }
 
 async function boardTerms(env,session,tier,period,priceId) {
-  if (!session?.user_id || env.SHIPSITE_PROJECT_ID !== "prj_7d8c04cc-7a9" || !/^price_[a-zA-Z0-9]+$/.test(priceId)) return null;
+  if (env.SHIPSITE_PROJECT_ID !== "prj_7d8c04cc-7a9" || !/^price_[a-zA-Z0-9]+$/.test(priceId)) return null;
   const live = env.SHIPSITE_ENVIRONMENT==="production";
   if (!live && env.SHIPSITE_ENVIRONMENT!=="preview") return null;
   if (live ? !/^(sk|rk)_live_/.test(stripeKey(env)) : !/^(sk|rk)_test_/.test(stripeKey(env))) return null;
@@ -191,9 +191,11 @@ async function boardTerms(env,session,tier,period,priceId) {
       (p.metadata?.shipsite_project_id || p.metadata?.project_id)!==env.SHIPSITE_PROJECT_ID ||
       (p.metadata?.project_id && p.metadata.project_id!==env.SHIPSITE_PROJECT_ID)) return null;
   if (tier!=="creator" || !boardOffers()[0].active) return {cents:rate,coupon:null};
-  const prior=await env.DB.prepare("SELECT 1 FROM shipsite_orders WHERE project_id=? AND user_id=? AND status IN ('paid','refunded') LIMIT 1")
-    .bind(env.SHIPSITE_PROJECT_ID,session.user_id).first();
-  if (prior) return {cents:rate,coupon:null};
+  if (session) {
+    const prior=await env.DB.prepare("SELECT 1 FROM shipsite_orders WHERE project_id=? AND (user_id=? OR (user_id IS NULL AND session_id=?)) AND status IN ('paid','refunded') LIMIT 1")
+      .bind(env.SHIPSITE_PROJECT_ID,session.user_id ?? null,session.id ?? null).first();
+    if (prior) return {cents:rate,coupon:null};
+  }
   const coupon=p.metadata?.intro_coupon;
   if (!coupon) return null;
   const check=await stripeRequest(env,"/v1/coupons/"+encodeURIComponent(coupon));
@@ -238,18 +240,40 @@ async function handlePayPlan(request, env) {
   return json(base);
 }
 
+// Plan names a plain checkout link may carry in the query (?plan=creator).
+const CHECKOUT_PLANS = {
+  creator: { tier: "creator", period: "month" },
+  "creator-annual": { tier: "creator", period: "year" },
+  studio: { tier: "studio", period: "month" },
+  "studio-annual": { tier: "studio", period: "year" },
+  "studio-lifetime": { tier: "studio-lifetime", period: null },
+};
+
 async function handlePayCheckout(request, env) {
-  if (request.method !== "POST") return bad(405, "method_not_allowed");
-  const body = await request.json().catch(() => null);
-  if (!body || typeof body !== "object" || Array.isArray(body) ||
-      Object.keys(body).some(k => !["tier_id", "tier", "period"].includes(k)) ||
-      ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
-  const tierId = "tier_id" in body ? body.tier_id : body.tier;
-  const period = body.period;
+  const url = new URL(request.url);
+  let tierId, period;
+  if (request.method === "GET") {
+    // A browser navigation (a plain checkout link): the tier comes from the
+    // query and the buyer lands on the provider's hosted page (303 below).
+    const plan = url.searchParams.get("plan");
+    const fromQuery = plan ? CHECKOUT_PLANS[plan]
+      : url.searchParams.get("tier")
+        ? { tier: url.searchParams.get("tier"), period: url.searchParams.get("period") }
+        : null;
+    if (!fromQuery) return bad(400, "invalid_plan");
+    tierId = fromQuery.tier;
+    period = fromQuery.period;
+  } else {
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        Object.keys(body).some(k => !["tier_id", "tier", "period"].includes(k)) ||
+        ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
+    tierId = "tier_id" in body ? body.tier_id : body.tier;
+    period = body.period;
+  }
   const lifetime = tierId === "studio-lifetime";
   if (!lifetime && (typeof period !== "string" || !["creator", "studio"].includes(tierId) || !["month", "year"].includes(period)) ||
-      (lifetime && period != null) ||
-      new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
+      (lifetime && period != null)) return bad(400, "invalid_plan");
   const status = await (await handlePayStatus(request, env)).json();
   if (!status.publicSalesAllowed || !status.checkout_ready || !stripeKey(env) ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
@@ -259,7 +283,6 @@ async function handlePayCheckout(request, env) {
   const expectedKeys = lifetime ? ["studio-lifetime", "studio-lifetime_once"] : [tierId + "_" + period];
   if (!lifetime && period === "month") expectedKeys.push(tierId);
   const session = await currentSession(request, env);
-  if (!session?.user_id) return bad(401,"sign_in_required");
   if (typeof priceId !== "string" || !priceId.trim() ||
       Object.entries(priceMap).some(([key, id]) => id === priceId && !expectedKeys.includes(key))) {
     return bad(404, "unknown_tier");
@@ -324,7 +347,11 @@ async function handlePayCheckout(request, env) {
       created.body.livemode!==(env.SHIPSITE_ENVIRONMENT==="production")) return bad(503,"checkout_unavailable");
   // The redirect must be the provider's own hosted page: an https URL it returned.
   try { if (new URL(created.body.url).protocol !== "https:") return bad(503,"checkout_unavailable"); } catch { return bad(503,"checkout_unavailable"); }
-  return json({ url: created.body.url, checkout_ready: true });
+  if (request.method === "GET") {
+    // A plain browser navigation follows the provider's hosted page directly.
+    return new Response(null, { status: 303, headers: { Location: created.body.url, "Cache-Control": "no-store" } });
+  }
+  return json({ url: created.body.url, redirect: created.body.url, checkout_ready: true });
 }
 
 async function handlePayReturn(request, env) {
@@ -553,6 +580,7 @@ const routes = [
   ["GET", /^\/api\/pay\/status\/?$/, handlePayStatus],
   ["GET", /^\/api\/pay\/plan\/?$/, handlePayPlan],
   ["POST", /^\/api\/pay\/checkout\/?$/, handlePayCheckout],
+  ["GET", /^\/api\/pay\/checkout\/?$/, handlePayCheckout],
   ["GET", /^\/api\/pay\/return\/?$/, handlePayReturn],
   ["POST", /^\/api\/pay\/portal\/?$/, handlePayPortal],
   ["GET", /^\/api\/pay\/restore\/?$/, handlePayRestore],
