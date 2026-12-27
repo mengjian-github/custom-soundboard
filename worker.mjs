@@ -212,8 +212,7 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-export default checkoutHandoff({
-  async fetch(request, env, ctx) {
+async function siteFetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
@@ -288,5 +287,11 @@ export default checkoutHandoff({
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+}
+
+const fetchWithHandoff = checkoutHandoff(siteFetch);
+export default {
+  fetch(request, env, ctx) {
+    return fetchWithHandoff(request, env, ctx);
   },
-});
+};
