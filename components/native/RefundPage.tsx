@@ -24,6 +24,7 @@ export default function RefundPage() {
           </Section>
         ))}
         <Closing
+          className="sb-band-dark"
           title="Back to Custom Soundboard"
           line={content.ctas[0].label}
           action={
