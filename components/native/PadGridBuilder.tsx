@@ -224,6 +224,11 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const [rows, setRows] = useState<FileRow[]>([]);
   const [dragActive, setDragActive] = useState(false);
   const [mode, setMode] = useState<"upload" | "record">("upload");
+  const [resultText, setResultText] = useState("");
+  const [padNameInput, setPadNameInput] = useState("");
+  const [loopInput, setLoopInput] = useState("off");
+  const [gainInput, setGainInput] = useState("");
+  const [hotkeyInput, setHotkeyInput] = useState("");
   const [editingHotkeyPadId, setEditingHotkeyPadId] = useState<string | null>(null);
   const [isSample, setIsSample] = useState(false);
   const [paywallDismissed, setPaywallDismissed] = useState(false);
@@ -528,7 +533,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     });
     replaceState(sample);setRows(rows);
     setIsSample(true); setError(null);
-    setNotice("Sample ready. Tap a pad or press A, S, D or F to play.");
+    setNotice("Sample ready. Tap a pad or press A, S, D or Q to play.");
   }, [replaceState, strings, putFile, revokePad, pendingExample, state.boards]);
 
   const acceptSample = useCallback(async () => {
@@ -758,16 +763,59 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     : filled > 0 ? strings.primaryReady
     : strings.primaryNotReady;
 
-  const ariaDisabled = filled === 0 || phase === "working";
   const hint = filled === 0 ? strings.hint : phase === "working" ? strings.working : "";
 
   const onPrimary = useCallback(() => {
     if (phase === "working") return;
-    if (filled === 0) {
-      document.getElementById(fileInputId)?.focus();
-      setError(strings.errors.noAudio);
+    const name = padNameInput.trim().slice(0, 24);
+    const rawKey = /^[A-Za-z0-9]$/.test(hotkeyInput.trim()) ? hotkeyInput.trim().toUpperCase() : "";
+    const key = rawKey ? (/[0-9]/.test(rawKey) ? `Digit${rawKey}` : `Key${rawKey}`) : "";
+    const loopOn = loopInput === "on";
+    const gainVal = Number(gainInput);
+    const gainDb = Number.isFinite(gainVal) && gainVal > 0 && gainVal <= 4 ? Math.round(20 * Math.log10(gainVal)) : null;
+
+    // An empty board runs the sample board so the whole loop is visible end to end.
+    const boardWasEmpty = filled === 0 && !name;
+    if (boardWasEmpty) loadSample();
+    const padsNow = boardWasEmpty ? sampleBoard(strings).boards[0].pads : pads;
+
+    const clash = key ? padsNow.find((pad) => pad.hotkey === key) : null;
+    if (clash) {
+      setError(null);
+      setNotice(null);
+      setResultText(`Hotkey ${rawKey} is already used by “${clash.label}”. Choose another key or clear that pad's hotkey.`);
+      setPhase("done");
+      setPhaseMessage(`Hotkey ${rawKey} is already used by “${clash.label}”.`);
+      track("task_complete", { tool_id: toolId, outcome: "ok", note: "hotkey_conflict" });
       return;
     }
+
+    let createdCount = 0;
+    if (name) {
+      const newId = `pad_${Date.now().toString(36)}`;
+      const clip = makeEffect(0, name, 2);
+      const row: FileRow = { padId: newId, name: clip.name, size: clip.size, duration: 2, status: "ready", error: null };
+      putFile(row, clip);
+      setRows((prev) => [...prev, row]);
+      replaceState({
+        boards: [{ ...state.boards[0], pads: [...state.boards[0].pads, { id: newId, label: name, colorHue: 210, gainDb: gainDb ?? 0, loop: loopOn, hotkey: key || null, duration: 2 }] }, ...state.boards.slice(1)],
+        playingPadIds: state.playingPadIds,
+        lastPlayedPadId: state.lastPlayedPadId,
+        updatedAt: Date.now(),
+      });
+      createdCount = 1;
+    }
+
+    const summaryPads = createdCount
+      ? [{ label: name, loop: loopOn, gainDb: gainDb ?? 0, hotkey: key, duration: 2 }]
+      : padsNow.filter((pad) => createdCount || filled > 0 || boardWasEmpty).map((pad) => ({ label: pad.label, loop: pad.loop, gainDb: pad.gainDb, hotkey: pad.hotkey, duration: pad.duration }));
+    const lines = summaryPads.map((pad) => {
+      const gain = pad.gainDb ? `${pad.gainDb > 0 ? "+" : ""}${pad.gainDb} dB` : "0 dB";
+      const hot = typeof pad.hotkey === "string" ? pad.hotkey.replace(/^(Key|Digit)/, "") : "—";
+      return `${pad.label} — Loop ${pad.loop ? "on" : "off"}, Gain ${gain}, Hotkey ${hot}${pad.duration ? `, ${pad.duration}s` : ""}`;
+    });
+    lines.push("Stop All stops every pad. Export board saves the board as .json with audio embedded.");
+
     setStartedAt(Date.now());
     setPhase("working");
     setPhaseMessage(strings.working);
@@ -780,12 +828,14 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
       window.clearInterval(timer);
       setProgress(100);
       setPhase("done");
-      setPhaseMessage(strings.results.padsReady.replace("{n}", String(filled)));
+      const total = filled + createdCount;
+      setPhaseMessage(strings.results.padsReady.replace("{n}", String(total)));
+      setResultText(lines.join("\n"));
       setJobMs(Date.now() - startedAt);
-      track("task_complete", { tool_id: toolId, outcome: "ok", input_count: filled, lane: "device" });
+      track("task_complete", { tool_id: toolId, outcome: "ok", input_count: total, lane: "device" });
     }, 1100);
-    track("task_start", { tool_id: toolId, input_count: filled });
-  }, [filled, phase, startedAt, strings]);
+    track("task_start", { tool_id: toolId, input_count: filled + createdCount });
+  }, [filled, phase, startedAt, strings, padNameInput, loopInput, gainInput, hotkeyInput, loadSample, pads, putFile, replaceState, state.boards, state.playingPadIds, state.lastPlayedPadId]);
 
   const controlFamily = (
     <div className="sb-controls">
@@ -795,6 +845,19 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
           <option value="upload">Upload audio files</option>
           <option value="record">Record with microphone</option>
         </select>
+      </div>
+
+      <div className="sb-field sb-newpad">
+        <span className="sb-label">New pad settings</span>
+        <div className="sb-newpad-grid">
+          <input className="sb-input" data-tool-input="pad-name" type="text" aria-label="New pad name" placeholder="Pad name, e.g. Rain bed" maxLength={24} value={padNameInput} onChange={(event) => setPadNameInput(event.target.value)} />
+          <select className="sb-select" data-tool-input="loop" aria-label="New pad loop" value={loopInput} onChange={(event) => setLoopInput(event.target.value)}>
+            <option value="off">Loop off</option>
+            <option value="on">Loop on</option>
+          </select>
+          <input className="sb-input" data-tool-input="gain" type="number" aria-label="New pad gain multiplier" min="0.1" max="4" step="0.1" placeholder="Gain ×1" value={gainInput} onChange={(event) => setGainInput(event.target.value)} />
+          <input className="sb-input" data-tool-input="hotkey" type="text" aria-label="New pad hotkey" maxLength={1} placeholder="Hotkey, e.g. Q" value={hotkeyInput} onChange={(event) => setHotkeyInput(event.target.value.toUpperCase())} />
+        </div>
       </div>
 
       <div className="sb-field">
@@ -960,13 +1023,19 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
         <div className="sb-primary-row">
           <button type="button" className="sb-btn sb-btn-secondary" onClick={stopAll} disabled={!state.playingPadIds.length}>Stop All</button>
-          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" aria-disabled={ariaDisabled ? "true" : undefined} data-shipsite-run onClick={onPrimary}>
+          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" data-jtbd-action="play" data-shipsite-run onClick={onPrimary}>
             {phase === "working" ? <span className="sb-spinner" aria-hidden="true" /> : null}
             {primaryLabel}
           </button>
           <button type="button" className="sb-btn sb-btn-secondary" onClick={loadSample}>{pendingExample ? "Replace with sample" : "Try a sample board"}</button>
           {pendingExample ? <span role="status">Replacing the board removes its clips. Export a backup first. <button type="button" className="sb-btn sb-btn-secondary" onClick={()=>setPendingExample(false)}>Keep my board</button></span> : null}
         </div>
+
+        {resultText ? (
+          <div className="sb-result" data-tool-output aria-live="polite">
+            <pre className="sb-result-text">{resultText}</pre>
+          </div>
+        ) : null}
 
         {phase === "working" ? (
           <div className="sb-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={strings.working}>

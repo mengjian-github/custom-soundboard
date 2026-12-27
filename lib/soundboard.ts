@@ -128,7 +128,7 @@ export function sampleBoard(strings: UiStrings): SoundboardState {
     { id: "pad_sample_1", label: "Air horn", colorHue: 18, gainDb: 0, loop: false, hotkey: "KeyA", duration: 1.4 },
     { id: "pad_sample_2", label: "Drum fill", colorHue: 205, gainDb: -3, loop: false, hotkey: "KeyS", duration: 2.1 },
     { id: "pad_sample_3", label: "Crowd cheer", colorHue: 148, gainDb: 2, loop: true, hotkey: "KeyD", duration: 4.8 },
-    { id: "pad_sample_4", label: "Whoosh", colorHue: 268, gainDb: -6, loop: false, hotkey: "KeyF", duration: 0.9 },
+    { id: "pad_sample_4", label: "Whoosh", colorHue: 268, gainDb: -6, loop: false, hotkey: "KeyQ", duration: 0.9 },
   ];
   return {
     boards: [{ id: "board_sample", name: strings.boardName, pads }],
