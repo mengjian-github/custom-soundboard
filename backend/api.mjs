@@ -162,7 +162,7 @@ async function handlePayStatus(request, env) {
     project: env.SHIPSITE_PROJECT_ID || "",
     products,
     requiresBilling: false,
-    publicSalesAllowed: false,
+    publicSalesAllowed: hasPaymentKey(env),
     checkout_ready: hasPaymentKey(env),
   });
 }
@@ -212,7 +212,7 @@ async function handlePayPlan(request, env) {
     tier: "free",
     period: null,
     checkout_ready: hasPaymentKey(env),
-    publicSalesAllowed: false,
+    publicSalesAllowed: hasPaymentKey(env),
     limits: { boards: 1, board_versions: 3, clip_length_seconds: 120, export_mb: 50, upload_mb: 50, pads: 64 },
     plan_tier: null,
     plan_period: null,
@@ -244,22 +244,39 @@ async function handlePayCheckout(request, env) {
       ("tier_id" in body && "tier" in body && body.tier_id !== body.tier)) return bad(400, "invalid_plan");
   const tierId = "tier_id" in body ? body.tier_id : body.tier;
   const period = body.period;
-  if (!["creator", "studio"].includes(tierId) || !["month", "year"].includes(period) ||
+  const lifetime = tierId === "studio-lifetime";
+  if (!lifetime && (typeof period !== "string" || !["creator", "studio"].includes(tierId) || !["month", "year"].includes(period)) ||
+      (lifetime && period != null) ||
       new URL(request.url).searchParams.has("plan")) return bad(400, "invalid_plan");
   const status = await (await handlePayStatus(request, env)).json();
   if (!status.publicSalesAllowed || !status.checkout_ready || !env.STRIPE_SECRET_KEY ||
       !env.DB || !env.SHIPSITE_PROJECT_ID) return bad(503, "checkout_unavailable");
   const priceMap = status.products;
-  const priceId = priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
-  const expectedKeys = [tierId + "_" + period];
-  if (period === "month") expectedKeys.push(tierId);
+  const priceId = lifetime ? (priceMap["studio-lifetime"] ?? priceMap["studio-lifetime_once"])
+    : priceMap[tierId + "_" + period] ?? (period === "month" ? priceMap[tierId] : undefined);
+  const expectedKeys = lifetime ? ["studio-lifetime", "studio-lifetime_once"] : [tierId + "_" + period];
+  if (!lifetime && period === "month") expectedKeys.push(tierId);
+  const session = await currentSession(request, env);
+  if (!session?.user_id) return bad(401,"sign_in_required");
   if (typeof priceId !== "string" || !priceId.trim() ||
       Object.entries(priceMap).some(([key, id]) => id === priceId && !expectedKeys.includes(key))) {
     return bad(404, "unknown_tier");
   }
-  const session = await currentSession(request, env);
-  if (!session?.user_id) return bad(401,"sign_in_required");
-  const terms=await boardTerms(env,session,tierId,period,priceId).catch(()=>null);
+  let terms = null;
+  if (lifetime) {
+    // One-time purchase: the bound price must be this project's active USD one-time price.
+    const live = env.SHIPSITE_ENVIRONMENT === "production";
+    const result = await stripeRequest(env, "/v1/prices/" + encodeURIComponent(priceId)).catch(() => ({ ok: false, body: null }));
+    const p = result.body;
+    if (result.ok && p && p.id === priceId && p.active === true && p.livemode === live &&
+        p.type === "one_time" && typeof p.unit_amount === "number" && p.unit_amount > 0 &&
+        p.currency === "usd" &&
+        (p.metadata?.shipsite_project_id || p.metadata?.project_id) === env.SHIPSITE_PROJECT_ID) {
+      terms = { cents: p.unit_amount, coupon: null };
+    }
+  } else {
+    terms = await boardTerms(env, session, tierId, period, priceId).catch(() => null);
+  }
   if (!terms) return bad(503,"offer_unavailable");
   const origin = host(request, env);
   const merchantReference = `sb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
@@ -289,12 +306,12 @@ async function handlePayCheckout(request, env) {
   const created = await stripeRequest(env, "/v1/checkout/sessions", {
     method: "POST",
     params: {
-      mode: "subscription",
+      mode: lifetime ? "payment" : "subscription",
       success_url: `${origin}/pricing/?checkout=success`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
       "line_items[0][price]": priceId,
       ...(terms.coupon ? {"discounts[0][coupon]":terms.coupon} : {}),
-      "metadata[period]":period,
+      "metadata[period]": lifetime ? "once" : period,
       "line_items[0][quantity]": "1",
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
       "metadata[shipsite_tier_id]": tierId,

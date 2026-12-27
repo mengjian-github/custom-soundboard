@@ -7,6 +7,7 @@ const choices = new Map([
   ["creator-annual", { tier_id: "creator", period: "year" }],
   ["studio", { tier_id: "studio", period: "month" }],
   ["studio-annual", { tier_id: "studio", period: "year" }],
+  ["studio-lifetime", { tier_id: "studio-lifetime", period: null }],
 ]);
 
 let loadOffers: Promise<{plan:string;active:boolean;ends_at:string}[]> | null=null;
