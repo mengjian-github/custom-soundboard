@@ -22,7 +22,7 @@
         },
         {
           "title": "Storage limits and deletion",
-          "body": "Space is governed by your browser's device storage quota. Clearing site data, removing the browser profile, or using a cleanup tool can permanently delete boards that were not exported."
+          "body": "Space is governed by your browser's device storage quota. Clearing site data, removing the browser profile, or using a cleanup tool can permanently delete boards that were not exported. Keep a copy outside the browser first — [How to Back Up and Restore Your Soundboard](/backup-and-export/) walks through exporting, importing and verifying a board."
         },
         {
           "title": "Portable board files",

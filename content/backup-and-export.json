@@ -1,0 +1,149 @@
+{
+  "title": "Soundboard Backup: Export, Import and Restore Your Board",
+  "description": "Export your soundboard as a .json backup with embedded audio, import it in another browser or device, and verify pads, names and hotkeys survived the move.",
+  "h1": "How to Back Up and Restore Your Soundboard",
+  "heroText": "An exported .json file is the only portable soundboard backup. The board saved in your browser's local storage belongs to that browser on that device; it is not a backup you can copy elsewhere. Export a file, keep it somewhere safe, and use it to restore or move your pads.",
+  "ctas": [
+    {
+      "label": "Open your soundboard and export it",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Build a test board first",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-export-is-the-backup",
+      "title": "Local saving keeps your board running; exporting makes it portable",
+      "body": "Custom Soundboard saves your work in the browser you are using so a refresh does not wipe your pads. That convenience can look like protection, but local storage is tied to a particular browser profile on a particular machine. Clearing site data, resetting the browser, replacing the computer or losing access to that profile can take the board with it. Even a working board on an old laptop cannot be opened directly from another browser as though it were a file.\n\nThe export is different because it leaves local storage as a single downloadable .json file with your audio embedded. You can put that file on an external drive, in a folder you back up, or on another computer and import it there. Think of the browser board as your working copy and the export as the copy you control outside that browser.\n\nThis also means there is no benefit to repeatedly refreshing or checking local storage when you want to move. Your task is to create the file, preserve it, and confirm that a fresh import plays the way you expect."
+    },
+    {
+      "id": "before-you-start",
+      "title": "Before you start",
+      "body": "Spend a minute preparing before you click anything. Most backup confusion comes from opening the wrong browser, looking for separate recordings, or saving the download somewhere you will not remember.\n\nIf you use more than one browser, do this in each one that holds a board you care about. A Chrome board and a Firefox board on the same computer are still separate working copies. Likewise, your desktop browser cannot export a board that lives only in your phone's browser.",
+      "items": [
+        {
+          "title": "Confirm which browser holds the board",
+          "body": "Open Custom Soundboard in the browser and profile you normally use. Check that the expected pads, names and colors are visible before exporting. If the board looks empty or wrong, stop: you may be in another browser, another profile, or a private window with its own storage. Open the right environment rather than exporting an empty board over your intended backup."
+        },
+        {
+          "title": "Remember that recordings are already in the board",
+          "body": "Microphone recordings you made for pads are stored with the board. You do not need to hunt for original audio files for those recordings or place them in a separate folder before exporting. The export process packages the board's audio into the backup file."
+        },
+        {
+          "title": "Choose the destination before downloading",
+          "body": "Decide where the .json will live after it downloads. A clearly named folder such as Soundboard Backups inside a folder you already back up is easier to manage than leaving every export in Downloads. If the board matters for a live show, class or session, also copy the file to a second location you control."
+        }
+      ]
+    },
+    {
+      "id": "export-in-three-steps",
+      "title": "How to export soundboard files in three steps",
+      "body": "Use the working board on the [home page](/). The controls you need are on the board itself; you do not need an account or a separate export tool.",
+      "items": [
+        {
+          "title": "Step 1: Name your board",
+          "body": "Give the board a recognizable name on the home page before exporting. A useful name identifies the show, class, campaign or session rather than just saying “sounds.” If you keep several exports over time, your own record of when each one was made can help you tell them apart without editing the downloaded file."
+        },
+        {
+          "title": "Step 2: Click Export board",
+          "body": "Select Export board and let the download finish. The browser saves a .json file. Large boards with many audio clips take more space and can produce a larger download, so leave the page alone until the file has appeared rather than clicking repeatedly."
+        },
+        {
+          "title": "Step 3: Store the .json somewhere safe",
+          "body": "Move or copy the completed download to the backup location you chose. Open the folder and confirm the file is there. Keep its .json extension and do not open it in an editor to “clean it up.” For extra protection, keep another copy on a separate drive or in another storage location you already trust."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Run this export-and-restore test now",
+      "body": "This small exercise uses real pads and produces a file you can test in a browser that does not already contain your board. You can substitute your own clips and names, but keeping the example structure makes the result easy to judge. It is a safe rehearsal because it does not require clearing or deleting anything from the original browser.\n\nYou will need three short audio clips you can legally use. Two uploaded files and one microphone recording make a good mix because they test both kinds of audio you might keep on a board. If you only want a quick rehearsal, use three recordings instead.",
+      "items": [
+        {
+          "title": "Editable input: build the test board",
+          "body": "On the [home page](/), name the board Backup Test. Fill three pads in order. Pad one: upload a short door-knock sound, name it Door Knock, and assign hotkey 1. Pad two: record a few seconds of your own voice saying “Testing backup,” name it Voice Check, and assign hotkey 2. Pad three: upload a short transition sound, name it Transition, and assign hotkey 3. Play each pad once before exporting and listen for a clean start, normal volume and the expected sound."
+        },
+        {
+          "title": "Action and expected file output",
+          "body": "Click Export board. Expected result: one downloaded .json file, with no separate audio attachments needed alongside it. Store a copy in your chosen backup folder, then open a different browser from the one that holds Backup Test. For example, export from Chrome and import in Firefox, or use another browser you have installed. An empty new profile in another browser also works when you have no second browser installed."
+        },
+        {
+          "title": "Import in the fresh browser",
+          "body": "In the second browser, open Custom Soundboard and choose Import board (.json). Select the Backup Test file you just exported. Wait for the import to finish, then look at the board before pressing anything. Expected result: a board named Backup Test with three populated pads, not an empty grid and not pads pointing to missing original audio locations."
+        },
+        {
+          "title": "Verification 1 — pad count and placement",
+          "body": "Count the populated pads and compare them with your input. Pass condition: three pads, with Door Knock first, Voice Check second and Transition third. Difference to investigate: fewer than three pads means the import is incomplete or you are inspecting the wrong board; three empty-looking pads in different positions still deserve a closer check before you rely on the file."
+        },
+        {
+          "title": "Verification 2 — audio playback",
+          "body": "Click Door Knock, then Voice Check, then Transition. Pass condition: each pad plays its own expected sound without needing access to the original upload. For Voice Check, confirm you hear your recorded phrase rather than silence or a different clip. If the tab is muted or system volume is low, fix that first so a device setting is not mistaken for a failed import."
+        },
+        {
+          "title": "Verification 3 — clip names",
+          "body": "Read the labels on the three pads character for character. Pass condition: Door Knock, Voice Check and Transition, including spaces and capitalization. A wrong label does not by itself prove the audio is missing, but it tells you to check the remaining pads instead of assuming everything transferred intact."
+        },
+        {
+          "title": "Verification 4 — hotkeys",
+          "body": "Click outside any text field so keyboard focus is on the board. Press 1, 2 and 3 separately. Pass condition: 1 plays Door Knock, 2 plays Voice Check and 3 plays Transition. Test each key rather than pressing only one: a board can restore audio correctly while still having a shortcut setting that needs attention. Compare any failure with what you assigned in the input, then check the troubleshooting steps below."
+        }
+      ]
+    },
+    {
+      "id": "before-switching-or-clearing-data",
+      "title": "Before switching computers or clearing browser data",
+      "body": "Do the export while the original browser still opens your board normally. Once browser data is gone, the export dialog cannot recover what was stored there. For a move to a new computer, treat the old machine as read-only until the new one has passed your checks.\n\nExport the board from its current browser, place the .json in storage that the new computer can read, and carry that file across. A USB drive or another storage method you already use is enough; there is no need to email your original audio clips separately or rebuild pads from memory. On the new computer, open Custom Soundboard in the browser you intend to use and choose Import board (.json).\n\nThe content you are preserving is the board's pads, the audio embedded for those pads, and your keyboard shortcut settings. Verify those three areas on the destination machine: check pad layout and names, play every pad, and test the shortcuts you use during a session. Also test Stop all if you use it in performance, since a backup is only useful when the restored board behaves predictably under pressure.\n\nIf you plan to clear browser data on the old computer, do not clear it immediately after the import starts. Keep the old browser unchanged until the new browser has passed playback and hotkey checks. That leaves you a working source to export again if the first transfer fails. Only after the destination board works should you clear the old browser's data, and only if you still have your saved .json copy."
+    },
+    {
+      "id": "contents-and-limits",
+      "title": "What a backup contains and its limits",
+      "body": "The .json contains your board with its audio embedded, which is why it can work in a fresh browser without links back to your original upload folder. It is a self-contained file rather than a list of locations on your computer. Moving or deleting an original audio file after export does not turn the embedded audio into a remote link.\n\nThere is no cloud sync for this exported-file workflow. The file is your only portable copy unless you make additional copies yourself. Browser local storage does not automatically become a second safe copy, and sending the board to another browser does not keep it synchronized afterward. Changes made on either machine are separate from then on.",
+      "items": [
+        {
+          "title": "File size grows with your clips",
+          "body": "Because audio travels inside the .json, a board with more clips or longer recordings produces a larger file. A board of short effects is easier to copy and store than one built around lengthy recordings. Check the downloaded file's size in your folder if a transfer seems slow or a storage device reports insufficient space."
+        },
+        {
+          "title": "Per-clip caps still apply",
+          "body": "Each clip is capped at 50 MB and 120 seconds. Trimming or splitting a long source before adding it keeps your input within those limits. Exporting does not turn an over-limit source into a valid clip, and a backup cannot hold audio that was never successfully added to the board."
+        },
+        {
+          "title": "A file does not keep itself updated",
+          "body": "If you rename pads, add clips, change recordings or revise hotkeys after exporting, the older .json still represents the board at export time. Restoring that older file gives you that earlier state. Make a fresh export when the current board matters more than the previous version, and keep the earlier file until you have verified the new one."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting-imports",
+      "title": "Troubleshooting failed or wrong-looking imports",
+      "body": "Work from the most reliable source outward. If the original browser still shows the correct board, it is a better starting point than a download whose condition you are unsure about. Avoid repeatedly importing the same suspect file into several browsers and changing settings between attempts; that makes it harder to tell what fixed the problem.",
+      "items": [
+        {
+          "title": "Import fails or is rejected",
+          "body": "Return to the original browser, confirm the board still looks right, and export a fresh file. Do not try to repair the .json by opening it and deleting text, and do not substitute a file that merely has a .json name. In the destination browser, start a clean import with the new download and wait for it to complete before clicking pads."
+        },
+        {
+          "title": "Keep the file un-renamed and undamaged",
+          "body": "Leave the downloaded filename and .json extension unchanged while troubleshooting. Copy the file rather than editing it, and make sure the copy operation finished before you import from a USB drive or another storage location. If you have more than one export, return to the freshly created file from the original browser instead of guessing which older download is which."
+        },
+        {
+          "title": "Import opens, but looks wrong",
+          "body": "Compare the restored board with the original side by side when both machines are available. First confirm you are not viewing a different board in the destination browser. Then re-test pads one by one: click each pad, note its label, and press its assigned hotkey. Record which specific pads fail rather than judging the whole import from one silent pad. Re-export from the original browser if playback, names or shortcuts remain wrong, then repeat the import in the destination."
+        },
+        {
+          "title": "Only shortcuts behave differently",
+          "body": "Audio can play correctly while one shortcut assignment needs checking. Test with focus outside text boxes and check for another key press already triggering a sound. Compare the destination shortcut with the original board rather than reassigning everything at once. If a fresh export produces the same shortcut difference, set the intended key again on the destination board and verify it before relying on it live."
+        }
+      ]
+    },
+    {
+      "id": "backup-habit",
+      "title": "Make exporting part of finishing a board session",
+      "body": "The reliable habit is small: after you finish building or changing a board you depend on, export it and put the file in your chosen backup location. Before a performance, lesson or game session, make sure your latest export exists and can be reached from the machine you will use. After a major rearrangement, export again rather than assuming an older file reflects today's layout.\n\nKeep more than one stored copy when a board represents hours of recording or careful shortcut work. Copies in separate places protect you from losing a drive along with the browser data it was meant to back up. From time to time, import a recent export into another browser and run the same four checks: pad count, audio playback, clip names and hotkeys. A backup you have restored once is much easier to trust than a download you have never opened.\n\nReady to protect your current board? Open Custom Soundboard on the [home page](/), confirm your pads are showing, name the board and click Export board. Save the resulting .json in your backup folder now."
+    }
+  ]
+}

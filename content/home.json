@@ -44,7 +44,7 @@
         },
         {
           "title": "Keep your board",
-          "body": "Your board and its audio are saved in local storage in your browser, so a reload brings everything back exactly as you left it. Export the board as a portable file with the audio embedded, and import it on any computer to rebuild the same board, shortcuts and colors included."
+          "body": "Your board and its audio are saved in local storage in your browser, so a reload brings everything back exactly as you left it. Export the board as a portable file with the audio embedded, and import it on any computer to rebuild the same board, shortcuts and colors included. For the full export, import and restore walkthrough, see [How to Back Up and Restore Your Soundboard](/backup-and-export/)."
         }
       ]
     },

@@ -210,6 +210,17 @@
       "copyContractRef": "copy:eaf24c587048f7061b88d4f19a914b05551fffa546a130eed2f3e876092fcb13",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/backup-and-export/",
+      "contentKey": "backup-and-export",
+      "role": "guide",
+      "title": "Soundboard Backup: Export, Import and Restore Your Board",
+      "description": "Export your soundboard as a .json backup with embedded audio, import it in another browser or device, and verify pads, names and hotkeys survived the move.",
+      "index": true,
+      "navLabel": "Backup & export",
+      "lastModified": "2026-12-27",
+      "canonical": "/backup-and-export/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Backup & export",
+      "href": "/backup-and-export/"
     }
   ],
   "navGroups": [],
@@ -1001,6 +1016,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Backup & export",
+          "href": "/backup-and-export/"
         },
         {
           "label": "Contact",
