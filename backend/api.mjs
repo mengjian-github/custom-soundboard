@@ -354,6 +354,84 @@ async function handlePayCheckout(request, env) {
   return json({ url: created.body.url, redirect: created.body.url, checkout_ready: true });
 }
 
+/**
+ * The one verified grant, shared by the checkout return, the signed webhook and
+ * the relay: nothing is marked paid on a merchant_reference alone. The checkout
+ * session is retrieved from Stripe again here, and the paid status, project,
+ * environment (livemode), order, amount, currency and price are all matched
+ * against this project's pending order before the receipt is committed.
+ */
+async function grantVerifiedOrder(env, merchantReference, providerOrder) {
+  if (!env.DB || !env.SHIPSITE_PROJECT_ID || !stripeKey(env)) return false;
+  const reference = String(merchantReference || "");
+  const order = String(providerOrder || "");
+  if (!reference || !order) return false;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const row = await env.DB.prepare(
+        "SELECT id, project_id, tier_id, period, amount_usd, currency, status, merchant_reference FROM shipsite_orders WHERE merchant_reference = ? LIMIT 1",
+      ).bind(reference).first();
+      if (!row || row.project_id !== env.SHIPSITE_PROJECT_ID) return false;
+      if (row.status === "paid") return true; // idempotent: already granted
+      if (row.status !== "pending") return false;
+
+      const found = await stripeRequest(env, `/v1/checkout/sessions/${encodeURIComponent(order)}`, { params: { "expand[]": "line_items" } });
+      if (!found.ok || !found.body || found.body.id !== order) return false;
+      const s = found.body;
+      const live = env.SHIPSITE_ENVIRONMENT === "production";
+      const paid = s.payment_status === "paid" ||
+        (s.payment_status === "no_payment_required" && s.status === "complete");
+      if (!paid) return false;
+      if (s.livemode !== live) return false;
+      const meta = s.metadata || {};
+      if ((meta.shipsite_project_id || meta.project_id) !== env.SHIPSITE_PROJECT_ID) return false;
+      if (meta.shipsite_merchant_reference !== reference) return false;
+      if (Number(s.amount_total) !== Math.round(Number(row.amount_usd) * 100)) return false;
+      if (String(s.currency || "").toLowerCase() !== String(row.currency || "").toLowerCase() ||
+          String(s.currency || "").toLowerCase() !== "usd") return false;
+      // The price charged must be this project's bound price for that tier and period.
+      const linePrice = s.line_items && Array.isArray(s.line_items.data) && s.line_items.data[0] &&
+        s.line_items.data[0].price && s.line_items.data[0].price.id;
+      const priceId = meta.shipsite_price_id || linePrice || null;
+      if (!priceId || !tierForPrice(priceId, env)) return false;
+      if (row.tier_id && meta.shipsite_tier_id && meta.shipsite_tier_id !== row.tier_id) return false;
+
+      const receipt = JSON.stringify({
+        provider: "stripe",
+        order_id: order,
+        price_id: priceId,
+        amount_total: s.amount_total,
+        currency: s.currency,
+        livemode: s.livemode,
+        paid_at: s.status_transitions && s.status_transitions.completed_at
+          ? new Date(s.status_transitions.completed_at * 1000).toISOString()
+          : new Date().toISOString(),
+      }).slice(0, 4000);
+      const result = await env.DB.prepare(
+        "UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?, receipt = ?, updated_at = ? WHERE merchant_reference = ? AND status = 'pending'",
+      ).bind(order, receipt, new Date().toISOString(), reference).run();
+      if (result && result.meta && result.meta.changes === 0) return row.status === "paid";
+      return true;
+    } catch {
+      // Retry once; a failure leaves the order pending so the webhook can still
+      // perform the same grant later.
+    }
+  }
+  return false;
+}
+
+/** Fulfillment passed to the relay: the same verified grant as the webhook. */
+export async function fulfillStripeEvent(event, env) {
+  if (!event || !event.type) return { received: true, granted: false };
+  const type = String(event.type);
+  const data = (event.data && event.data.object) || {};
+  const grantable = type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded";
+  if (!grantable) return { received: true, granted: false };
+  const reference = data.metadata && data.metadata.shipsite_merchant_reference;
+  const granted = await grantVerifiedOrder(env, reference, String(data.id || ""));
+  return { received: true, granted };
+}
+
 async function handlePayReturn(request, env) {
   // The browser lands here from the provider; the session is looked up again on
   // the server and the grant comes from the signed webhook, never from this URL.
@@ -366,9 +444,7 @@ async function handlePayReturn(request, env) {
       if (tier && env.DB) {
         const merchantReference = (found.body.metadata && found.body.metadata.shipsite_merchant_reference) || null;
         try {
-          await env.DB.prepare(
-            "UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?, updated_at = ? WHERE merchant_reference = ? AND status = 'pending'",
-          ).bind(sessionId, new Date().toISOString(), merchantReference || "").run();
+          await grantVerifiedOrder(env, merchantReference, sessionId);
         } catch {
           /* the webhook performs the same grant */
         }
@@ -464,9 +540,8 @@ async function handlePayWebhook(request, env) {
         .run();
       const merchantReference = data.metadata && data.metadata.shipsite_merchant_reference;
       if (merchantReference) {
-        await env.DB.prepare(
-          "UPDATE shipsite_orders SET status = 'paid', provider_order_id = ?, updated_at = ? WHERE merchant_reference = ? AND status = 'pending'",
-        ).bind(providerOrder, new Date().toISOString(), merchantReference).run();
+        const grantable = type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded";
+        if (grantable) await grantVerifiedOrder(env, merchantReference, providerOrder);
       }
       await env.DB.prepare(
         "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",

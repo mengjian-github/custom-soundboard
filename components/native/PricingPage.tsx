@@ -105,6 +105,10 @@ export default function PricingPage() {
                 </tbody>
               </table>
             </div>
+            <p className="sb-comparison-note">
+              Not sure you need a paid tier yet? Build and test a free{" "}
+              <a href="/">custom soundboard</a> in your browser first.
+            </p>
           </Section>
         ) : null}
 

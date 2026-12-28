@@ -254,6 +254,8 @@ body { background: var(--background); color: var(--text); line-height: 1.55; }
    the dark inks belong to the light surfaces (cards, tiers, table, form). */
 .sb-start { text-align: left; }
 .sb-start-row { margin-top: 18px; }
+.sb-comparison-note { color: inherit; text-wrap: pretty; }
+.sb-comparison-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* FAQ */
 .sb-faq { display: grid; gap: 4px; margin-top: 18px; }

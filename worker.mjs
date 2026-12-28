@@ -25,7 +25,7 @@ const cspManifestCache = new WeakMap();
 // conversion proof. The route contract lives in backend/contract.json and the
 // handlers in backend/api.mjs; this router answers every route it declares and
 // returns null for anything else, so pages still come from the exported build.
-import { createApiRouter } from "./backend/api.mjs";
+import { createApiRouter, fulfillStripeEvent } from "./backend/api.mjs";
 
 // The platform's read-only auth and Stripe relay kit. handleShipsiteAuth mounts
 // first on the routes it owns (sign-in, callback, session, logout); this file's
@@ -225,7 +225,14 @@ async function siteFetch(request, env, ctx) {
 
     // 4. Relay (if this site's own Worker route needs it) before the SPA/static
     //    path so /api on the preview can stay authenticated.
-    const relayResponse = await handleShipsiteRelay(request, env, ctx);
+    // The relay verifies Stripe signatures and project tags itself; business
+    // fulfillment (the verified order grant shared with /api/pay/webhook)
+    // passes in options.fulfill, never through the Worker context.
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID || "",
+      fulfill: fulfillStripeEvent,
+      allowTestMode: env.SHIPSITE_ENVIRONMENT !== "production",
+    });
     if (relayResponse) return relayResponse;
 
     // 5. The site's own API: sign-in session state, payments, contact, events
