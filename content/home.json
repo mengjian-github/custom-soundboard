@@ -64,6 +64,101 @@
       ]
     },
     {
+      "id": "sample-walkthrough",
+      "title": "Walk through a sample board (real inputs and results)",
+      "body": "The fastest way to learn how a custom soundboard behaves is to build a small four-pad set and check each result before adding more clips. You can do this with your own audio, or press **Try a sample board** in the builder above to load four ready-made pads immediately. The sample board is fully editable: select any pad, change its name, gain, loop setting or hotkey, and the grid updates in place. Nothing you load for this exercise is uploaded to a server.",
+      "items": [
+        {
+          "title": "Inputs: four clips and their starting settings",
+          "body": "Load the sample board or add four short clips of your own. The built-in sample uses these exact settings: pad 1 named Air horn with hotkey A, gain 0 dB, loop off and a 1.4 second clip; pad 2 named Drum fill with hotkey S, gain -3 dB, loop off and a 2.1 second clip; pad 3 named Crowd cheer with hotkey D, gain +2 dB, loop on and a 4.8 second clip; pad 4 named Whoosh with hotkey Q, gain -6 dB, loop off and a 0.9 second clip. If you prefer to type your own layout, open Paste a pad list and enter one line per pad such as A: Air horn, S: Drum fill, D: Crowd cheer and Q: Whoosh, then press Add pads."
+        },
+        {
+          "title": "Editing step: make one deliberate change",
+          "body": "Once the four pads appear, click the Crowd cheer pad to select it and confirm that Loop is on while the other three pads have Loop off. Change the Air horn gain from 0 dB to -3 dB so it sits closer in loudness to the Drum fill. Rename the Whoosh pad to Transition whoosh to confirm labels update cleanly. These three edits — loop state, per-pad gain and label — are the changes you will verify by ear and by key press in the next step."
+        },
+        {
+          "title": "Expected result before you press a key",
+          "body": "A correct setup shows four non-empty colored pads labelled Air horn, Drum fill, Crowd cheer and Transition whoosh, with shortcut hints A, S, D and Q visible. No two pads show the same key. The loop indicator is active only on Crowd cheer. If any pad still says Empty pad or shows no shortcut, select that pad and finish its audio or hotkey assignment before testing playback."
+        }
+      ]
+    },
+    {
+      "id": "verify-board",
+      "title": "Verify: pad trigger, loop, and Stop All",
+      "body": "A soundboard is only ready when its playback behaviour matches what the screen promises. Run this short check with your computer audio turned to a comfortable volume. You are looking for three independent results: the right pad plays from both click and keyboard, looped pads keep playing until stopped, and Stop All silences everything immediately.",
+      "items": [
+        {
+          "title": "Check 1: click and hotkey trigger the same pad",
+          "body": "Click the Air horn pad once and listen for one clean playback without crackle or a cut-off tail. Then press the A key while focus is outside any text box. The Air horn pad should show its playing state again, and last-played feedback should point to Air horn rather than another pad. Repeat with S for Drum fill. Expected difference: each key triggers only its own pad, not the whole grid."
+        },
+        {
+          "title": "Check 2: loop continues and layers cleanly",
+          "body": "Press D to start Crowd cheer. Because loop is on, the cheer should continue past its 4.8-second source length instead of stopping on its own. While it is still running, press A once. Multi-pad playback means the Air horn plays over the cheer without cutting the cheer off. If Crowd cheer stops at 4.8 seconds, select the pad and switch Loop on, then press D again."
+        },
+        {
+          "title": "Check 3: Stop All and Escape clear every voice",
+          "body": "With Crowd cheer looping and Air horn or Whoosh also sounding, click Stop All or press Escape. All audible playback should stop at once rather than fading out one pad at a time, and no pad should remain stuck in an active playing state. Press D once more afterwards to confirm the board still responds to new triggers after a full stop."
+        },
+        {
+          "title": "Independent check with the sample data checker",
+          "body": "Press **Check sample data** below the pad grid. This runs the built-in acceptance checks on pad settings and board file format without playing audio, and reports that the sample board data was checked. Pair that format check with the listening checks above: the checker confirms structure and conflicts on paper, while your ears confirm timing, loudness and loop behaviour in real playback."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-troubleshooting",
+      "title": "Limits: 50MB / 120 seconds, supported formats, local storage",
+      "body": "Most build problems come from hitting a file boundary or expecting browser storage to behave like cloud sync. Knowing the exact caps and supported containers up front saves you from re-encoding files blindly. Keep in mind that an exported board also has a 50MB file ceiling on the free board.",
+      "items": [
+        {
+          "title": "File size, clip length and format boundaries",
+          "body": "Each uploaded clip can be at most 50 MB and 120 seconds long. Supported audio formats are MP3, WAV, OGG, FLAC, AAC, WebM and M4A. A lossless WAV or FLAC of a long recording can cross 50 MB well before 120 seconds, so trim the clip or export a compressed MP3, OGG or AAC copy before dropping it in. If you drop a five-minute ambient track, trim it to a 120-second loopable section first; the builder refuses clips beyond the limit rather than silently truncating them."
+        },
+        {
+          "title": "What local storage means for saving and recovery",
+          "body": "Your pads, hotkey map, gain settings and audio are kept in this browser's local storage on this device. Reloading the page or closing and reopening the browser tab normally brings the same board back. Local storage is not a cloud account: opening the site in a different browser, in a private window, or on a second laptop starts with a separate board. Clearing site data or using cleanup tools that wipe browser storage can erase saved boards, so export a .json backup after any session where you arranged pads you care about."
+        },
+        {
+          "title": "Export ceiling is separate from clip ceiling",
+          "body": "A single 40 MB clip can be a valid upload under the 50 MB per-file rule, but a board containing several large clips can exceed the 50 MB export cap because exported audio is embedded inside the .json file. If export reports that the file is too large, remove a few pads or shorten and compress long ambience clips before exporting again."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Common problems: unsupported files, microphone denied, hotkey conflicts",
+      "body": "When a pad does not behave as expected, fix the cause at its source instead of adding duplicate pads. The three failures below cover nearly every stalled first build, and none of them require creating an account or losing pads that already work.",
+      "items": [
+        {
+          "title": "Problem: a file is rejected or not recognised",
+          "body": "First check the file extension against MP3, WAV, OGG, FLAC, AAC, WebM and M4A. A video file renamed to .mp3, a zero-byte download, or an unusual codec inside an M4A container can fail decoding even when the extension looks right. Re-export the audio from your editor as standard MP3 or WAV, confirm the file is under 50 MB and 120 seconds, and drop it again. A failed import of a .json board is different from a failed audio upload: make sure you are using Import board (.json) for board backups and the audio dropzone only for sound clips."
+        },
+        {
+          "title": "Problem: the microphone prompt is denied or dismissed",
+          "body": "If the browser microphone prompt was blocked, uploading files still works — you never need the microphone to build or play a board. To record again, click the padlock or site-settings icon in your browser address bar, set Microphone to Allow for this site, reload the page, and press Record with microphone once. Check that no other app has exclusive control of the microphone and that the correct input device is selected. Recordings stop when you close the recording flow and stay on your device like any uploaded clip."
+        },
+        {
+          "title": "Problem: a hotkey is already taken or fires while typing",
+          "body": "Each key can belong to only one pad, so assigning A to a second pad is rejected instead of silently stealing the shortcut from the first. Select the pad you actually want to fire on A, assign it first, and give the other pad a free key such as F or 1. Avoid keys your browser or operating system reserves. When naming a pad or pasting a list, click outside text fields before testing keys: shortcut handling ignores presses while you are typing in an input so naming a clip never triggers sounds."
+        }
+      ]
+    },
+    {
+      "id": "export-backup",
+      "title": "Export and back up to another device",
+      "body": "Because your board lives locally, a portable export file is your real backup and your transfer method. Exporting produces a .json board file with pad names, colors, gain values, loop flags, hotkeys and the audio data embedded together, so the person or computer importing it does not need your original audio folder.",
+      "items": [
+        {
+          "title": "Export a clean baseline on computer A",
+          "body": "Finish the verification checks above, stop all playing audio, and press Export board in the builder. Save the downloaded .json file somewhere durable such as Documents or a folder you back up, and name it with the board purpose and date so versions do not get confused. If you only need the shortcut reference printed beside a keyboard, use Export hotkey list as well; that list is a reference, not a restorable board file."
+        },
+        {
+          "title": "Import and verify on computer B",
+          "body": "On the second computer open this page in a modern browser and choose Import board (.json). Select the exported file and wait for the board to load. Before a live session, run the three verification checks again on that machine: trigger A and S, start looped D and confirm it layers, then press Stop All. Audio hardware and output volume differ between computers, so re-check pad gain balance after importing even though every gain setting travels inside the file."
+        }
+      ]
+    },
+    {
       "id": "who",
       "title": "Who it is for",
       "body": "",
@@ -90,6 +185,11 @@
       "id": "privacy",
       "title": "Your audio stays yours",
       "body": "Clips are processed and saved on your device and never uploaded to a server, and the site tracks no audio or text. Recording uses your microphone only after you allow it on the recording screen, and all recording stops when you close it. The [privacy policy](/privacy/) explains what the site itself stores; anything else goes through the form on the [contact page](/contact/) — include what you were doing and what happened."
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Back to the tool above to start building",
+      "body": "You have the full loop now: add or record audio, shape the pad, verify hotkeys and Stop All, and export a backup. [Return to the soundboard builder](#board-guide) to load the editable sample board or drop your own first clip."
     },
     {
       "id": "start",

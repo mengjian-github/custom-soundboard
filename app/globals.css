@@ -359,3 +359,12 @@ button[data-shipsite-checkout]{touch-action:manipulation;max-width:100%;white-sp
  .sb-header .sb-brand-name {overflow-wrap:normal;white-space:normal;text-wrap:balance;font-size:clamp(.82rem, 3.75vw,1rem);line-height:1.14}
  .sb-header .sb-brand img {width:22px;height:22px;flex:none}
 }
+
+/* Keep floating links on the dark header palette, including the account menu. */
+.sb-header :is(.ss-header-drawer, .ss-header-drop),
+.sb-header [data-shipsite-account="signed-in"] > div[id] {
+  --surface: var(--background);
+  --text: var(--text-on-dark);
+  --text-muted: var(--muted-on-dark);
+  color: var(--text);
+}
