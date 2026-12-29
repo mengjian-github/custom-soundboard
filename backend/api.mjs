@@ -592,7 +592,8 @@ async function handleEvents(request, env) {
   if (!name) return bad(400, "missing_name");
   // Payment and grant events are the webhook's alone (owner-accounts.md,
   // Analytics): a page can never write them through this route.
-  if (["purchase", "refund", "paid_task", "checkout_started", "checkout_completed"].includes(name)) {
+  if (["purchase", "refund", "paid_task", "trial_task", "checkout_started", "checkout_completed"].includes(name) ||
+      name.startsWith("trial_task")) {
     return bad(400, "reserved_name");
   }
   if (env.DB) {
