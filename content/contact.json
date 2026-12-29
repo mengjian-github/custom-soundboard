@@ -52,7 +52,7 @@
     {
       "id": "limits-of-support",
       "title": "What we cannot do",
-      "body": "We cannot recover boards after a browser profile or its stored data has been deleted, and we cannot grant rights to someone else's music, voice, or sound effect. Questions about these boundaries can be sent through the form; see also [Custom Soundboard Terms](/terms/)."
+      "body": "We cannot recover boards after a browser profile or its stored data has been deleted, and we cannot grant rights to someone else's music, voice, or sound effect. Questions about these boundaries can be sent through the form; see also [Custom Soundboard Terms](/terms/). If you are writing about how a board behaves, it helps to reproduce it first in the [custom soundboard](/) tool itself."
     }
   ],
   "schema": {

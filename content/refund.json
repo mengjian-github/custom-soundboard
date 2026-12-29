@@ -33,7 +33,7 @@
     {
       "id": "review-process",
       "title": "How a request is handled",
-      "body": "We verify the transaction with our payment provider and check the account or board issue described. You will receive a decision and any approved refund amount through the reply address you supplied.",
+      "body": "We verify the transaction with our payment provider and check the account or board issue described, sometimes by reproducing the behaviour in the [custom soundboard](/) tool on the home page. You will receive a decision and any approved refund amount through the reply address you supplied.",
       "steps": [
         {
           "title": "Send the request",
