@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Custom Soundboard — Make Your Own Soundboard Online",
-      "description": "Build a custom soundboard in your browser: upload audio clips, trim them, set hotkeys and play pads live. No account, saved on your own device, free to start.",
+      "title": "Custom Soundboard — Make Your Own, Free, No Sign-Up",
+      "description": "Build a custom soundboard free in your browser: 64 pads, trim clips, set hotkeys, play live. No account needed — your clips stay on your device.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:ccbaee2cc58b8719b11cfbef05e687ba7a2d8dc97b095e476f1ed35ac15fd756",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-29"
     },
     {
       "path": "/pricing/",
