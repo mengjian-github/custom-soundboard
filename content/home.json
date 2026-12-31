@@ -2,7 +2,7 @@
   "title": "Custom Soundboard — Make Your Own, Free, No Sign-Up",
   "description": "Build a custom soundboard free in your browser: 64 pads, trim clips, set hotkeys, play live. No account needed — your clips stay on your device.",
   "h1": "Custom Soundboard",
-  "heroText": "Build a custom soundboard from your own audio in minutes: upload audio clips or record new ones, drop them on pads, and fire each with a keyboard shortcut. No account needed — your clips stay on your device, and the free board gives you 64 pads.",
+  "heroText": "Build a custom soundboard with your own clips or start with four sample pads. Try a sound, trim it, give it a key and export the board with its audio. One free board holds up to 64 pads. You can work in this browser without creating an account.",
   "ctas": [
     {
       "label": "Add your first sound",
@@ -18,205 +18,205 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Your board, ready now",
-      "body": "The pad grid on this page is a working soundboard, not a demo. Drop or upload audio clips onto pads, record straight from your microphone, and press a pad to hear it. The first empty pad opens the add flow, so you are never hunting for a menu."
+      "title": "Make one cue reliable before adding the rest",
+      "body": "Start your custom soundboard with the sound you will need at the busiest moment. It might be the signal to change speakers, a short reaction during a stream or a loop that keeps a room occupied while you set up. Give the pad a name that tells you when to use it. Opening is easier to find in a hurry than a filename copied from a recorder.\n\nTry it twice. The first press tells you whether the clip plays. The second tells you what happens when you need to interrupt it. Listen for silence before the attack and a clean finish. A well-timed two-second cue can be more useful than a folder full of sounds you have to search through."
     },
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Five steps from a folder of clips to a board you can run live.",
+      "title": "Build a custom soundboard from your files",
+      "body": "Set up the board in the order you will actually use it. You can make a first pass with one audio file and one shortcut, then build out the rest after you know how playback feels.",
       "steps": [
         {
-          "title": "Add your sounds",
-          "body": "Upload audio clips from your device in one drop, or record a new pad with your microphone. Recording asks for permission only on the recording screen, and if you decline, uploading still works. Empty and unreadable files are rejected with a clear message, so nothing silent breaks your board."
+          "title": "Choose a clip",
+          "body": "In the custom soundboard builder, choose an audio file or switch Add sounds to microphone recording. Use a short clip you made or have permission to play. If you already have a recording you like, choosing it directly avoids recording the room a second time."
         },
         {
-          "title": "Shape each pad",
-          "body": "Trim clips to the exact moment you need, rename them so you can find them mid-show, color code the grid, set a gain control per pad so loud stingers sit level with quiet ambience, and switch loop on for sounds that should keep running."
+          "title": "Trim the beginning and end",
+          "body": "Select a pad and find Trim clip. Enter the start and end in seconds. To take the middle of a three-second clip, enter 0.25 and 1.75, then choose Apply trim. The result should last one and a half seconds. Keep the source file if you might want a different cut later."
         },
         {
-          "title": "Assign keyboard shortcuts",
-          "body": "Give every pad a key. The builder checks each assignment for conflicts, so two pads can never claim the same shortcut, and shortcuts are ignored while you type in a text field — your board never fires because you were naming a clip."
+          "title": "Give the pad a key",
+          "body": "Choose a key that you can reach with your hand in its usual position. Press it once with the browser page in focus. A custom soundboard shortcut works best when you can use it without looking down or reaching across a row of unrelated controls."
         },
         {
-          "title": "Play several pads at once",
-          "body": "Multi-pad playback is the default: layer a sting over running ambience without stopping either. An always-visible Stop All button and the Escape key end every sound at once, which matters when a scene turns fast."
+          "title": "Set the level in context",
+          "body": "Play the clip while speaking at your normal level. If the first attack covers the beginning of your sentence, lower the pad gain and listen again. A sound that seems quiet by itself can still be distracting when it arrives under a voice."
         },
         {
-          "title": "Keep your board",
-          "body": "Your board and its audio are saved in local storage in your browser, so a reload brings everything back exactly as you left it. Export the board as a portable file with the audio embedded, and import it on any computer to rebuild the same board, shortcuts and colors included."
+          "title": "Save a working version",
+          "body": "Export the board once the first cues behave correctly. Give the file a date and a short purpose such as rehearsal or class. The hotkey list is handy beside your keyboard. The board file is the copy to take to your next session."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "Free limits",
-      "body": "The free board is the full builder: add, record, trim, hotkey, play and export, with no sign-up and no watermark. Its limits are one board with 64 pads, clips up to 120 seconds, uploads up to 50MB, and exports up to 50MB. Paid plans raise those caps and add account backup, but they never gate the builder itself.",
+      "title": "What fits on a free custom soundboard",
+      "body": "The free builder supports one board with up to 64 pads. A clip can be up to 120 seconds, with a 50 MB file limit. The exported board also has a 50 MB ceiling. A set of individually small clips can still make a large backup because the board file carries the audio along with each pad's settings.",
       "items": [
         {
-          "title": "Storage is on your device",
-          "body": "Clips and boards live in your browser's own storage, which browsers quota per site: each site gets a generous share of your disk, and saved data is rarely cleared for a site you keep using ([MDN, browser storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)). If a save fails, the tool tells you plainly instead of failing silently."
+          "title": "Browser storage",
+          "body": "The custom soundboard saves information on the current device. Space and retention depend on the browser and profile. For background, see [MDN, browser storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria). Make a separate export before clearing site data, changing browsers or lending the computer to someone else."
         },
         {
-          "title": "Compared with other free boards",
-          "body": "The free plan of [DnD Soundboard](https://dndsoundboard.com/pricing) allows ten uploads of your own audio and three custom scenes of your own (as of 24 Dec 2026). The free board here carries 64 pads with loop and exports the board with audio embedded, so you are not locked in."
+          "title": "When more capacity matters",
+          "body": "Start with the free tools if your show fits on one board. A second set of cues for another production is a reason to compare the available allowances. A long quiet tail on one sound is usually a reason to trim the source first."
         }
       ]
     },
     {
       "id": "sample-walkthrough",
-      "title": "Walk through a sample board (real inputs and results)",
-      "body": "The fastest way to learn how a custom soundboard behaves is to build a small four-pad set and check each result before adding more clips. You can do this with your own audio, or press **Try a sample board** in the builder above to load four ready-made pads immediately. The sample board is fully editable: select any pad, change its name, gain, loop setting or hotkey, and the grid updates in place. Nothing you load for this exercise is uploaded to a server.",
+      "title": "Rehearse with the four sample pads",
+      "body": "Try a sample board gives you a custom soundboard to edit before you choose any personal files. If you already have clips loaded, save them first. The replacement prompt is a good place to stop and check that you have a usable backup.",
       "items": [
         {
-          "title": "Inputs: four clips and their starting settings",
-          "body": "Load the sample board or add four short clips of your own. The built-in sample uses these exact settings: pad 1 named Air horn with hotkey A, gain 0 dB, loop off and a 1.4 second clip; pad 2 named Drum fill with hotkey S, gain -3 dB, loop off and a 2.1 second clip; pad 3 named Crowd cheer with hotkey D, gain +2 dB, loop on and a 4.8 second clip; pad 4 named Whoosh with hotkey Q, gain -6 dB, loop off and a 0.9 second clip. If you prefer to type your own layout, open Paste a pad list and enter one line per pad such as A: Air horn, S: Drum fill, D: Crowd cheer and Q: Whoosh, then press Add pads."
+          "title": "Learn the four cues",
+          "body": "The example maps Air horn to A, Drum fill to S, Crowd cheer to D and Whoosh to Q. Start with the device volume low. The horn has a quick attack. The cheer repeats. The whoosh is short enough to use as a transition between two spoken lines."
         },
         {
-          "title": "Editing step: make one deliberate change",
-          "body": "Once the four pads appear, click the Crowd cheer pad to select it and confirm that Loop is on while the other three pads have Loop off. Change the Air horn gain from 0 dB to -3 dB so it sits closer in loudness to the Drum fill. Rename the Whoosh pad to Transition whoosh to confirm labels update cleanly. These three edits — loop state, per-pad gain and label — are the changes you will verify by ear and by key press in the next step."
+          "title": "Make one deliberate change",
+          "body": "Start Crowd cheer, listen to one complete cycle and stop it. Select the pad, turn loop off and play it again. It should now finish after one pass. Put loop back on if you want a background sound that continues while you speak."
         },
         {
-          "title": "Expected result before you press a key",
-          "body": "A correct setup shows four non-empty colored pads labelled Air horn, Drum fill, Crowd cheer and Transition whoosh, with shortcut hints A, S, D and Q visible. No two pads show the same key. The loop indicator is active only on Crowd cheer. If any pad still says Empty pad or shows no shortcut, select that pad and finish its audio or hotkey assignment before testing playback."
+          "title": "Check the board you saved",
+          "body": "Export the hotkey list. You should see four short lines pairing keys with labels. If you changed a label, look for the new name before printing the list. That makes the sheet a useful record of your actual custom soundboard."
         }
       ]
     },
     {
       "id": "verify-board",
-      "title": "Verify: pad trigger, loop, and Stop All",
-      "body": "A soundboard is only ready when its playback behaviour matches what the screen promises. Run this short check with your computer audio turned to a comfortable volume. You are looking for three independent results: the right pad plays from both click and keyboard, looped pads keep playing until stopped, and Stop All silences everything immediately.",
+      "title": "Test clicks, keyboard cues and Stop All",
+      "body": "The best time to discover a shortcut conflict is a rehearsal. Give yourself a minute to check the controls in the same browser, with the same speakers and the same keyboard you plan to use.",
       "items": [
         {
-          "title": "Check 1: click and hotkey trigger the same pad",
-          "body": "Click the Air horn pad once and listen for one clean playback without crackle or a cut-off tail. Then press the A key while focus is outside any text box. The Air horn pad should show its playing state again, and last-played feedback should point to Air horn rather than another pad. Repeat with S for Drum fill. Expected difference: each key triggers only its own pad, not the whole grid."
+          "title": "Click and press",
+          "body": "First click Air horn. Wait for it to finish, then press A with the page in focus. Listen for the same start and ending. If a letter appears in a text field, finish the edit, click away from the field and try again."
         },
         {
-          "title": "Check 2: loop continues and layers cleanly",
-          "body": "Press D to start Crowd cheer. Because loop is on, the cheer should continue past its 4.8-second source length instead of stopping on its own. While it is still running, press A once. Multi-pad playback means the Air horn plays over the cheer without cutting the cheer off. If Crowd cheer stops at 4.8 seconds, select the pad and switch Loop on, then press D again."
+          "title": "Test a repeating cue",
+          "body": "Press D to start Crowd cheer. Wait longer than five seconds. The example sound lasts about 4.8 seconds, so a continuing cheer lets you hear the loop boundary. Listen for a distracting gap if you plan to use a custom soundboard loop behind speech."
         },
         {
-          "title": "Check 3: Stop All and Escape clear every voice",
-          "body": "With Crowd cheer looping and Air horn or Whoosh also sounding, click Stop All or press Escape. All audible playback should stop at once rather than fading out one pad at a time, and no pad should remain stuck in an active playing state. Press D once more afterwards to confirm the board still responds to new triggers after a full stop."
+          "title": "Play two pads together",
+          "body": "With the cheer running, trigger A once. Listen for both sounds and press Stop All. Check that the room is quiet before starting the next cue. Use the visible Stop All button for this check. Escape can cancel key assignment and is not a reliable substitute."
         },
         {
-          "title": "Independent check with the sample data checker",
-          "body": "Press **Check sample data** below the pad grid. This runs the built-in acceptance checks on pad settings and board file format without playing audio, and reports that the sample board data was checked. Pair that format check with the listening checks above: the checker confirms structure and conflicts on paper, while your ears confirm timing, loudness and loop behaviour in real playback."
+          "title": "Check a new start separately",
+          "body": "Let the active pad indicators clear, then press D once and check that the loop indicator and the stop control agree. If sound continues while the control appears inactive, mute the device first. Avoid a rapid stop and restart in a live segment until the behavior is reliable on your setup."
         }
       ]
     },
     {
       "id": "limits-and-troubleshooting",
-      "title": "Limits: 50MB / 120 seconds, supported formats, local storage",
-      "body": "Most build problems come from hitting a file boundary or expecting browser storage to behave like cloud sync. Knowing the exact caps and supported containers up front saves you from re-encoding files blindly. Keep in mind that an exported board also has a 50MB file ceiling on the free board.",
+      "title": "Prepare clips that load and export cleanly",
+      "body": "The file format, the duration and the size of a custom soundboard backup answer different questions. Check all three before preparing a large library.",
       "items": [
         {
-          "title": "File size, clip length and format boundaries",
-          "body": "Each uploaded clip can be at most 50 MB and 120 seconds long. Supported audio formats are MP3, WAV, OGG, FLAC, AAC, WebM and M4A. A lossless WAV or FLAC of a long recording can cross 50 MB well before 120 seconds, so trim the clip or export a compressed MP3, OGG or AAC copy before dropping it in. If you drop a five-minute ambient track, trim it to a 120-second loopable section first; the builder refuses clips beyond the limit rather than silently truncating them."
+          "title": "Start with a playable file",
+          "body": "A WAV or MP3 that opens on the device is a useful first test. The picker also lists formats such as M4A, OGG and FLAC. Whether a particular file plays depends on its encoding and the browser. Renaming the extension will not convert it."
         },
         {
-          "title": "What local storage means for saving and recovery",
-          "body": "Your pads, hotkey map, gain settings and audio are kept in this browser's local storage on this device. Reloading the page or closing and reopening the browser tab normally brings the same board back. Local storage is not a cloud account: opening the site in a different browser, in a private window, or on a second laptop starts with a separate board. Clearing site data or using cleanup tools that wipe browser storage can erase saved boards, so export a .json backup after any session where you arranged pads you care about."
+          "title": "Leave room for the archive",
+          "body": "Embedded audio can take more space inside a text-based board file than the original recording takes on disk. Export after the first few pads. If the file grows faster than expected, shorten long introductions, remove unused takes and try again."
         },
         {
-          "title": "Export ceiling is separate from clip ceiling",
-          "body": "A single 40 MB clip can be a valid upload under the 50 MB per-file rule, but a board containing several large clips can exceed the 50 MB export cap because exported audio is embedded inside the .json file. If export reports that the file is too large, remove a few pads or shorten and compress long ambience clips before exporting again."
+          "title": "Check your cuts",
+          "body": "In a custom soundboard, a little silence before a cue feels like a delayed button. Remove the gap in small steps. Listen to the ending as closely as the beginning. Cutting a sound in the middle of a strong transient can leave an abrupt edge."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Common problems: unsupported files, microphone denied, hotkey conflicts",
-      "body": "When a pad does not behave as expected, fix the cause at its source instead of adding duplicate pads. The three failures below cover nearly every stalled first build, and none of them require creating an account or losing pads that already work.",
+      "title": "Fix the cue that failed",
+      "body": "If a custom soundboard behaves differently after a change, test one known pad before editing the whole board. The built-in example can help if you open it in a separate browser profile or save a backup before replacing your current work.",
       "items": [
         {
-          "title": "Problem: a file is rejected or not recognised",
-          "body": "First check the file extension against MP3, WAV, OGG, FLAC, AAC, WebM and M4A. A video file renamed to .mp3, a zero-byte download, or an unusual codec inside an M4A container can fail decoding even when the extension looks right. Re-export the audio from your editor as standard MP3 or WAV, confirm the file is under 50 MB and 120 seconds, and drop it again. A failed import of a .json board is different from a failed audio upload: make sure you are using Import board (.json) for board backups and the audio dropzone only for sound clips."
+          "title": "The clip will not load",
+          "body": "Try a shorter copy of the original. If another clip works, check the source format, file size and length. A recording with an unreadable duration needs a fresh export before you can choose reliable trim points."
         },
         {
-          "title": "Problem: the microphone prompt is denied or dismissed",
-          "body": "If the browser microphone prompt was blocked, uploading files still works — you never need the microphone to build or play a board. To record again, click the padlock or site-settings icon in your browser address bar, set Microphone to Allow for this site, reload the page, and press Record with microphone once. Check that no other app has exclusive control of the microphone and that the correct input device is selected. Recordings stop when you close the recording flow and stay on your device like any uploaded clip."
+          "title": "The microphone is unavailable",
+          "body": "Check which input the browser is allowed to use. A microphone permission is needed only for recording. If you cannot grant it on this device, choose an existing audio file and keep preparing your board."
         },
         {
-          "title": "Problem: a hotkey is already taken or fires while typing",
-          "body": "Each key can belong to only one pad, so assigning A to a second pad is rejected instead of silently stealing the shortcut from the first. Select the pad you actually want to fire on A, assign it first, and give the other pad a free key such as F or 1. Avoid keys your browser or operating system reserves. When naming a pad or pasting a list, click outside text fields before testing keys: shortcut handling ignores presses while you are typing in an input so naming a clip never triggers sounds."
+          "title": "The shortcut does something else",
+          "body": "Check the hotkey list for a repeated choice. Avoid browser shortcuts and leave the name field before trying a letter. A custom soundboard used in a browser tab cannot be assumed to receive a key that you press in a different application."
         }
       ]
     },
     {
       "id": "export-backup",
-      "title": "Export and back up to another device",
-      "body": "Because your board lives locally, a portable export file is your real backup and your transfer method. Exporting produces a .json board file with pad names, colors, gain values, loop flags, hotkeys and the audio data embedded together, so the person or computer importing it does not need your original audio folder.",
+      "title": "Move a custom soundboard to a second device",
+      "body": "A rehearsal is only useful if you can open the same cues where the event takes place. Make a portable board file and test it on the destination before you rely on it.",
       "items": [
         {
-          "title": "Export a clean baseline on computer A",
-          "body": "Finish the verification checks above, stop all playing audio, and press Export board in the builder. Save the downloaded .json file somewhere durable such as Documents or a folder you back up, and name it with the board purpose and date so versions do not get confused. If you only need the shortcut reference printed beside a keyboard, use Export hotkey list as well; that list is a reference, not a restorable board file."
+          "title": "Export at the source",
+          "body": "Stop playback. Choose Export board and find the downloaded file ending in .board.json. Save a separate copy before making changes. Export the hotkey list as well if another operator will run the custom soundboard. A list of names and keys does not include the audio."
         },
         {
-          "title": "Import and verify on computer B",
-          "body": "On the second computer open this page in a modern browser and choose Import board (.json). Select the exported file and wait for the board to load. Before a live session, run the three verification checks again on that machine: trigger A and S, start looped D and confirm it layers, then press Stop All. Audio hardware and output volume differ between computers, so re-check pad gain balance after importing even though every gain setting travels inside the file."
+          "title": "Import at the destination",
+          "body": "Back up any existing board there first. Choose Import board and select the JSON file. Check a short cue, a loop and the pad you trimmed. Test Stop All. If the file is rejected, make sure you selected the board archive rather than the text list."
         }
       ]
     },
     {
       "id": "who",
-      "title": "Who it is for",
-      "body": "",
+      "title": "Four ways to organize a custom soundboard",
+      "body": "The most useful arrangement depends on what else you are doing with your hands. Plan around that activity and keep the sounds you use most often within easy reach.",
       "items": [
         {
-          "title": "Streamers",
-          "body": "Fire stingers, alerts and reaction sounds by key press while you are live, without leaving your scene."
+          "title": "Live streams",
+          "body": "Reserve one small group of keys for reactions. Try them with a private monitoring setup before going live. Hearing a clip on your speakers does not guarantee that your streaming software is capturing it."
         },
         {
-          "title": "Podcasters",
-          "body": "Load intros, ad cues and transitions into pads and play them in the right order during recording."
+          "title": "Podcast recording",
+          "body": "Label the cues by segment. Play an opening sound, speak the first sentence and listen to your recording. Lower the cue if it competes with a name or a piece of information the audience needs to catch."
         },
         {
-          "title": "Teachers",
-          "body": "Prepare quiz sounds and transitions for a lesson and run them from the keyboard — nothing to install on school machines."
+          "title": "Classroom activities",
+          "body": "A custom soundboard can give one short cue for starting a task and a different one for changing groups. Play both in the room before the lesson. Two distinct sounds are easier to remember than a bank of similar effects."
         },
         {
-          "title": "Tabletop hosts",
-          "body": "Build a sound set per scene, trigger ambience and one-shot effects, and stop everything instantly when the story turns."
+          "title": "Tabletop sessions",
+          "body": "Put a steady background loop and a small number of one-shot effects on separate pads. Leave space between the keys for a quiet scene and a sudden interruption. Rehearse the transition while you read the next line of your notes."
         }
       ]
     },
     {
       "id": "privacy",
-      "title": "Your audio stays yours",
-      "body": "Clips are processed and saved on your device and never uploaded to a server, and the site tracks no audio or text. Recording uses your microphone only after you allow it on the recording screen, and all recording stops when you close it. The [privacy policy](/privacy/) explains what the site itself stores; anything else goes through the form on the [contact page](/contact/) — include what you were doing and what happened."
+      "title": "What travels with your custom soundboard",
+      "body": "Treat an exported board as a copy of the clips themselves. A filename that says rehearsal can still contain a private recording, a spoken name or a voice that someone did not expect to be shared. Check the sounds before handing over the file.\n\nThe [privacy policy](/privacy/) explains the site's data practices. If you need help with a custom soundboard, use the [contact page](/contact/) to describe the device, the action and the result. A short recording you make specifically for testing is often enough to demonstrate a problem without sharing your production audio."
     },
     {
       "id": "back-to-tool",
-      "title": "Back to the tool above to start building",
-      "body": "You have the full loop now: add or record audio, shape the pad, verify hotkeys and Stop All, and export a backup. [Return to the soundboard builder](#board-guide) to load the editable sample board or drop your own first clip."
+      "title": "Run a final rehearsal",
+      "body": "Ask someone to call out three events in an unexpected order while you run your custom soundboard. For a small awards ceremony, try a winner stepping forward, an interruption from the host and a change of speaker. A single cheer should cover the walk to the microphone. Silence matters more when the host interrupts. A short transition can signal the new speaker without covering the first word of their name.\n\nRepeat the same sequence without looking down. If you hit the wrong pad, move that shortcut away from the one you meant to press. If your hand reaches the correct key but the cue arrives late, listen for a quiet lead-in and check the trim. Those are different mistakes with different fixes. Play the revised custom soundboard once more from the audience side of the room. Save a fresh backup when the changes sound right."
     },
     {
       "id": "start",
-      "title": "Start your board",
-      "body": "Your first pad is one drop away — press it below and add a sound."
+      "title": "Start with one sound",
+      "body": "Choose a short recording, set a key and test your custom soundboard at a comfortable volume. When the cue feels predictable, add the next one."
     }
   ],
   "faq": [
     {
-      "question": "Is this soundboard really free?",
-      "answer": "Yes. Every builder feature on this page — upload, record, trim, hotkeys, multi-pad playback and export — runs free without an account, within the caps listed above. What paid plans add, such as more boards and cloud backup, is on the [pricing page](/pricing/)."
+      "question": "Can I build a custom soundboard without an account?",
+      "answer": "Yes. You can create a free board, edit cues, trigger pads and export within the current limits. The [pricing page](/pricing/) lists the options if you need more capacity."
     },
     {
-      "question": "Where are my clips stored?",
-      "answer": "In your browser's own storage on this device, not on a server. That is why the same board does not appear on another computer until you export and import it. Clearing your browser's site data removes saved boards, so export a backup first."
+      "question": "Is a hotkey list enough to restore my board?",
+      "answer": "No. The text file is a reference sheet. Export the board JSON to keep the pad settings and embedded clips together."
     },
     {
-      "question": "Can I use it on a phone or tablet?",
-      "answer": "Yes. Pads have touch-sized targets and the board saves on the device, so a phone handles playback and light editing. For recording and fine trims, a desktop with a physical keyboard is more comfortable."
+      "question": "Can I use my custom soundboard on a phone?",
+      "answer": "Tap a pad to play it. Test the board in the browser you plan to use, especially before switching apps or locking the screen. Keep a separate backup for moving between devices."
     },
     {
-      "question": "Does recording need permission?",
-      "answer": "Only your browser's microphone permission, asked once with a clear button on the recording screen. The recording is trimmed and saved on your device like any uploaded clip; nothing is sent anywhere. If you decline, uploading still works."
+      "question": "Do I need to allow the microphone?",
+      "answer": "Only if you want to record a new sound here. You can choose an existing clip without giving the site microphone access."
     },
     {
-      "question": "Can I move my board to another computer?",
-      "answer": "Export it. The export file carries the board and every clip embedded, so importing it elsewhere rebuilds the same board — shortcuts, colors and pad layout intact, with no manual re-uploading of clips."
+      "question": "What happens if a trim goes outside the recording?",
+      "answer": "The editor rejects the cut. Keep both times inside the recording, with the end later than the start. A three-second source can be cut from 0.25 to 1.75 seconds for a one-and-a-half-second result. Keep your original file for future edits."
     }
   ],
   "schema": {
