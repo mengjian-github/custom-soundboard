@@ -1,0 +1,182 @@
+{
+  "title": "How to Make a Soundboard: Steps, Example & Fixes",
+  "description": "Learn how to make a soundboard with your own audio. Build a board in the browser, trim and record clips, set hotkeys, rehearse, export and back it up.",
+  "h1": "How to Make a Soundboard with Your Own Audio",
+  "heroText": "First-time makers need four things: your own audio files or a microphone, permission to use each clip, a keyboard for hotkeys, and a current browser. This guide shows how to make a soundboard in this browser without an account: the board and clips are kept in local storage on your device, not uploaded to a server. Steps 1 to 5 take you from first clip to export, then fix a clip that will not load, then a two-cue worked example you can repeat in the builder.",
+  "ctas": [
+    {
+      "label": "Open the builder",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "step-1-add-clips",
+      "title": "Step 1: Add or upload audio clips",
+      "body": "The first step in how to make a soundboard is to put audio into the [home builder](/). Open it and add a clip from your device; the first pad opens the real add flow, so you can upload a file and hear it back without setting up anything else. Upload the file you already own or have permission to use. If a clip starts with silence or runs past the cue you need, trim it in the builder before you move on: drag the start handle to the first useful sound and the end handle to the last useful sound, then play the trimmed pad to check the cut. A tight trim makes the pad easier to trigger live and keeps the export smaller.",
+      "items": [
+        {
+          "title": "Upload from your device",
+          "body": "Use the add control on a pad and choose an audio file from your device. The file is read in the browser and stored locally with the board. Keep the original file somewhere safe as your master copy; the board's copy is the one you trim and export."
+        },
+        {
+          "title": "Trim to the useful start and end",
+          "body": "Open the clip's trim control, move the start handle to the first audible cue and the end handle to the last one, then play the pad. Trimming does not change your original file on disk. If the clip contains several cues you want to fire separately, trim one cue per pad instead of keeping dead air or extra takes."
+        }
+      ]
+    },
+    {
+      "id": "step-2-record-formats",
+      "title": "Step 2: Record from the microphone and choose a file that loads",
+      "body": "When you are learning how to make a soundboard without files, record from the microphone in the same builder. Press record, perform the cue, stop, and play it back; the recording becomes the clip for that pad, so you do not need a separate audio editor. Permission to use the clip is still yours to confirm, especially for music, samples or voices you did not perform. The live builder lists the accepted audio formats when you add a file; treat that list as the source of truth, because it reflects what the current browser can decode. To choose a file that will load, start with audio you recorded or exported yourself, avoid renaming a file's extension to force a format, and try the add dialog before you spend time trimming. If the builder rejects the file, re-encode it outside the builder to a format the live list accepts, or record the sound directly in the builder. A file that plays in another app is not a guarantee here; the add dialog is the check.",
+      "items": [
+        {
+          "title": "Record a cue",
+          "body": "Use the record control, allow microphone access when the browser asks, perform the sound, then stop. Play the new clip before naming the pad. If the take has a false start, record again rather than keeping a clip you will have to trim heavily."
+        },
+        {
+          "title": "Pick a file that loads",
+          "body": "Choose a file you made or exported, check that its extension matches its real format, and add it through the dialog. If it does not load, do not keep retrying the same file; record the cue in the builder or make a fresh audio export outside it and try that."
+        }
+      ]
+    },
+    {
+      "id": "step-3-pads-hotkeys",
+      "title": "Step 3: Name pads, color code, set gain and bind hotkeys",
+      "body": "Name each pad for the sound it fires, not for the file name, so you can find it while a show is running. You can optionally color code pads to group cues by scene or by type, and set gain per pad to balance a quiet recording against a loud one; leave gain alone until you have heard the clip at the volume you will use live. Bind a keyboard shortcut to each pad you want to fire by key. The builder checks for conflicts when you bind: if the key is already assigned, it flags the clash so two pads do not fire at once. Shortcuts are ignored while you are typing in a text field, so naming a pad or editing a label will not trigger a cue. To change a binding, select the pad and enter the new key; to clear it, use the binding control's clear action and confirm the pad no longer responds to the old key. Test each binding after you change it, including the keys next to the ones you use most.",
+      "items": [
+        {
+          "title": "Name and color",
+          "body": "Use short, distinct names that match your cue sheet. Color coding is optional, but one color per scene or per speaker makes a full board faster to scan. Rename a pad after you hear the clip if the first name does not tell you what it does."
+        },
+        {
+          "title": "Set gain",
+          "body": "Gain changes the playback level of that pad, not the file on disk. Set it after you have checked the clip in the room or on headphones you trust. If a pad is much louder or quieter than its neighbours, adjust that pad first before changing the master volume."
+        },
+        {
+          "title": "Bind, change or clear a hotkey",
+          "body": "Choose the pad, then bind the key you want. A conflict warning means the key is already in use; change one of the two bindings or clear the old one. To clear a binding, use the clear action for that pad and test that the old key no longer fires it. While the cursor is in a text field, shortcuts are ignored, so you can type without firing a cue."
+        }
+      ]
+    },
+    {
+      "id": "step-4-rehearse",
+      "title": "Step 4: Rehearse multi-pad and loop playback",
+      "body": "A rehearsal is where how to make a soundboard becomes a live setup: trigger pads together to check that simultaneous playback sounds clean, and try loop playback on any pad that should repeat under a scene. Listen for clips that start late, cut off early, or bury a voice; fix those in the builder before the show, not during it. Keep Stop all visible and learn it as your panic control. If a cue is stuck or overlapping, press Stop all; Esc also stops a stuck cue from the keyboard. After rehearsal, refresh the page and confirm the board and clips stayed in local storage. The pads should still be there, with their names and bindings, and each clip should play without re-uploading. If the board is empty after refresh, check whether you are in the same browser and profile, then use export before making more changes.",
+      "items": [
+        {
+          "title": "Test pads together",
+          "body": "Fire two or more pads in the pattern you expect live. Listen for clipping, timing gaps and cues that are too long to overlap. If the pattern needs a shorter sound, go back to step 1 and trim instead of retriggering over the top."
+        },
+        {
+          "title": "Try loop playback",
+          "body": "Use loop playback on a pad that should run under a scene, then stop it before the next cue. A loop should start and stop cleanly; if it does not, the clip's trim points are the first thing to check."
+        },
+        {
+          "title": "Stop all and Esc",
+          "body": "Stop all is the visible control for ending every cue at once. Esc does the same for a stuck cue from the keyboard. Use either one when a sound overlaps or refuses to stop, then replay the pad you actually want."
+        },
+        {
+          "title": "Refresh to confirm local storage",
+          "body": "Reload the page after rehearsal. The board and clips should return from local storage on this device and play without another upload. If they do not, stop editing and export what you have before trying a fix."
+        }
+      ]
+    },
+    {
+      "id": "step-5-export-import",
+      "title": "Step 5: Export the board, move it and back it up",
+      "body": "The last step in how to make a soundboard is to take the board out of one browser and prove it can come back. Export the board with its audio embedded, then keep that file as your backup. To move to a fresh browser or another device, open the builder there and import the export. The import restores the board with its pads, names, colors, bindings and audio, so the other browser does not need your original clip files. The documented limits for the free builder are one board, up to 64 pads, 120 seconds per clip and a 50 MB clip/export ceiling. If your board is near those limits, trim or split first; the [pricing page](/pricing/) is the navigation point for account features beyond the free board, while this guide stays with the local board.",
+      "items": [
+        {
+          "title": "Export with audio",
+          "body": "Use the export control and keep the audio embedded. Store the exported file somewhere you will find it again, and name it with the event or show it belongs to. The export is the backup that survives clearing browser storage."
+        },
+        {
+          "title": "Import into a fresh browser or device",
+          "body": "Open the builder in the fresh browser, choose import, and select the export file. Check that every pad appears, that names and bindings match, and that at least one clip plays. Do not import over a board you still need unless you have exported that board first."
+        },
+        {
+          "title": "Keep a backup copy",
+          "body": "Treat the export as the master backup, not the only copy. Keep it with the files for that show or class so you can restore the board after a browser change. If you later edit the board, export again and replace the older backup."
+        }
+      ]
+    },
+    {
+      "id": "fix-a-clip",
+      "title": "Fix a clip that will not load",
+      "body": "Most load failures fall into four cases. Work from the file first, then the board, then the browser. Each fix below is the smallest change that addresses the cause; if a clip is failing for more than one reason, fix the file before you change the board.",
+      "items": [
+        {
+          "title": "Empty or corrupt file",
+          "body": "If the file is zero bytes, truncated, or will not play in another audio app, do not keep re-uploading it. Use a fresh export from the app that made it, or re-record the cue in the builder. One clean file is better than a repaired corrupt one."
+        },
+        {
+          "title": "Rejected format",
+          "body": "If the builder rejects the format, re-encode the audio outside the builder to a type the live add list accepts, or record the cue directly in the builder. Do not rename the extension; that does not change the audio inside."
+        },
+        {
+          "title": "Over 120 seconds or 50 MB",
+          "body": "A clip over 120 seconds or 50 MB is outside the documented limit. Trim it to the cue you need; if it contains several cues, split them across pads. If the export is over the ceiling, remove or shorten clips before exporting a smaller board."
+        },
+        {
+          "title": "Device storage quota error",
+          "body": "A quota error means the browser has run out of local storage for this site. Remove unused clips or pads from the board, export what you need, and clear space in the browser before adding more. Exporting a smaller board is the reliable fix."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a two-cue stream board",
+      "body": "This example is a repeatable check for how to make a soundboard with two cues and no third-party audio. It is editable because the clip source, trim points, pad names and gain are the values you enter in the live builder; the export then carries those values back. Do not copy measurements from another board: the builder's own trim display is the source of truth for your run. Use the two-cue board to confirm name, color, hotkey and audio all survive export and import.",
+      "items": [
+        {
+          "title": "Clip source",
+          "body": "Open the [builder](/). Record cue one by speaking a short intro line, then stop. Record cue two by clapping or tapping twice, then stop. Both clips are your own recordings, so permission to use them is clear and there is no external file to credit."
+        },
+        {
+          "title": "Trim points",
+          "body": "Trim cue one to the first spoken syllable and the end of the last word; trim cue two to the first tap and the last tap. Keep the exact points shown in your builder's trim display for this run. Those values are what the export should reproduce, so note them beside your export file."
+        },
+        {
+          "title": "Pad names, colors and gain",
+          "body": "Name the first pad Intro and the second Applause. Optionally give each pad a different color so the two cues are easy to tell apart. Leave gain at the builder's default unless one take is clearly quieter; if you change it, write the setting next to the export."
+        },
+        {
+          "title": "Hotkeys",
+          "body": "Bind A to Intro and B to Applause, or choose any two unused keys. If the builder flags a conflict, clear the other binding first. These letters are examples, not a universal layout; test both keys after binding."
+        },
+        {
+          "title": "Export, re-import and report",
+          "body": "Export the board with audio. Open a clean browser window or another device at the builder, import the file, and check that Intro and Applause both appear with their names, colors and bindings, and that each plays. The builder is verified to restore both pads and play them after export and import into a fresh environment. Report the result exactly as the builder shows it; if anything differs, keep the export and note the difference instead of editing this procedure."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will a file that plays in another app always load here?",
+      "answer": "Not always. The add dialog in the live builder is the check; a file that plays elsewhere can still be rejected. If it is, use the fix section: re-record in the builder, or re-encode outside it and try again. This is the practical format test when you make your own soundboard, and a soundboard maker online can only decode what the browser can decode."
+    },
+    {
+      "question": "What happens if I reach a pad, length or size limit while building?",
+      "answer": "The builder stops the add or export at the documented limit. Go to the fix section to choose the smallest change: trim the clip, split it into separate cues, re-record a shorter take, or export a smaller board. When you create a soundboard, planning around those limits early saves a rebuild later. Step 5 lists the limits themselves."
+    },
+    {
+      "question": "Can two pads share one hotkey?",
+      "answer": "No. Conflict detection flags the second binding before it can fight the first. Change one binding or clear it, then test both pads again. The binding controls are in step 3."
+    },
+    {
+      "question": "What do I lose if I switch browsers without exporting first?",
+      "answer": "The board and clips stay in local storage on the device and browser you built them in. A different browser or device starts empty until you import an export. Export with audio before you switch; the steps are in step 5."
+    },
+    {
+      "question": "Do I need to sign in to try a custom soundboard maker here?",
+      "answer": "No. The builder runs without an account and keeps the board on your device; the opening covers that model. Sign-in is a pricing-page topic for account features, not a step in this guide."
+    }
+  ]
+}

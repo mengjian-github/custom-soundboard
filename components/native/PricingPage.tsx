@@ -109,6 +109,11 @@ export default function PricingPage() {
               Not sure you need a paid tier yet? Build and test a free{" "}
               <a href="/">custom soundboard</a> in your browser first.
             </p>
+            <p className="sb-comparison-note">
+              New to this? The step-by-step guide shows{" "}
+              <a href="/how-to-make-a-soundboard/">how to make a soundboard with your own audio</a>{" "}
+              before you pick a plan.
+            </p>
           </Section>
         ) : null}
 

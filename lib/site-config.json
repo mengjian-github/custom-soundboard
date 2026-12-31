@@ -210,6 +210,17 @@
       "copyContractRef": "copy:eaf24c587048f7061b88d4f19a914b05551fffa546a130eed2f3e876092fcb13",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/how-to-make-a-soundboard/",
+      "contentKey": "how-to-make-a-soundboard",
+      "role": "guide",
+      "title": "How to Make a Soundboard: Steps, Example & Fixes",
+      "description": "Learn how to make a soundboard with your own audio. Build a board in the browser, trim and record clips, set hotkeys, rehearse, export and back it up.",
+      "index": true,
+      "navLabel": "How to make a soundboard",
+      "lastModified": "2026-12-31",
+      "canonical": "/how-to-make-a-soundboard/"
     }
   ],
   "nav": [
@@ -218,11 +229,15 @@
       "href": "/"
     },
     {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
-  "navGroups": [],
+   "label": "Pricing",
+   "href": "/pricing/"
+  },
+  {
+   "label": "How to make a soundboard",
+   "href": "/how-to-make-a-soundboard/"
+  }
+ ],
+ "navGroups": [],
   "navMore": [],
   "design": {
     "background": "#16181c",
@@ -1001,6 +1016,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "How to make a soundboard",
+          "href": "/how-to-make-a-soundboard/"
         },
         {
           "label": "Contact",
