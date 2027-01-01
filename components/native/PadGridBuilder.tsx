@@ -240,6 +240,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
   const audioElements = useRef(new Map<string, HTMLAudioElement>());
   const objectUrls = useRef<string[]>([]);
   const fileRefs = useRef(new Map<string, File>());
+  const retryRef = useRef<(() => void) | null>(null);
 
   const persistRef = useRef<SoundboardState | null>(null);
   const hydratedRef = useRef(false);
@@ -314,10 +315,11 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     persist(next);
   }, [persist]);
 
-  const clearError = useCallback(() => setError(null), []);
+  const clearError = useCallback(() => { retryRef.current = null; setError(null); }, []);
 
-  const addFiles = useCallback(async (files: File[]) => {
+  const addFiles = useCallback(async (files: File[], method: "upload" | "record" = "upload") => {
     clearError();
+    retryRef.current = () => { void addFiles(files, method); };
     setNotice(null);
     const accepted: File[] = [];
     const active = state.boards[0];
@@ -354,6 +356,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
         continue;
       }
       accepted.push(file);
+      if (accepted.length === 1) track("tool_start", { tool_id: toolId, method, input_count: 1 });
       count++;
       setRows((prev) => prev.map((item) => (item.padId === padId ? { ...item, duration, status: "ready" } : item)));
       setState((current) => {
@@ -377,7 +380,10 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
         return next;
       });
     }
-    if (accepted.length > 0) setIsSample(false);
+    if (accepted.length > 0) {
+      setIsSample(false);
+      track("task_complete", { tool_id: toolId, outcome: "ok", input_count: accepted.length });
+    }
   }, [clearError, persist, putFile, revokePad, state.boards, strings.errors]);
 
   const cancelledGuard = useRef(false);
@@ -450,6 +456,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     if (playing && typeof playing.catch === "function") {
       playing.catch(() => {
         if (audioElements.current.get(padId)!==element) return;
+        retryRef.current = () => playPad(padId);
         setState(current => ({...current,playingPadIds:current.playingPadIds.filter(id=>id!==padId)}));
         setError(strings.errors.audioUnavailable);
       });
@@ -561,6 +568,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   const exportBoard = useCallback(async () => {
     clearError();
+    retryRef.current = () => { void exportBoard(); };
     setPhase("working");
     setPhaseMessage(strings.working);
     setProgress(10);
@@ -583,6 +591,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
   const importFile = useCallback(async (file: File) => {
     clearError();
+    retryRef.current = () => { void importFile(file); };
     setNotice(null);
     if (file.size > BOARD_LIMIT) {
       setError("Choose a board file of 50 MB or less.");
@@ -873,7 +882,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
           <input id={fileInputId} className="sr-only" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.webm,.flac" onChange={(event) => { handleFiles(event.target.files); event.target.value = ""; }} />
         </div>
         ) : (
-        <MicPad key={board?.id} full={pads.length>=64} seconds={FREE_MAX_CLIP_SECONDS} onClip={file=>{void addFiles([file]);}} />
+        <MicPad key={board?.id} full={pads.length>=64} seconds={FREE_MAX_CLIP_SECONDS} onClip={file=>{void addFiles([file], "record");}} />
         )}
       </div>
 
@@ -1002,7 +1011,12 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
         <button type="button" className="sb-btn sb-btn-secondary" data-shipsite-export="hotkeys-txt" onClick={exportText}>{strings.exportHotkeys}</button>
       </div>
       <p className="sb-export-note">{strings.exportHint}</p>
-      {phase === "done" && phaseMessage ? <p className="sb-export-done" role="status">{phaseMessage}</p> : null}
+      {phase === "done" && phaseMessage ? (
+        <>
+          <p className="sb-export-done" role="status">{phaseMessage}</p>
+          <p className="sb-hint">Tried it on your board? <a href="/contact/">Tell us how it went</a>.</p>
+        </>
+      ) : null}
     </div>
   );
 
@@ -1017,7 +1031,12 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
         {controlFamily}
 
         <div className="sb-status" role="status" aria-live="polite">
-          {error ? <p className="sb-error" data-shipsite-status="error">{error}</p> : null}
+          {error ? (
+            <p className="sb-error" data-shipsite-status="error">
+              <span>{error}</span>{" "}
+              <button type="button" className="sb-btn sb-btn-secondary sb-retry" onClick={() => { const retry = retryRef.current; if (retry) retry(); else { clearError(); } }}>Retry</button>
+            </p>
+          ) : null}
           {notice ? <p className="sb-notice">{notice}</p> : null}
           {!error && !notice ? <p className="sb-hint">{hint}</p> : null}
         </div>

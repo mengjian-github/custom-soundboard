@@ -221,6 +221,18 @@
       "navLabel": "How to make a soundboard",
       "lastModified": "2026-12-31",
       "canonical": "/how-to-make-a-soundboard/"
+    },
+    {
+      "path": "/custom-soundboard/",
+      "contentKey": "custom-soundboard",
+      "role": "guide",
+      "title": "Custom Soundboard: What It Is and Which Kind to Choose",
+      "description": "What a custom soundboard is, how browser, desktop, phone and chat-bot boards compare, which live features matter, where clips are stored and how to move a board.",
+      "index": true,
+      "navLabel": "Custom soundboard guide",
+      "lastModified": "2026-12-31",
+      "canonical": "/custom-soundboard/",
+      "custom": "CustomSoundboardPage"
     }
   ],
   "nav": [
@@ -229,15 +241,19 @@
       "href": "/"
     },
     {
-   "label": "Pricing",
-   "href": "/pricing/"
-  },
-  {
-   "label": "How to make a soundboard",
-   "href": "/how-to-make-a-soundboard/"
-  }
- ],
- "navGroups": [],
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "How to make a soundboard",
+      "href": "/how-to-make-a-soundboard/"
+    },
+    {
+      "label": "Custom soundboard guide",
+      "href": "/custom-soundboard/"
+    }
+  ],
+  "navGroups": [],
   "navMore": [],
   "design": {
     "background": "#16181c",

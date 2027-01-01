@@ -1,0 +1,142 @@
+{
+  "title": "Custom Soundboard: What It Is and Which Kind to Choose",
+  "description": "What a custom soundboard is, how browser, desktop, phone and chat-bot boards compare, which live features matter, where clips are stored and how to move a board.",
+  "h1": "Custom Soundboard: What It Is, What Matters and Which Kind to Choose",
+  "heroText": "A custom soundboard turns your own clips into pads you trigger by click or by key. This guide explains what a custom soundboard is, compares the main kinds, lists the features that keep one usable live, and shows where the audio is kept — then hands you four sample pads to try.",
+  "ctas": [
+    { "label": "Open the builder", "href": "/", "primary": true },
+    { "label": "Read the how-to guide", "href": "/how-to-make-a-soundboard/" }
+  ],
+  "sections": [
+    {
+      "id": "what-a-custom-soundboard-is",
+      "title": "What a custom soundboard is",
+      "body": "A custom soundboard is a set of audio clips you choose yourself, each one mapped to a pad you fire by clicking or by hitting a key, and saved together as one board. That is the whole idea: no stock meme library and no preloaded pack, only the cues you want. A streamer builds a custom soundboard from intro lines and alert stings; a teacher builds one from pronunciation clips; a tabletop host from dice rolls and door creaks. What makes it yours is the source material: recordings you made, files you exported, or audio you licensed. The pads are the surface you touch, and each holds a name, a colour, a playback level, an optional key binding and the audio itself. A playlist runs in order, while a custom soundboard waits for you to fire pads on demand, often several inside the same second.",
+      "items": [
+        {
+          "title": "Clips mapped to pads",
+          "body": "Each pad carries one clip. You add audio from a file or record it, and the pad becomes that sound. If one recording holds several cues, split them into separate pads so each gets its own trigger and level."
+        },
+        {
+          "title": "A board saved as one unit",
+          "body": "Names, colours, gain, trim points and key bindings are saved with the audio in a single board. That unit is what you export, back up and move."
+        },
+        {
+          "title": "Built for triggering, not for listening",
+          "body": "You will fire the same cue dozens of times in a session, so a custom soundboard is judged by how fast a pad answers and whether it stops cleanly. A quiet clip needs its own gain, and a long clip needs a quick way to cut it off before the next cue starts."
+        }
+      ]
+    },
+    {
+      "id": "which-kind-to-choose",
+      "title": "Which kind of custom soundboard to choose",
+      "body": "The same idea shows up in four broad forms, and the differences matter more than the pad layout. Pick by where you need the sound to land: on your own speakers, inside a game, on a phone held in one hand, or inside a group call. Each form below is a real option, and none of them requires you to be a musician.",
+      "items": [
+        {
+          "title": "Browser boards",
+          "body": "A browser board runs in a tab with nothing to install, so the same board loads on a laptop you borrowed and on the machine at a friend's house. Clips decode locally, which means a custom soundboard in a tab can start playing without a round trip to a server. The trade-off is focus: a key press only reaches the pads while that tab has keyboard focus, so it suits desktop working and hosted sessions rather than fast contests in another window."
+        },
+        {
+          "title": "Desktop apps",
+          "body": "A desktop application can register global hotkeys, so pads fire while a game or voice client owns the keyboard. Audio files live in a folder you choose and can be edited in any audio tool. Expect an installer, per-system builds, and more settings to learn; the reward is the fastest trigger response of the four."
+        },
+        {
+          "title": "Phone and tablet boards",
+          "body": "Touch-first boards trade keyboard bindings for large pads and short clip lists you can reach with a thumb. Mobile browsers restrict audio until the visitor taps once, and background playback rules vary by system, so a phone board is best for tabletop games, classroom cues and small live sets rather than long sessions in another app."
+        },
+        {
+          "title": "Chat-bot and voice-server boards",
+          "body": "A bot board plays a clip into a shared call when someone types a command. The audio sits on the server, so every listener hears it and moderation rules apply to what the bot will say. Latency depends on the network and the bot's queue, and you need permission on that server to add commands. It is the right pick when the audience is remote and the sound must arrive for everyone at once."
+        }
+      ]
+    },
+    {
+      "id": "features-that-matter-live",
+      "title": "Features that keep a board usable live",
+      "body": "Once a board holds more than a handful of pads, the details around playback decide whether you can use it under pressure. These are the features worth checking before you commit to a builder, in roughly the order they save you in a live session.",
+      "items": [
+        {
+          "title": "A pad that answers at once",
+          "body": "Decode the clips when the board loads, not when the key is pressed. If a builder only starts loading a file after you trigger it, the first press always arrives late. Preloaded audio also means the same pad can be re-fired rapidly while the previous hit is still ringing."
+        },
+        {
+          "title": "Key bindings you can remember",
+          "body": "One key per pad, printed on the pad itself, lets you fire by touch memory. Avoid bindings that clash with the keys used by the app in the same window, and keep the bindings visible when the board is running so you can find a pad you did not rehearse."
+        },
+        {
+          "title": "Level and trim on every pad",
+          "body": "A door creak recorded on a phone and a mastered alert sting can differ by 20 dB. Per-pad gain fixes the balance without an external editor, and a trim that cuts silence from the start removes the lag between your press and the sound."
+        },
+        {
+          "title": "A stop that works every time",
+          "body": "Long clips need an obvious stop on the same pad that started them, not a separate global panic button hidden in a menu. Pressing a playing pad again should stop it and pressing another should keep the set predictable."
+        },
+        {
+          "title": "A backup that carries the audio",
+          "body": "A board file that stores only pad settings breaks the day you open it on a new laptop without the original clips. Export the audio inside the backup so one file restores the whole custom soundboard, key bindings included."
+        }
+      ]
+    },
+    {
+      "id": "where-clips-are-stored",
+      "title": "Where the clips are stored",
+      "body": "Where the audio lives decides who can hear it, how much you can keep and what happens when you clear your browser. With a local builder, the clips stay on your device: the file is read and decoded in the page, the board is kept in the browser's own storage, and no audio is sent to a server. That is the reason a custom soundboard built this way works on a train with no connection, and it also sets the honest limits — closing a private tab or clearing site data deletes the board, so a board you care about needs an export. Server-side builders instead upload each clip, which lets you open the same board on any device, but the recording then sits on someone else's disk and is subject to their retention rules. A desktop app usually stores files in a folder you pick, which is simple to back up but stays on that one machine.",
+      "items": [
+        {
+          "title": "Local browser storage",
+          "body": "Audio and settings live in the browser profile. Nothing leaves the device, and the board opens offline. The storage quota is the ceiling; larger clips count more, and clearing site data resets the board."
+        },
+        {
+          "title": "Exported board file",
+          "body": "The export is a single file holding pad settings and the audio itself. Keep a copy on a drive or in your own cloud folder and the board survives a new computer."
+        },
+        {
+          "title": "Remote account storage",
+          "body": "Clips upload to a server so several devices can open the same board. Convenient for teams; check the deletion policy before you upload audio that other people can hear."
+        }
+      ]
+    },
+    {
+      "id": "moving-a-board",
+      "title": "How to move a board to another device",
+      "body": "Moving a board is a short checklist, not a migration project. Export the board with its audio, copy the file across, import it, then play two or three pads to confirm the sound came through. If the builder can only export settings, you will need to copy each clip separately and relink it to its pad; that is why an export with audio is worth insisting on before you build a large board.",
+      "items": [
+        {
+          "title": "Export, transfer, import",
+          "body": "Export on the old device, transfer with any file method you already use, and import on the new one. A restored custom soundboard should show the same pad names, colours, levels and key bindings."
+        },
+        {
+          "title": "Check the room and the levels",
+          "body": "Laptop speakers can be much quieter than the machine you built on. Play each pad once and adjust gain per pad rather than turning the system volume up."
+        },
+        {
+          "title": "When an import is refused",
+          "body": "A file refused on import is usually missing its audio, cut short during copy, or from a different builder's format. Re-export from the original device and check the file size before trying again."
+        }
+      ]
+    },
+    {
+      "id": "try-the-sample-pads",
+      "title": "Rehearse with four sample pads",
+      "body": "Those sample pads are a small custom soundboard you can fire right now: four effects built in the browser, each with its own pad. Click or tap them, watch a pad stop when you press it again, and notice that nothing downloads. When you are ready for your own clips, open the builder and replace the sample board with recordings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a custom soundboard free to build?",
+      "answer": "You can build a board in this browser without an account. The free plan holds one board, up to 64 pads, 120 seconds of audio and 50 MB. Paid plans add room for more boards and longer sessions."
+    },
+    {
+      "question": "Do my clips get uploaded to a server?",
+      "answer": "No. A custom soundboard in the browser reads and plays your files on your device, and the board stays in your browser until you export it. Nothing you record or add leaves the page."
+    },
+    {
+      "question": "Can I use a custom soundboard without installing anything?",
+      "answer": "Yes. A browser board runs in the tab with no installer, and it works offline once the page has loaded. It does need keyboard focus for key bindings, which is why desktop apps exist for in-game hotkeys."
+    },
+    {
+      "question": "How do I back up a board I spent time on?",
+      "answer": "Use the export action and store the file somewhere you keep backups. The export includes the audio, so one file brings the whole board back on another computer."
+    }
+  ]
+}
