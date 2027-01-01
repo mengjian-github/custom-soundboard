@@ -396,7 +396,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
     void addFiles(list);
   }, [addFiles]);
 
-  const handlePaste = useCallback((event: React.ClipboardEvent<HTMLDivElement>) => {
+  const handlePaste = useCallback((event: React.ClipboardEvent<HTMLElement>) => {
     const files = Array.from(event.clipboardData?.files ?? []);
     if (files.length > 0) {
       event.preventDefault();
@@ -871,30 +871,30 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
       </div>
 
       <div className="sb-field">
-        <label className="sb-label" htmlFor={fileInputId}>Choose audio</label>
+        <span className="sb-label">Choose audio</span>
         {mode === "upload" ? (
-        <div className={`sb-dropzone${dragActive ? " is-drag" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragActive(true); }} onDragLeave={() => setDragActive(false)} onDrop={(event) => { event.preventDefault(); setDragActive(false); handleFiles(event.dataTransfer.files); }} onPaste={handlePaste}>
-          <p className="sb-dropzone-text"><svg className="sb-dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{strings.dropzone}</p>
-          <div className="sb-dropzone-actions">
+        <label className={`sb-dropzone${dragActive ? " is-drag" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragActive(true); }} onDragLeave={() => setDragActive(false)} onDrop={(event) => { event.preventDefault(); setDragActive(false); handleFiles(event.dataTransfer.files); }} onPaste={handlePaste}>
+          <span className="sb-dropzone-text"><svg className="sb-dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>{strings.dropzone}</span>
+          <span className="sb-dropzone-actions">
             <button type="button" className="sb-btn sb-btn-primary" onClick={() => document.getElementById(fileInputId)?.click()}>{strings.chooseFiles}</button>
             <span className="sb-dropzone-hint">{strings.dropzoneHint}</span>
-          </div>
-          <input id={fileInputId} className="sr-only" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.webm,.flac" onChange={(event) => { handleFiles(event.target.files); event.target.value = ""; }} />
-        </div>
+          </span>
+          <input id={fileInputId} className="sr-only" type="file" aria-label={strings.chooseFiles} multiple accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.webm,.flac" onChange={(event) => { handleFiles(event.target.files); event.target.value = ""; }} />
+        </label>
         ) : (
         <MicPad key={board?.id} full={pads.length>=64} seconds={FREE_MAX_CLIP_SECONDS} onClip={file=>{void addFiles([file], "record");}} />
         )}
       </div>
 
       <div className="sb-field">
-        <label className="sb-label" htmlFor={boardInputId}>Load a board</label>
-        <div className="sb-dropzone sb-dropzone-quiet">
-          <p className="sb-dropzone-text">{strings.importHint}</p>
-          <div className="sb-dropzone-actions">
+        <span className="sb-label">Load a board</span>
+        <label className="sb-dropzone sb-dropzone-quiet">
+          <span className="sb-dropzone-text">{strings.importHint}</span>
+          <span className="sb-dropzone-actions">
             <button type="button" className="sb-btn sb-btn-secondary" onClick={() => document.getElementById(boardInputId)?.click()}>{strings.importBoard}</button>
-          </div>
-          <input id={boardInputId} className="sr-only" type="file" accept=".json,application/json" onChange={(event) => { handleBoardFile(event.target.files?.[0] ?? null); event.target.value = ""; }} />
-        </div>
+          </span>
+          <input id={boardInputId} className="sr-only" type="file" aria-label={strings.importBoard} accept=".json,application/json" onChange={(event) => { handleBoardFile(event.target.files?.[0] ?? null); event.target.value = ""; }} />
+        </label>
       </div>
 
       <div className="sb-field">
@@ -1043,7 +1043,7 @@ export default function PadGridBuilder({ strings, projectId, entryOffer, freePla
 
         <div className="sb-primary-row">
           <button type="button" className="sb-btn sb-btn-secondary" onClick={stopAll} disabled={!state.playingPadIds.length}>Stop All</button>
-          <button type="button" className="sb-btn sb-btn-primary sb-btn-lg" data-jtbd-action="play" data-shipsite-run onClick={onPrimary}>
+          <button type="button" className="sb-btn sb-btn-primary" data-jtbd-action="play" data-shipsite-run onClick={onPrimary}>
             {phase === "working" ? <span className="sb-spinner" aria-hidden="true" /> : null}
             {primaryLabel}
           </button>
